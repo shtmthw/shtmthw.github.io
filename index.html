@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Matthew Baroi — developer</title>
+  <meta name="description" content="Matthew Baroi builds tools that make AI agents do real work: a terminal agent harness, a price finder for Bangladesh, chat apps, and the pipeline behind a YouTube channel.">
+  <meta name="theme-color" content="#0a0b0d">
+  <meta property="og:title" content="Matthew Baroi — developer">
+  <meta property="og:description" content="Tools that make AI agents do real work.">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://shtmthw.github.io/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+
+    <header class="hero">
+      <p class="overline">shtmthw · anon14none</p>
+      <h1>Matthew Baroi</h1>
+      <p class="lede">
+        I build tools that make AI agents do real work — a terminal harness,
+        a price finder for Bangladesh, chat apps, and the pipeline behind my
+        YouTube channel.
+      </p>
+      <nav class="links" aria-label="Elsewhere">
+        <a href="https://github.com/shtmthw">GitHub</a>
+        <a href="https://www.youtube.com/@anon14none">YouTube</a>
+        <a href="mailto:mathiwasbaroi@gmail.com">Email</a>
+      </nav>
+    </header>
+
+    <section id="work" aria-labelledby="work-h">
+      <h2 id="work-h">Selected work</h2>
+
+      <!-- optine -->
+      <article class="project">
+        <div class="media">
+          <a class="shot" href="assets/shots/optine-session.webp" target="_blank" rel="noopener">
+            <img src="assets/shots/optine-session.webp" width="1600" height="1412" loading="eager" fetchpriority="high" decoding="async"
+                 alt="optine fixing a failing test: a side-by-side diff of ledger.py, then an approval prompt before running the tests">
+          </a>
+          <div class="thumbs">
+            <a href="assets/shots/optine-launcher.webp" target="_blank" rel="noopener">
+              <img src="assets/shots/optine-launcher.webp" width="1600" height="1054" loading="lazy" decoding="async"
+                   alt="The optine launcher with the command palette open">
+            </a>
+            <a href="assets/shots/optine-review-diff.webp" target="_blank" rel="noopener">
+              <img src="assets/shots/optine-review-diff.webp" width="1600" height="1412" loading="lazy" decoding="async"
+                   alt="Secure Mode review showing a staged change as a side-by-side diff">
+            </a>
+          </div>
+        </div>
+        <div class="copy">
+          <h3>optine <span class="lang">Go</span></h3>
+          <p>
+            An agent harness for the terminal that reshapes itself around the
+            model in front of it: native tool calls, or a JSON envelope for small
+            local models. Works with OpenRouter, Ollama and vLLM, budgets the
+            context window, and can undo any change. Its Secure Mode stages
+            everything inside a bubblewrap sandbox for review before it lands.
+          </p>
+          <ul class="tags">
+            <li>Go</li><li>TUI</li><li>LLM agents</li><li>bubblewrap</li>
+          </ul>
+          <a class="repo" href="https://github.com/shtmthw/optine">github.com/shtmthw/optine <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <!-- ponnoKhoj -->
+      <article class="project">
+        <div class="media">
+          <a class="shot" href="assets/shots/ponnokhoj-local.webp" target="_blank" rel="noopener">
+            <img src="assets/shots/ponnokhoj-local.webp" width="1268" height="1192" loading="lazy" decoding="async"
+                 alt="ponnoKhoj local shop results, cheapest first, with distance, address and a directions link">
+          </a>
+          <div class="thumbs">
+            <a href="assets/shots/ponnokhoj-ai.webp" target="_blank" rel="noopener">
+              <img src="assets/shots/ponnokhoj-ai.webp" width="1268" height="1128" loading="lazy" decoding="async"
+                   alt="An AI price estimate with its range, confidence and cited evidence">
+            </a>
+            <a href="assets/shots/ponnokhoj-phone.webp" target="_blank" rel="noopener">
+              <img src="assets/shots/ponnokhoj-phone.webp" width="739" height="1600" loading="lazy" decoding="async"
+                   alt="ponnoKhoj search results on a phone">
+            </a>
+            <a href="assets/shots/ponnokhoj-admin.webp" target="_blank" rel="noopener">
+              <img src="assets/shots/ponnokhoj-admin.webp" width="1115" height="1600" loading="lazy" decoding="async"
+                   alt="The ponnoKhoj admin review page for shops, reports and price sources">
+            </a>
+          </div>
+        </div>
+        <div class="copy">
+          <h3>ponnoKhoj <span class="lang">Go</span></h3>
+          <p>
+            A price finder for Bangladesh that puts neighbourhood shops and
+            online stores side by side. Search in English, Bangla or Banglish;
+            shop owners list prices without needing a website. When nobody
+            nearby lists the product, an AI estimate is built only from evidence
+            it can cite — no evidence, no guess.
+          </p>
+          <ul class="tags">
+            <li>Go</li><li>PostgreSQL + PostGIS</li><li>HTMX</li><li>Bangla / English</li>
+          </ul>
+          <a class="repo" href="https://github.com/shtmthw/ponnoKhoj">github.com/shtmthw/ponnoKhoj <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <!-- jessDek -->
+      <article class="project">
+        <div class="media">
+          <a class="shot" href="assets/shots/jessdek-discover.webp" target="_blank" rel="noopener">
+            <img src="assets/shots/jessdek-discover.webp" width="1600" height="1000" loading="lazy" decoding="async"
+                 alt="The Discover deck on desktop in dark mode: a fan of five cards, each in a different style">
+          </a>
+          <div class="thumbs">
+            <a href="assets/shots/jessdek-chat.webp" target="_blank" rel="noopener">
+              <img src="assets/shots/jessdek-chat.webp" width="1600" height="1000" loading="lazy" decoding="async"
+                   alt="A jessDek group chat on desktop with member colours, a reply, reactions and someone typing">
+            </a>
+            <a href="assets/shots/jessdek-phone.webp" target="_blank" rel="noopener">
+              <img src="assets/shots/jessdek-phone.webp" width="739" height="1600" loading="lazy" decoding="async"
+                   alt="A direct chat on a phone in dark mode with photos and a video just sent">
+            </a>
+            <a href="assets/shots/jessdek-card.webp" target="_blank" rel="noopener">
+              <img src="assets/shots/jessdek-card.webp" width="739" height="1600" loading="lazy" decoding="async"
+                   alt="The jessDek card studio on a phone, a peach card with hearts and stickers">
+            </a>
+          </div>
+        </div>
+        <div class="copy">
+          <h3>jessDek <span class="lang">TypeScript</span></h3>
+          <p>
+            A game-like private chat app: direct and group messages, a Discover
+            deck for meeting people, message requests, dress-up avatars and
+            shareable cards. Photos and videos travel browser to browser,
+            encrypted with post-quantum cryptography, and are never stored on
+            the server. One Docker image plus PostgreSQL.
+          </p>
+          <ul class="tags">
+            <li>TypeScript</li><li>PostgreSQL</li><li>Docker</li><li>post-quantum</li>
+          </ul>
+          <a class="repo" href="https://github.com/shtmthw/jessDek">github.com/shtmthw/jessDek <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <!-- eaternity -->
+      <article class="project">
+        <div class="media">
+          <a class="shot" href="assets/shots/eaternity-menu.webp" target="_blank" rel="noopener">
+            <img src="assets/shots/eaternity-menu.webp" width="1600" height="1000" loading="lazy" decoding="async"
+                 alt="The eaternity menu, grouped by category with photos, descriptions and prices">
+          </a>
+          <div class="thumbs">
+            <a href="assets/shots/eaternity-cart.webp" target="_blank" rel="noopener">
+              <img src="assets/shots/eaternity-cart.webp" width="1600" height="1000" loading="lazy" decoding="async"
+                   alt="The eaternity cart panel with a running total">
+            </a>
+            <a href="assets/shots/eaternity-admin.webp" target="_blank" rel="noopener">
+              <img src="assets/shots/eaternity-admin.webp" width="1600" height="1000" loading="lazy" decoding="async"
+                   alt="The eaternity admin page listing new orders">
+            </a>
+          </div>
+        </div>
+        <div class="copy">
+          <h3>eaternity <span class="lang">TypeScript</span></h3>
+          <p>
+            A food-ordering app with a customer shop, an admin page and Stripe
+            checkout, running as one container on SQLite. Guests fill a cart,
+            checkout attaches it to an account, and the order page follows the
+            kitchen's confirmation on its own. Everything is typed end to end
+            with tRPC.
+          </p>
+          <ul class="tags">
+            <li>React</li><li>tRPC</li><li>SQLite</li><li>Stripe</li>
+          </ul>
+          <a class="repo" href="https://github.com/shtmthw/eaternity">github.com/shtmthw/eaternity <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <!-- Scriptcast -->
+      <article class="project">
+        <div class="media">
+          <a class="shot" href="assets/shots/scriptcast-macos.webp" target="_blank" rel="noopener">
+            <img src="assets/shots/scriptcast-macos.webp" width="533" height="614" loading="lazy" decoding="async"
+                 alt="Scriptcast on macOS after a run: the four steps done and the Drive folder link sent by WhatsApp and email">
+          </a>
+          <div class="thumbs">
+            <a href="assets/shots/scriptcast-linux.webp" target="_blank" rel="noopener">
+              <img src="assets/shots/scriptcast-linux.webp" width="680" height="940" loading="lazy" decoding="async"
+                   alt="Scriptcast on Linux after the same run">
+            </a>
+            <a href="assets/shots/scriptcast-settings.webp" target="_blank" rel="noopener">
+              <img src="assets/shots/scriptcast-settings.webp" width="857" height="717" loading="lazy" decoding="async"
+                   alt="Scriptcast settings, Accounts tab, with the ElevenLabs key and Google Drive connection">
+            </a>
+          </div>
+        </div>
+        <div class="copy">
+          <h3>Scriptcast <span class="lang">Go · Python</span></h3>
+          <p>
+            Turns a script file into an ElevenLabs voiceover, files the MP3 and
+            the script in a Google Drive folder named after the title, then sends
+            the link by WhatsApp or email. Runs as a native macOS app, a Linux Qt
+            app, or a headless CLI for cron and SSH.
+          </p>
+          <ul class="tags">
+            <li>Go</li><li>PySide6</li><li>Google Drive API</li><li>ElevenLabs</li>
+          </ul>
+          <a class="repo" href="https://github.com/shtmthw/Scriptcast">github.com/shtmthw/Scriptcast <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <!-- cart2heavy -->
+      <article class="project">
+        <div class="media">
+          <a class="shot" href="assets/shots/cart2heavy-home.webp" target="_blank" rel="noopener">
+            <img src="assets/shots/cart2heavy-home.webp" width="1280" height="800" loading="lazy" decoding="async"
+                 alt="The cart2heavy storefront with product categories and a featured product">
+          </a>
+          <div class="thumbs">
+            <a href="assets/shots/cart2heavy-admin.webp" target="_blank" rel="noopener">
+              <img src="assets/shots/cart2heavy-admin.webp" width="1280" height="800" loading="lazy" decoding="async"
+                   alt="The cart2heavy admin dashboard with revenue, order statistics and popular products">
+            </a>
+            <a href="assets/shots/cart2heavy-logistics.webp" target="_blank" rel="noopener">
+              <img src="assets/shots/cart2heavy-logistics.webp" width="1280" height="800" loading="lazy" decoding="async"
+                   alt="The cart2heavy logistics queue of paid and confirmed orders">
+            </a>
+          </div>
+        </div>
+        <div class="copy">
+          <h3>cart2heavy <span class="lang">TypeScript</span></h3>
+          <p>
+            A self-hosted shop where customers buy, admins confirm orders and
+            logistics handles delivery, all through one order pipeline. Pricing
+            and delivery fees are calculated on the server, payments are Stripe
+            or simulated, and each role gets its own panel — including on a
+            phone.
+          </p>
+          <ul class="tags">
+            <li>Express</li><li>MongoDB</li><li>React</li><li>Stripe</li>
+          </ul>
+          <a class="repo" href="https://github.com/shtmthw/cart2heavy">github.com/shtmthw/cart2heavy <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <!-- AutomatioAgentica -->
+      <article class="project">
+        <div class="media">
+          <div class="diagram" aria-hidden="true">
+<pre>script.md + plan.md
+        │
+        ▼
+validate → approve
+        │
+        ▼
+translate → scenes
+        │
+        ▼
+voice → render → assemble
+        │
+        ▼
+subtitles → verify → deliver
+        │
+        ▼
+output/&lt;slug&gt;/
+  final-video.mp4
+  subtitles-en.srt
+  chapters.txt · thumbnail</pre>
+          </div>
+        </div>
+        <div class="copy">
+          <h3>AutomatioAgentica <span class="lang">Python</span></h3>
+          <p>
+            The production pipeline behind every video on my YouTube channel.
+            Give a connected agent a script and a production plan; it translates,
+            writes Manim scenes, voices them with ElevenLabs or edge-tts,
+            renders, assembles and delivers finished MP4s with separate
+            subtitles, chapters and thumbnails. Paid voice work waits for
+            approval.
+          </p>
+          <ul class="tags">
+            <li>Python</li><li>Manim</li><li>MCP</li><li>ffmpeg</li>
+          </ul>
+          <a class="repo" href="https://github.com/shtmthw/AutomatioAgentica">github.com/shtmthw/AutomatioAgentica <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+    </section>
+
+    <section id="also" aria-labelledby="also-h">
+      <h2 id="also-h">Also built</h2>
+      <ul class="small-list">
+        <li>
+          <div class="small-head">
+            <a href="https://github.com/shtmthw/anonSend">anonSend</a>
+            <span class="lang">TypeScript</span>
+          </div>
+          <p>Self-hosted anonymous messaging with OTP-verified accounts, a private dashboard, and pause or delete for your link at any time.</p>
+        </li>
+        <li>
+          <div class="small-head">
+            <a href="https://github.com/shtmthw/memoryCleaner">memoryCleaner</a>
+            <span class="lang">Go</span>
+          </div>
+          <p>A careful Linux memory cleaner that only uses kernel-sanctioned operations, with safety rules for swap and a full QEMU test suite.</p>
+        </li>
+        <li>
+          <div class="small-head">
+            <a href="https://github.com/shtmthw/Learning-projects.">Learning-projects</a>
+            <span class="lang">Notes</span>
+          </div>
+          <p>The planned projects I'm working through next — a running map of what I want to learn by building.</p>
+        </li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="foot-inner">
+      <p>© 2026 Matthew Baroi · Bangladesh</p>
+      <nav class="links" aria-label="Elsewhere">
+        <a href="https://github.com/shtmthw">GitHub</a>
+        <a href="https://www.youtube.com/@anon14none">YouTube</a>
+        <a href="mailto:mathiwasbaroi@gmail.com">Email</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
