@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Matthew Baroi — developer</title>
+  <title>Matthew Baroi · developer</title>
   <meta name="description" content="Matthew Baroi builds tools that make AI agents do real work: a terminal agent harness, a price finder for Bangladesh, chat apps, and the pipeline behind a YouTube channel.">
   <meta name="theme-color" content="#0a0b0d">
-  <meta property="og:title" content="Matthew Baroi — developer">
+  <meta property="og:title" content="Matthew Baroi · developer">
   <meta property="og:description" content="Tools that make AI agents do real work.">
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://shtmthw.github.io/">
@@ -20,14 +20,14 @@
       <p class="overline">shtmthw · anon14none</p>
       <h1>Matthew Baroi</h1>
       <p class="lede">
-        I build tools that make AI agents do real work — a terminal harness,
+        I build tools that make AI agents do real work: a terminal harness,
         a price finder for Bangladesh, chat apps, and the pipeline behind my
         YouTube channel.
       </p>
       <p class="now">
         <span>Now</span>
         Sole AI tooling &amp; automation engineer at a video production agency.
-        Before that, freelance software engineer on client web apps, 2022–2023.
+        Before that, freelance software engineer on client web apps, 2022 to 2023.
       </p>
       <nav class="links" aria-label="Elsewhere">
         <a href="https://github.com/shtmthw">GitHub</a>
@@ -98,11 +98,11 @@
         <div class="copy">
           <h3>ponnoKhoj <span class="lang">Go</span></h3>
           <p>
-            A price finder for Bangladesh that puts neighbourhood shops and
-            online stores side by side. Search in English, Bangla or Banglish;
-            shop owners list prices without needing a website. When nobody
-            nearby lists the product, an AI estimate is built only from evidence
-            it can cite — no evidence, no guess.
+            A price finder for Bangladesh that shows the same product's price
+            from neighbourhood shops and online stores side by side. Search in
+            English, Bangla or Banglish; shop owners list prices without needing
+            a website. When nobody nearby lists the product, an AI estimate is
+            built only from evidence it can cite. No evidence, no guess.
           </p>
           <ul class="tags">
             <li>Go</li><li>PostgreSQL + PostGIS</li><li>HTMX</li><li>Bangla / English</li>
@@ -136,14 +136,15 @@
         <div class="copy">
           <h3>jessDek <span class="lang">TypeScript</span></h3>
           <p>
-            A game-like private chat app: direct and group messages, a Discover
-            deck for meeting people, message requests, dress-up avatars and
-            shareable cards. Photos and videos travel browser to browser,
-            encrypted with post-quantum cryptography, and are never stored on
-            the server. One Docker image plus PostgreSQL.
+            More than chat: a self-hosted social app with live direct and group
+            messaging, a Discover deck that deals cards from people who share an
+            interest, message requests instead of cold contacts, and avatar and
+            card studios with a theme for every chat. Photos and videos go
+            browser to browser over WebRTC, encrypted with post-quantum
+            cryptography, and never touch the server.
           </p>
           <ul class="tags">
-            <li>TypeScript</li><li>PostgreSQL</li><li>Docker</li><li>post-quantum</li>
+            <li>TypeScript</li><li>WebRTC</li><li>PostgreSQL</li><li>post-quantum</li>
           </ul>
           <a class="repo" href="https://github.com/shtmthw/jessDek">github.com/shtmthw/jessDek <span aria-hidden="true">↗</span></a>
         </div>
@@ -180,6 +181,48 @@
             <li>React</li><li>tRPC</li><li>SQLite</li><li>Stripe</li>
           </ul>
           <a class="repo" href="https://github.com/shtmthw/eaternity">github.com/shtmthw/eaternity <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <!-- AutomatioAgentica -->
+      <article class="project">
+        <div class="media">
+          <div class="diagram" aria-hidden="true">
+<pre>script.md + plan.md
+        │
+        ▼
+validate → approve
+        │
+        ▼
+translate → scenes
+        │
+        ▼
+voice → render → assemble
+        │
+        ▼
+subtitles → verify → deliver
+        │
+        ▼
+output/&lt;slug&gt;/
+  final-video.mp4
+  subtitles-en.srt
+  chapters.txt · thumbnail</pre>
+          </div>
+        </div>
+        <div class="copy">
+          <h3>AutomatioAgentica <span class="lang">Python</span></h3>
+          <p>
+            The production pipeline behind every video on my YouTube channel.
+            Give a connected agent a script and a production plan; it translates,
+            writes Manim scenes, voices them with ElevenLabs or edge-tts,
+            renders, assembles and delivers finished MP4s with separate
+            subtitles, chapters and thumbnails. Paid voice work waits for
+            approval.
+          </p>
+          <ul class="tags">
+            <li>Python</li><li>Manim</li><li>MCP</li><li>ffmpeg</li>
+          </ul>
+          <a class="repo" href="https://github.com/shtmthw/AutomatioAgentica">github.com/shtmthw/AutomatioAgentica <span aria-hidden="true">↗</span></a>
         </div>
       </article>
 
@@ -240,7 +283,7 @@
             A self-hosted shop where customers buy, admins confirm orders and
             logistics handles delivery, all through one order pipeline. Pricing
             and delivery fees are calculated on the server, payments are Stripe
-            or simulated, and each role gets its own panel — including on a
+            or simulated, and each role gets its own panel, including on a
             phone.
           </p>
           <ul class="tags">
@@ -250,47 +293,6 @@
         </div>
       </article>
 
-      <!-- AutomatioAgentica -->
-      <article class="project">
-        <div class="media">
-          <div class="diagram" aria-hidden="true">
-<pre>script.md + plan.md
-        │
-        ▼
-validate → approve
-        │
-        ▼
-translate → scenes
-        │
-        ▼
-voice → render → assemble
-        │
-        ▼
-subtitles → verify → deliver
-        │
-        ▼
-output/&lt;slug&gt;/
-  final-video.mp4
-  subtitles-en.srt
-  chapters.txt · thumbnail</pre>
-          </div>
-        </div>
-        <div class="copy">
-          <h3>AutomatioAgentica <span class="lang">Python</span></h3>
-          <p>
-            The production pipeline behind every video on my YouTube channel.
-            Give a connected agent a script and a production plan; it translates,
-            writes Manim scenes, voices them with ElevenLabs or edge-tts,
-            renders, assembles and delivers finished MP4s with separate
-            subtitles, chapters and thumbnails. Paid voice work waits for
-            approval.
-          </p>
-          <ul class="tags">
-            <li>Python</li><li>Manim</li><li>MCP</li><li>ffmpeg</li>
-          </ul>
-          <a class="repo" href="https://github.com/shtmthw/AutomatioAgentica">github.com/shtmthw/AutomatioAgentica <span aria-hidden="true">↗</span></a>
-        </div>
-      </article>
     </section>
 
     <section id="also" aria-labelledby="also-h">
@@ -315,7 +317,7 @@ output/&lt;slug&gt;/
             <a href="https://github.com/shtmthw/Learning-projects.">Learning-projects</a>
             <span class="lang">Notes</span>
           </div>
-          <p>The planned projects I'm working through next — a running map of what I want to learn by building.</p>
+          <p>The planned projects I'm working through next, a running map of what I want to learn by building.</p>
         </li>
       </ul>
     </section>
