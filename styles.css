@@ -98,6 +98,23 @@ h1 {
   color: var(--body);
 }
 
+.now {
+  max-width: 62ch;
+  margin: 20px 0 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.now span {
+  margin-right: 8px;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
 .links {
   display: flex;
   flex-wrap: wrap;
