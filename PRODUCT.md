@@ -1,0 +1,51 @@
+# Product
+
+<!-- impeccable:product-schema 1 -->
+
+## Platform
+
+web
+
+## Users
+
+Hiring managers filling AI tooling, automation or software engineering roles. They arrive from a CV, an application or a GitHub profile link, usually on a laptop during work hours, and decide within a minute or two whether Matthew ships real, working software worth an interview.
+
+## Product Purpose
+
+A single-page portfolio for Matthew Baroi (GitHub `shtmthw`, YouTube `@anon14none`). It shows the projects he has built, each with real screenshots, a full description and a link to its repository. Success is a hiring manager who emails him, opens the repositories to read the code, or watches the YouTube channel the video pipeline produces.
+
+## Positioning
+
+He builds tools that make AI agents do real work, and every project on the page exists as a working repository with screenshots taken from it: a terminal agent harness with a sandboxed review mode, a price finder for Bangladesh that refuses to guess without evidence, a self-hosted social app with post-quantum encrypted media, and the pipeline that produces his own YouTube videos.
+
+## Operating Context
+
+- Current role: sole AI tooling and automation engineer at a video production agency (agency unnamed on the page).
+- Before that: freelance software engineer on client web apps, 2022 to 2023.
+- Based in Bangladesh.
+- Visitors compare the page against other candidates' portfolios and GitHub profiles.
+
+## Capabilities and Constraints
+
+- Static site on GitHub Pages (`shtmthw.github.io`), plain HTML and CSS, no build step.
+- Seven featured projects, in this fixed order: optine, ponnoKhoj, jessDek, AutomatioAgentica, eaternity, Scriptcast, cart2heavy. Then three smaller ones: anonSend, memoryCleaner, Learning-projects.
+- Three exits: email (`mathiwasbaroi@gmail.com`), the GitHub repositories, the YouTube channel.
+
+## Brand Commitments
+
+- Few words everywhere except the project descriptions. Every element still says plainly what it is.
+- Project descriptions are kept at full length and detail; never shortened or watered down.
+- No em dashes anywhere in the copy.
+
+## Evidence on Hand
+
+- Screenshots for six projects in `assets/shots/` (webp, up to 1600px wide), taken from each project's own repository. AutomatioAgentica has no screenshot; its pipeline is shown as a step diagram.
+- Public repositories for every project under `github.com/shtmthw`.
+- No testimonials, employer names, client names, usage numbers or benchmarks exist. Do not invent them.
+
+## Product Principles
+
+1. Show the working thing first: screenshots and real detail carry the case, not adjectives.
+2. Every project gets its full description; brevity applies to everything around it.
+3. A hiring manager can reach email, code or video from any point on the page.
+4. Plain, honest claims only: what the software does, as it exists in the repository.
