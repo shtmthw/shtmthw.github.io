@@ -289,6 +289,7 @@ header, main, footer {
 .bars li {
   position: relative;
   flex: 0 0 48px;
+  width: 48px; /* Firefox sizes the row from width, not flex-basis */
   height: 3px;
   overflow: hidden;
   background: color-mix(in srgb, currentColor 22%, transparent);
@@ -763,6 +764,8 @@ html:not(.js) .pipeline li { opacity: 1; }
   .stage--hero .frame--main { grid-column: 1 / 5; margin: 30px 0 0 20px; }
   .stage--hero .loop-meta { grid-column: 3 / -1; padding: 18px 20px 32px 16px; }
   .stage--hero .cap { font-size: 14px; }
+  .stage--hero .loop-ctl { flex-wrap: wrap; row-gap: 10px; }
+  .stage--hero .bars { flex-basis: 100%; }
 
   .project { padding-bottom: 88px; }
   .p-title { grid-column: 2 / 6; }
@@ -830,5 +833,5 @@ html:not(.js) .pipeline li { opacity: 1; }
   .close-copy { grid-column: 2 / 6; grid-row: 4; margin-top: 56px; }
   .loop-ctl { gap: 14px; }
   .bars { flex: 1 1 auto; min-width: 0; }
-  .bars li { flex: 1 1 0; max-width: 48px; }
+  .bars li { flex: 1 1 0; width: auto; min-width: 12px; max-width: 48px; }
 }
