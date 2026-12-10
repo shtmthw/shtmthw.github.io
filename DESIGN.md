@@ -41,7 +41,7 @@ typography:
     lineHeight: 1.45
   display-long:
     fontFamily: "Archivo, Helvetica Neue, Arial, sans-serif"
-    fontSize: "clamp(34px, 7vw, 112px)"
+    fontSize: "clamp(34px, 6.8vw, 100px)"
     fontWeight: 800
     lineHeight: 0.9
     letterSpacing: "-0.04em"
