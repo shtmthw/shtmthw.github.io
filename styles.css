@@ -369,6 +369,8 @@ html:not(.js) .pause { display: none; }
 }
 .p-spec dt { font-weight: 700; }
 .p-spec dd { margin-top: 4px; overflow-wrap: break-word; }
+/* long "Built with" lists: keep the details clear of the red field below */
+@media (min-width: 1200px) { .p-spec { padding-bottom: 56px; } }
 
 .p-what {
   grid-column: 2 / 10;
@@ -680,7 +682,7 @@ html:not(.js) .pipeline li { opacity: 1; }
 
 /* ---------- medium screens ---------- */
 
-@media (max-width: 1099px) {
+@media (max-width: 1199px) {
   :root { --gap: 20px; --edge: 12px; }
 
   .nav { grid-column: 9 / 14; display: flex; justify-content: flex-end; gap: 24px; }
@@ -704,6 +706,22 @@ html:not(.js) .pipeline li { opacity: 1; }
 
   .is-mirror .p-desc,
   .is-mirror .p-thumbs { grid-column: 8 / 14; }
+
+  /* hero bars share the row with Pause only when there is room */
+  .stage--hero .loop-ctl { flex-wrap: wrap; row-gap: 10px; }
+  .stage--hero .bars { flex: 1 1 100%; min-width: 0; }
+  .stage--hero .bars li { flex: 1 1 0; width: auto; min-width: 12px; max-width: 48px; }
+
+  /* close: links drop under the email instead of squeezing into 4 columns */
+  .close-email { grid-column: 2 / 14; }
+  .close-links {
+    grid-column: 2 / 14;
+    grid-row: 3;
+    grid-template-columns: repeat(2, max-content);
+    column-gap: 48px;
+    margin-top: 44px;
+  }
+  .close-copy { grid-row: 4; margin-top: 64px; }
 
   .also-list a { grid-column: 1 / 5; }
   .also-lang { grid-column: 5 / 7; }
@@ -830,7 +848,8 @@ html:not(.js) .pipeline li { opacity: 1; }
 
   .close::before { grid-column: 4 / -1; }
   .close-email { grid-column: 2 / 6; }
-  .close-links { grid-column: 2 / 6; grid-row: 3; margin-top: 44px; }
+  .close-links { grid-column: 2 / 6; grid-row: 3; margin-top: 44px; grid-template-columns: 1fr; }
+  .close-addr { font-size: clamp(19px, 6.6vw, 26px); }
   .close-copy { grid-column: 2 / 6; grid-row: 4; margin-top: 56px; }
   .loop-ctl { gap: 14px; }
   .bars { flex: 1 1 auto; min-width: 0; }

@@ -12,8 +12,8 @@
   <link rel="canonical" href="https://shtmthw.github.io/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=202612110435">
-  <script src="main.js?v=202612110435" defer></script>
+  <link rel="stylesheet" href="styles.css?v=202612110442">
+  <script src="main.js?v=202612110442" defer></script>
 </head>
 <body>
   <a class="skip" href="#work">Skip to projects</a>
@@ -56,11 +56,11 @@
   <h3 class="p-title" id="optine-h">optine</h3>
   <dl class="p-spec">
     <div><dt>Language</dt><dd>Go</dd></div>
-    <div><dt>Built with</dt><dd>Go, TUI, LLM agents, bubblewrap</dd></div>
+    <div><dt>Built with</dt><dd>Go, Bubble Tea, bubblewrap, OpenRouter / Ollama / vLLM, OpenAI / Anthropic (next), SearXNG / Tavily</dd></div>
     <div><dt>Source code</dt><dd><a href="https://github.com/shtmthw/optine">github.com/shtmthw/<wbr>optine</a></dd></div>
   </dl>
   <p class="p-what">Agent harness for the terminal</p>
-  <p class="p-desc">An agent harness for the terminal that reshapes itself around the model in front of it: native tool calls, or a JSON envelope for small local models. Works with OpenRouter, Ollama and vLLM, budgets the context window, and can undo any change. Its Secure Mode stages everything inside a bubblewrap sandbox for review before it lands.</p>
+  <p class="p-desc">An agent harness for the terminal that reshapes itself around the model in front of it: native tool calls for capable models, a JSON envelope for small local ones, and OpenRouter, Ollama or vLLM picked per session; OpenAI and Anthropic providers are next. It reads each model&#x27;s context window and reasoning controls, budgets tool output to a quarter of the window, compacts past three quarters, and shrinks and retries an oversized request up to eight times. Five tools cover search, read, edit, write and bash. Every bash command is parsed into the paths and effects it touches before it runs, anything it cannot analyze is denied, and the audit log is written first. Casual Mode adds approvals; both modes route bash traffic through a proxy that allows, denies or asks per host. Secure Mode stages everything inside a bubblewrap sandbox for review, merge or discard. Snapshots give undo, redo and rewind across files and conversation, sessions resume, and the TUI has a command palette, pickers and side-by-side diffs. Its 534 tests and 187 subtests include seven real bubblewrap escape attempts and randomized undo flows.</p>
   <div class="p-stage" data-stage data-loop>
     <a class="frame frame--main" href="assets/shots/optine-session.webp" target="_blank" rel="noopener" style="--ar: 1518 / 1331" aria-label="Open the current optine screenshot full size">
       <img class="is-active" src="assets/shots/optine-session.webp" width="1518" height="1331" loading="eager" fetchpriority="high" decoding="async" alt="optine fixing a failing test: a side-by-side diff of ledger.py, then an approval prompt before running the tests" data-slide data-n="1 of 3" data-cap="Fixing a failing test: diff, then approval" data-href="assets/shots/optine-session.webp">
@@ -82,11 +82,11 @@
   <h3 class="p-title" id="ponnokhoj-h">ponnoKhoj</h3>
   <dl class="p-spec">
     <div><dt>Language</dt><dd>Go</dd></div>
-    <div><dt>Built with</dt><dd>Go, PostgreSQL + PostGIS, HTMX, Bangla / English</dd></div>
+    <div><dt>Built with</dt><dd>Go, PostgreSQL + PostGIS, HTMX, Leaflet, River jobs, Prometheus, Kubernetes</dd></div>
     <div><dt>Source code</dt><dd><a href="https://github.com/shtmthw/ponnoKhoj">github.com/shtmthw/<wbr>ponnoKhoj</a></dd></div>
   </dl>
   <p class="p-what">Price finder for Bangladesh</p>
-  <p class="p-desc">A price finder for Bangladesh that shows the same product&#x27;s price from neighbourhood shops and online stores side by side. Search in English, Bangla or Banglish; shop owners list prices without needing a website. When nobody nearby lists the product, an AI estimate is built only from evidence it can cite. No evidence, no guess.</p>
+  <p class="p-desc">A price finder for Bangladesh that shows the same product&#x27;s price from neighbourhood shops, six online shops and an AI estimate side by side. Search in English, Bangla or Banglish, then narrow by district, upazila or a pin on the map with a radius. Shop owners list prices without needing a website, by hand or CSV, and admins review shops, products, reports, unusual prices and every online source on one page. Every price shows when it was last seen, and online prices refresh in the background. When nobody nearby lists the product, an AI estimate checked against its evidence gives a range, a confidence level, an explanation in English and Bangla and every source it used, or refuses when the evidence is too thin. One Go binary on PostgreSQL runs the server, worker, migrations and seeder; the site is phone-first, works without JavaScript, and ships as a distroless container with Kubernetes manifests and Prometheus metrics.</p>
   <div class="p-stage has-side" data-stage data-loop>
     <a class="frame frame--main" href="assets/shots/ponnokhoj-local.webp" target="_blank" rel="noopener" style="--ar: 1268 / 1192" aria-label="Open the current ponnoKhoj screenshot full size">
       <img class="is-active" src="assets/shots/ponnokhoj-local.webp" width="1268" height="1192" loading="lazy" decoding="async" alt="ponnoKhoj local shop results, cheapest first, with distance, address and a directions link" data-slide data-n="1 of 4" data-cap="Local shops, cheapest first" data-href="assets/shots/ponnokhoj-local.webp">
@@ -110,11 +110,11 @@
   <h3 class="p-title" id="jessdek-h">jessDek</h3>
   <dl class="p-spec">
     <div><dt>Language</dt><dd>TypeScript</dd></div>
-    <div><dt>Built with</dt><dd>TypeScript, WebRTC, PostgreSQL, post-quantum</dd></div>
+    <div><dt>Built with</dt><dd>TypeScript, React, Fastify, GraphQL, PostgreSQL, WebRTC, ML-KEM-1024 / ML-DSA-87</dd></div>
     <div><dt>Source code</dt><dd><a href="https://github.com/shtmthw/jessDek">github.com/shtmthw/<wbr>jessDek</a></dd></div>
   </dl>
   <p class="p-what">Self-hosted social app</p>
-  <p class="p-desc">More than chat: a self-hosted social app with live direct and group messaging, a Discover deck that deals cards from people who share an interest, message requests instead of cold contacts, and avatar and card studios with a theme for every chat. Photos and videos go browser to browser over WebRTC, encrypted with post-quantum cryptography, and never touch the server.</p>
+  <p class="p-desc">A game-like, self-hosted social app with live direct and group messaging, replies, reactions, typing and online status, a Discover deck that deals cards from people who share an interest and suggests a first line, and message requests instead of cold contacts. Groups invite rather than add, so nobody arrives uninvited. Avatar and card studios draw a shareable card at /@username, and every chat gets its own theme, all from small JSON recipes rendered as SVG. Photos and videos go browser to browser over WebRTC, or through an in-memory relay when WebRTC fails. The browsers agree a fresh post-quantum key (ML-KEM-1024 + P-384), sign the handshake with ML-DSA-87 device keys, and seal every frame with AES-256-GCM, so the relay and anyone recording the traffic see only ciphertext; media never touches the server&#x27;s disk or database. A file is pulled from whichever online member has it, and the app says when it is waiting. One Docker image plus PostgreSQL.</p>
   <div class="p-stage has-side" data-stage data-loop>
     <a class="frame frame--main" href="assets/shots/jessdek-discover.webp" target="_blank" rel="noopener" style="--ar: 1600 / 1000" aria-label="Open the current jessDek screenshot full size">
       <img class="is-active" src="assets/shots/jessdek-discover.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="The Discover deck on desktop in dark mode: a fan of five cards, each in a different style" data-slide data-n="1 of 4" data-cap="The Discover deck" data-href="assets/shots/jessdek-discover.webp">
@@ -138,11 +138,11 @@
   <h3 class="p-title p-title--long" id="automatioagentica-h">AutomatioAgentica</h3>
   <dl class="p-spec">
     <div><dt>Language</dt><dd>Python</dd></div>
-    <div><dt>Built with</dt><dd>Python, Manim, MCP, ffmpeg</dd></div>
+    <div><dt>Built with</dt><dd>Python, Manim, ElevenLabs / edge-tts, ffmpeg, MCP</dd></div>
     <div><dt>Source code</dt><dd><a href="https://github.com/shtmthw/AutomatioAgentica">github.com/shtmthw/<wbr>AutomatioAgentica</a></dd></div>
   </dl>
   <p class="p-what">Video production pipeline</p>
-  <p class="p-desc">The production pipeline behind every video on my YouTube channel. Give a connected agent a script and a production plan; it translates, writes Manim scenes, voices them with ElevenLabs or edge-tts, renders, assembles and delivers finished MP4s with separate subtitles, chapters and thumbnails. Paid voice work waits for approval.</p>
+  <p class="p-desc">An agent-driven, end-to-end video production pipeline, and the one behind every video on my YouTube channel. Any shell-based agent harness (Claude Code, Codex, Cursor, Gemini CLI) or any MCP client gets a script and a production plan; the pipeline validates, translates into Hindi for bilingual runs, writes Manim scenes, voices them with ElevenLabs or edge-tts, renders, assembles, verifies and delivers finished versions in English, Hindi or both with separate SRT/VTT subtitles, chapters, topics, timings, a thumbnail where the production defines one, and a report. Dubs are fitted to the master&#x27;s picture and timeline. Paid voice work is forecast, budgeted and approved before a credit is spent, the run is resumable, renders are content-addressed and cached, and the bundled MCP server exposes 24 tools.</p>
   <div class="p-stage p-stage--pipeline" data-stage data-loop>
     <ol class="pipeline" aria-label="Pipeline steps">
       <li data-slide data-n="Step 1 of 6" class="is-active">script.md + plan.md</li>
@@ -163,11 +163,11 @@
   <h3 class="p-title" id="eaternity-h">eaternity</h3>
   <dl class="p-spec">
     <div><dt>Language</dt><dd>TypeScript</dd></div>
-    <div><dt>Built with</dt><dd>React, tRPC, SQLite, Stripe</dd></div>
+    <div><dt>Built with</dt><dd>TypeScript, Hono, tRPC, React, TanStack Router, Drizzle, SQLite, Stripe</dd></div>
     <div><dt>Source code</dt><dd><a href="https://github.com/shtmthw/eaternity">github.com/shtmthw/<wbr>eaternity</a></dd></div>
   </dl>
   <p class="p-what">Food-ordering app</p>
-  <p class="p-desc">A food-ordering app with a customer shop, an admin page and Stripe checkout, running as one container on SQLite. Guests fill a cart, checkout attaches it to an account, and the order page follows the kitchen&#x27;s confirmation on its own. Everything is typed end to end with tRPC.</p>
+  <p class="p-desc">A food-ordering app with a customer shop, an admin page and Stripe checkout, running as one container on a SQLite file. The menu is grouped by category with photos and search; guests fill a cart without an account, checkout attaches it to one, and the server looks up current prices, adds the delivery fee and saves the order. The server verifies the Stripe session before an order counts as paid; paid orders wait on the admin page, and the customer&#x27;s order page follows the kitchen&#x27;s confirmation on its own, with an optional confirmation email. Without a Stripe key the app runs in demo mode. Admins add and edit dishes and resize photos in the browser. Everything is typed end to end with tRPC and Zod, the server runs TypeScript directly with no build step, and sessions use HTTP-only cookies with scrypt-hashed passwords.</p>
   <div class="p-stage" data-stage data-loop>
     <a class="frame frame--main" href="assets/shots/eaternity-menu.webp" target="_blank" rel="noopener" style="--ar: 1600 / 1000" aria-label="Open the current eaternity screenshot full size">
       <img class="is-active" src="assets/shots/eaternity-menu.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="The eaternity menu, grouped by category with photos, descriptions and prices" data-slide data-n="1 of 3" data-cap="The menu, grouped by category" data-href="assets/shots/eaternity-menu.webp">
@@ -188,12 +188,12 @@
   <div class="rule" aria-hidden="true"></div>
   <h3 class="p-title" id="scriptcast-h">Scriptcast</h3>
   <dl class="p-spec">
-    <div><dt>Language</dt><dd>Go, Python</dd></div>
-    <div><dt>Built with</dt><dd>Go, PySide6, Google Drive API, ElevenLabs</dd></div>
+    <div><dt>Language</dt><dd>Go, Python, Swift</dd></div>
+    <div><dt>Built with</dt><dd>Go, SwiftUI, PySide6, Google Drive API, ElevenLabs, WhatsApp</dd></div>
     <div><dt>Source code</dt><dd><a href="https://github.com/shtmthw/Scriptcast">github.com/shtmthw/<wbr>Scriptcast</a></dd></div>
   </dl>
   <p class="p-what">Script to voiceover, filed and sent</p>
-  <p class="p-desc">Turns a script file into an ElevenLabs voiceover, files the MP3 and the script in a Google Drive folder named after the title, then sends the link by WhatsApp or email. Runs as a native macOS app, a Linux Qt app, or a headless CLI for cron and SSH.</p>
+  <p class="p-desc">Turns a script file into an ElevenLabs voiceover, files the MP3 and the script in a Google Drive folder named after the title inside the client&#x27;s folder, then sends the folder link by WhatsApp or email. The client folder stays private; only the title folder is shared, by a setting. Long scripts are split automatically, re-running a title updates its files instead of duplicating them, and a dry run estimates characters and credits without spending any. Runs as a native SwiftUI macOS app, a Qt app on Linux, or a headless Go CLI for cron and SSH, with secrets kept in the macOS Keychain or Secret Service.</p>
   <div class="p-stage has-side is-portrait" data-stage data-loop>
     <a class="frame frame--main" href="assets/shots/scriptcast-macos.webp" target="_blank" rel="noopener" style="--ar: 533 / 614" aria-label="Open the current Scriptcast screenshot full size">
       <img class="is-active" src="assets/shots/scriptcast-macos.webp" width="533" height="614" loading="lazy" decoding="async" alt="Scriptcast on macOS after a run: the four steps done and the Drive folder link sent by WhatsApp and email" data-slide data-n="1 of 3" data-cap="A finished run on macOS" data-href="assets/shots/scriptcast-macos.webp">
@@ -215,11 +215,11 @@
   <h3 class="p-title" id="cart2heavy-h">cart2heavy</h3>
   <dl class="p-spec">
     <div><dt>Language</dt><dd>TypeScript</dd></div>
-    <div><dt>Built with</dt><dd>Express, MongoDB, React, Stripe</dd></div>
+    <div><dt>Built with</dt><dd>TypeScript, Express, MongoDB, React, Stripe, Docker Compose</dd></div>
     <div><dt>Source code</dt><dd><a href="https://github.com/shtmthw/cart2heavy">github.com/shtmthw/<wbr>cart2heavy</a></dd></div>
   </dl>
   <p class="p-what">Self-hosted shop</p>
-  <p class="p-desc">A self-hosted shop where customers buy, admins confirm orders and logistics handles delivery, all through one order pipeline. Pricing and delivery fees are calculated on the server, payments are Stripe or simulated, and each role gets its own panel, including on a phone.</p>
+  <p class="p-desc">A self-hosted shop with three roles working through one order pipeline: customers buy, admins confirm orders and logistics handles delivery. The storefront has category filters, sorting, pagination, instant search with suggestions, a guest cart that merges into the account after login, server-side pricing and delivery fees with a $25 minimum, previous-address autofill, order tracking with email notifications, and account management. The admin panel has revenue and order statistics, product and category management with photo uploads and package sizes, and order confirmation or cancellation; ordered products are hidden rather than deleted. The logistics queue moves paid and confirmed orders through delivery, recording every status change and who made it. Payments are Stripe Checkout with webhook verification or simulated, all three panels work on phones, and the stack starts with one docker compose command.</p>
   <div class="p-stage" data-stage data-loop>
     <a class="frame frame--main" href="assets/shots/cart2heavy-home.webp" target="_blank" rel="noopener" style="--ar: 1280 / 800" aria-label="Open the current cart2heavy screenshot full size">
       <img class="is-active" src="assets/shots/cart2heavy-home.webp" width="1280" height="800" loading="lazy" decoding="async" alt="The cart2heavy storefront with product categories and a featured product" data-slide data-n="1 of 3" data-cap="The storefront" data-href="assets/shots/cart2heavy-home.webp">
