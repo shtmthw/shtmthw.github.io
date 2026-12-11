@@ -543,6 +543,17 @@ html:not(.js) .pipeline li { opacity: 1; }
 .is-mirror .pipeline,
 .is-mirror .p-stage--pipeline .loop-meta { grid-column: 2 / 7; }
 
+/* portrait phone slides: match the side frame's size on desktop */
+@media (min-width: 1200px) {
+  .p-stage.has-side:not(.is-portrait).is-portrait-slide .frame--main {
+    grid-column: 1 / 3;
+    aspect-ratio: 739 / 1600;
+  }
+  .is-mirror .p-stage.has-side:not(.is-portrait).is-portrait-slide .frame--main {
+    grid-column: 2 / 4;
+  }
+}
+
 /* ---------- also built ---------- */
 
 .also { padding: 48px 0 120px; }

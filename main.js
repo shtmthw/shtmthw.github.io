@@ -55,6 +55,10 @@
       bars[next]?.classList.add("is-active");
 
       const slide = slides[next];
+      const w = Number(slide.getAttribute("width"));
+      const h = Number(slide.getAttribute("height"));
+      // phone-shaped screenshots get the side frame's portrait size
+      stage.classList.toggle("is-portrait-slide", h > w && h / w >= 1.8);
       if (capN) capN.textContent = slide.dataset.n || "";
       if (capT) capT.textContent = slide.dataset.cap || "";
       if (frame && slide.dataset.href) frame.href = slide.dataset.href;
