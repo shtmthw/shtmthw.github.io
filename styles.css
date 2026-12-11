@@ -800,7 +800,8 @@ html:not(.js) .pipeline li { opacity: 1; }
     grid-row: 6;
     margin-top: 64px;
   }
-  .p-stage::before { grid-column: 3 / -1; margin: -28px 0 48px; }
+  .p-stage .frame--main { aspect-ratio: 4 / 3; }
+  .p-stage::before { grid-column: 1 / -1; margin: -28px 0 48px; }
   .p-stage .frame--main,
   .p-stage .loop-meta,
   .p-stage.has-side .frame--main,
@@ -829,7 +830,7 @@ html:not(.js) .pipeline li { opacity: 1; }
   .is-mirror .p-desc,
   .is-mirror .p-thumbs { grid-column: 2 / 6; }
   .is-mirror .p-stage { grid-column: 1 / 6; }
-  .is-mirror .p-stage::before { grid-column: 1 / 4; margin: 0 0 48px; }
+  .is-mirror .p-stage::before { grid-column: 1 / -1; margin: 0 0 48px; }
   .is-mirror .p-stage .frame--main { margin-top: 28px; }
   .is-mirror .p-stage .frame--side { margin-top: 28px; }
   .is-mirror .p-stage--pipeline::before { margin: 0; }
