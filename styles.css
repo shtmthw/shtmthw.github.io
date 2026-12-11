@@ -706,6 +706,25 @@ html:not(.js) .pipeline li { opacity: 1; }
   .p-thumbs { grid-row: 7; grid-column: 2 / 14; }
   .p-title--long { min-height: 0; }
 
+  /* one stage image at tablet/mobile: no separate portrait side frame */
+  .frame--side,
+  .side-cap { display: none; }
+  .p-stage .frame--main,
+  .p-stage .loop-meta,
+  .p-stage.has-side .frame--main,
+  .p-stage.has-side .loop-meta,
+  .p-stage.is-portrait .frame--main,
+  .p-stage.is-portrait .loop-meta { grid-column: 1 / -1; }
+  .is-mirror .p-stage .frame--main,
+  .is-mirror .p-stage .loop-meta,
+  .is-mirror .p-stage.has-side .frame--main,
+  .is-mirror .p-stage.has-side .loop-meta,
+  .is-mirror .p-stage.is-portrait .frame--main,
+  .is-mirror .p-stage.is-portrait .loop-meta { grid-column: 2 / -1; }
+  .p-stage .frame--main { aspect-ratio: 3 / 2; }
+  .p-stage::before,
+  .is-mirror .p-stage::before { grid-column: 1 / -1; }
+
   .is-mirror .p-desc { grid-column: 8 / 14; }
   .is-mirror .p-thumbs { grid-column: 2 / 14; }
 
@@ -808,7 +827,7 @@ html:not(.js) .pipeline li { opacity: 1; }
   .p-stage.has-side .loop-meta,
   .p-stage.is-portrait .frame--main,
   .p-stage.is-portrait .loop-meta { grid-column: 1 / 5; }
-  .p-stage.is-portrait .frame--main { grid-column: 1 / 4; }
+  .p-stage.is-portrait .frame--main { grid-column: 1 / 5; }
   .frame--side,
   .is-portrait .frame--side { grid-column: 3 / 5; grid-row: 3; margin-top: 28px; }
   .side-cap,
@@ -839,7 +858,7 @@ html:not(.js) .pipeline li { opacity: 1; }
   .is-mirror .p-stage.has-side .frame--main,
   .is-mirror .p-stage.has-side .loop-meta,
   .is-mirror .p-stage.is-portrait .loop-meta { grid-column: 2 / 6; }
-  .is-mirror .p-stage.is-portrait .frame--main { grid-column: 3 / 6; }
+  .is-mirror .p-stage.is-portrait .frame--main { grid-column: 2 / 6; }
   .is-mirror .p-stage.has-side .frame--side,
   .is-mirror .p-stage.is-portrait .frame--side { grid-column: 2 / 4; }
   .is-mirror .p-stage.has-side .side-cap,
