@@ -17,4 +17,4 @@ My portfolio. One static page, plain HTML and CSS, no build step.
 - Font: `assets/fonts/archivo-latin-var.woff2` (Archivo, self-hosted)
 - Screenshots: `assets/shots/` (webp, max 1600 px on the long edge, each with a `.json` provenance sidecar)
 
-Each project shows a capped selection of its README screenshots: up to six for optine, ponnoKhoj and jessDek, three for the others. The same images form the animated loop and the contact sheet, and clicking any thumbnail selects it in the loop.
+Each project shows a capped selection of its README screenshots. The same images form the animated loop and the contact sheet, and clicking any thumbnail selects it in the loop.

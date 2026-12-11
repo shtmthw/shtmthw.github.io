@@ -789,9 +789,10 @@ html:not(.js) .pipeline li { opacity: 1; }
     grid-row: 1;
     flex-wrap: wrap;
     justify-content: flex-end;
-    gap: 4px 12px;
+    gap: 4px 10px;
     padding-top: 20px;
-    font-size: 14px;
+    padding-right: 12px;
+    font-size: 13px;
   }
   .hero > .rule { margin-top: 14px; }
   .statement { grid-column: 2 / 6; margin-top: 26px; font-size: clamp(40px, 11.8vw, 56px); }
@@ -851,11 +852,22 @@ html:not(.js) .pipeline li { opacity: 1; }
   .p-thumbs {
     grid-column: 2 / 6;
     grid-row: 7;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: block;
+    columns: 2;
+    column-gap: 14px;
     margin-top: 44px;
-    gap: 20px 14px;
+  }
+  .p-thumbs li {
+    break-inside: avoid;
+    margin-bottom: 20px;
   }
   .p-thumbs a { font-size: 13px; }
+  .p-thumbs img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+    margin-bottom: 8px;
+  }
 
   .is-mirror .p-desc,
   .is-mirror .p-thumbs { grid-column: 2 / 6; }
