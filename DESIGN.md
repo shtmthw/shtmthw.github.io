@@ -200,7 +200,7 @@ Each project is a poster entry: 2px rule across all twelve columns, display name
 
 The hero fills the viewport (clamp 720 to 960px): name and role on the left of the nav row, three contact links on the right, 2px rule, the statement on columns 1 to 6, Now/Before lines below it, a "Projects" link with a drawn down arrow at the bottom left, and the red stage from column 7 to the edge, running from under the rule to the bottom of the hero.
 
-**Responsive.** At 1099px and below gutters drop to 20px and edges to 12px; the spec table moves under the title as three columns. At 719px and below the grid becomes four columns with 8px edges and 12px gutters (four hairlines shown), the statement drops to clamp 40 to 56px, the hero stage moves below the text, side screenshots stack beneath the main one, and the "Projects" link is hidden. The page scrollbar is hidden at the user's request; scrolling is unaffected.
+**Responsive.** At 1099px and below gutters drop to 20px and edges to 12px; the spec table moves under the title as three columns. At 719px and below the grid becomes four columns with 8px edges and 12px gutters (four hairlines shown), the statement drops to clamp 40 to 56px, the hero stage moves below the text, side screenshots are hidden so each project shows one stage image, and the "Projects" link is hidden. The page scrollbar is hidden at the user's request; scrolling is unaffected.
 
 ## Elevation & Depth
 
@@ -237,7 +237,10 @@ The field a project's screenshots hang on. A red block begins one column in from
 One bar per slide, 48px x 3px, 8px apart, track at 22% of the current colour. The active bar fills left to right over the dwell time (4.6s) and finished bars stay full. On phones bars flex down to fit, capped at 48px.
 
 ### Screenshot Thumbnails
-The remaining screenshots of each project, under its description: auto-sized images up to 150px tall (120px medium, 96px phones), 4px radius, captions in muted graphite at 14px with their counter. Hover or the active slide draws a 2px red outline at 4px offset and the caption turns ink. Clicking a thumbnail jumps the loop to that slide.
+The remaining screenshots of each project, under its description: auto-sized images up to 150px tall (120px medium, 96px phones), 4px radius, captions in muted graphite at 14px with their counter. Hover or the active slide draws a 2px red outline at 4px offset and the caption turns ink. Clicking a thumbnail jumps the loop to that slide; on phones a thumbnail or the stage opens the viewer below instead.
+
+### Phone Viewer
+On phones, tapping a screenshot opens it in a full-screen ink viewer with "Close", "Previous" and "Next" text controls (arrow keys step too, Escape or the empty backdrop closes). The image is shown whole at contain, so the phone-shaped slides stay legible; larger screens keep the loop and the new-tab links.
 
 ### Also Built List
 Rows on the subgrid separated by 1px dividers: name (22px, 700, -0.02em) on columns 1 to 3, language in muted graphite on 4 to 5, description at 17px on 6 to 11. On phones the row stacks.
