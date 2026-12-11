@@ -15,6 +15,6 @@ My portfolio. One static page, plain HTML and CSS, no build step.
 - Styles: `styles.css`
 - Motion (red field wipe, screenshot loops, pause): `main.js`
 - Font: `assets/fonts/archivo-latin-var.woff2` (Archivo, self-hosted)
-- Screenshots: `assets/shots/` (webp, max 1600 px wide)
+- Screenshots: `assets/shots/` (webp, max 1600 px on the long edge, each with a `.json` provenance sidecar)
 
-All screenshots were taken from the projects' own repositories and resized for the web.
+Every screenshot referenced in a project's README is included in the portfolio, either in the animated loop, the side frame or the contact sheet under each project, and resized for the web.
