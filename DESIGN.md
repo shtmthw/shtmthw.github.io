@@ -223,6 +223,7 @@ A 2px ink bar across content columns 1 to 12. It opens every project, the "Also 
 - **Hover:** The underline turns signal red (160ms). Underlines never disappear.
 - **Focus:** 2px ink outline, 3px offset; white on red and on ink.
 - **Projects link:** No underline, 700 weight, with a drawn 16 x 36 down arrow that drops 6px on hover (400ms, poster ease).
+- **Live site:** jessDek's live URL sits beside its name on the title baseline, with a 10px signal-red square and the literal word "Live" before it. The square is the active-state red; the URL keeps the standard underline and turns red on hover.
 
 ### Pause Control
 A text button, not a pill: 14px, weight 700, underlined like a link, no border or fill. Toggles between "Pause" and "Play" with `aria-pressed`. Hidden without JavaScript and under reduced motion.

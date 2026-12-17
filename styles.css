@@ -358,6 +358,32 @@ html:not(.js) .pause { display: none; }
   font-size: clamp(34px, 6.8vw, 100px);
 }
 
+.p-title--live {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.15em;
+  row-gap: 10px;
+}
+.p-live {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: clamp(18px, 1.8vw, 28px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.p-live-mark {
+  width: 10px;
+  height: 10px;
+  flex: none;
+  align-self: center;
+  background: var(--red);
+}
+.p-live-word { font-size: 15px; font-weight: 700; line-height: 1; }
+.p-live a { text-decoration-thickness: 2px; }
+
 .p-spec {
   grid-column: 11 / 14;
   grid-row: 2 / 4;
