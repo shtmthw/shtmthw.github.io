@@ -169,7 +169,7 @@ A strict three-colour poster palette: warm-neutral paper, near-black ink, and on
 
 **The Field, Not the Frame Rule.** Screenshots are never boxed. They hang on the red field, overlapping its inner edge; the field carries them.
 
-**The Alternating Field Rule.** Project entries alternate sides. Odd entries (optine, jessDek, eaternity, cart2heavy) bleed the red field off the right edge with the text on the left; even entries (`.is-mirror`: ponnoKhoj, AutomatioAgentica, Scriptcast) bleed it off the left edge, move the description and thumbnails to the right, start the field level with the description and drop the screenshots 40px onto it. The title and spec table never move, and the field always wipes in from its grid-column edge outward.
+**The Alternating Field Rule.** Project entries alternate sides. Odd entries (optine, ponnoKhoj, AutomatioAgentica, Scriptcast) bleed the red field off the right edge with the text on the left; even entries (`.is-mirror`: jessDek, Iris, eaternity, cart2heavy) bleed it off the left edge, move the description and thumbnails to the right, start the field level with the description and drop the screenshots 40px onto it. The title and spec table never move, and the field always wipes in from its grid-column edge outward.
 
 ## Typography
 
@@ -223,7 +223,7 @@ A 2px ink bar across content columns 1 to 12. It opens every project, the "Also 
 - **Hover:** The underline turns signal red (160ms). Underlines never disappear.
 - **Focus:** 2px ink outline, 3px offset; white on red and on ink.
 - **Projects link:** No underline, 700 weight, with a drawn 16 x 36 down arrow that drops 6px on hover (400ms, poster ease).
-- **Live site:** jessDek's live URL sits beside its name on the title baseline, with a 10px signal-red square and the literal word "Live" before it. The square is the active-state red; the URL keeps the standard underline and turns red on hover.
+- **Live site:** jessDek's and Iris's live URLs sit beside their names on the title baseline, with a 10px signal-red square and the literal word "Live" before each. The square is the active-state red; the URL keeps the standard underline and turns red on hover.
 
 ### Pause Control
 A text button, not a pill: 14px, weight 700, underlined like a link, no border or fill. Toggles between "Pause" and "Play" with `aria-pressed`. Hidden without JavaScript and under reduced motion.

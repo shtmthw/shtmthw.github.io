@@ -37,6 +37,7 @@
       <a class="frame frame--main" href="#optine" style="--ar: 1518 / 1331" aria-label="Go to the project shown">
         <img class="is-active" src="assets/shots/optine-session.webp" width="1518" height="1331" loading="eager" fetchpriority="high" decoding="async" alt="optine fixing a failing test: a side-by-side diff of ledger.py, then an approval prompt before running the tests" data-slide data-n="optine" data-cap="Fixing a failing test: diff, then approval" data-href="#optine">
         <img src="assets/shots/ponnokhoj-local.webp" width="1268" height="1192" loading="lazy" decoding="async" alt="ponnoKhoj local shop results, cheapest first, with distance, address and a directions link" data-slide data-n="ponnoKhoj" data-cap="Local shops, cheapest first" data-href="#ponnokhoj">
+        <img src="assets/shots/iris-results.webp" width="1513" height="1600" loading="lazy" decoding="async" alt="A finished Iris request: two NASA spacewalk clips and four NASA photos, each with a licence badge and a Download button" data-slide data-n="Iris" data-cap="A finished request" data-href="#iris">
         <img src="assets/shots/jessdek-discover.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="The Discover deck on desktop in dark mode: a fan of five cards, each in a different style" data-slide data-n="jessDek" data-cap="The Discover deck" data-href="#jessdek">
         <img src="assets/shots/eaternity-menu.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="The eaternity menu, grouped by category with photos, descriptions and prices" data-slide data-n="eaternity" data-cap="The menu, grouped by category" data-href="#eaternity">
         <img src="assets/shots/scriptcast-macos.webp" width="533" height="614" loading="lazy" decoding="async" alt="Scriptcast on macOS after a run: the four steps done and the Drive folder link sent by WhatsApp and email" data-slide data-n="Scriptcast" data-cap="A finished run on macOS" data-href="#scriptcast">
@@ -44,7 +45,7 @@
       </a>
       <div class="loop-meta">
         <p class="cap"><span class="cap-n">optine</span> <span class="cap-t">Fixing a failing test: diff, then approval</span></p>
-        <div class="loop-ctl"><ol class="bars" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li></ol><button class="pause" type="button" aria-pressed="false">Pause</button></div>
+        <div class="loop-ctl"><ol class="bars" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ol><button class="pause" type="button" aria-pressed="false">Pause</button></div>
       </div>
     </div>
   </header>
@@ -155,7 +156,49 @@
     <li><a href="assets/shots/ponnokhoj-ai.webp" target="_blank" rel="noopener" data-go="3"><img style="--ar: 1268 / 1128" src="assets/shots/ponnokhoj-ai.webp" width="1268" height="1128" loading="lazy" decoding="async" alt="An AI price estimate with its range, confidence and cited evidence"><span>AI estimate with cited evidence</span></a></li>
   </ul>
 </article>
-<article class="project grid is-mirror" id="automatioagentica" aria-labelledby="automatioagentica-h">
+<article class="project grid is-mirror" id="iris" aria-labelledby="iris-h">
+  <div class="rule" aria-hidden="true"></div>
+  <h3 class="p-title p-title--live" id="iris-h">
+    <span>Iris</span>
+    <span class="p-live">
+      <span class="p-live-mark" aria-hidden="true"></span>
+      <span class="p-live-word">Live</span>
+      <a href="https://iris.anon14none.dpdns.org/" target="_blank" rel="noopener">iris.anon14none.dpdns.org</a>
+    </span>
+  </h3>
+  <dl class="p-spec">
+    <div><dt>Language</dt><dd>Go, Rust</dd></div>
+    <div><dt>Built with</dt><dd>Go, Rust, ffmpeg, OpenRouter / Anthropic / OpenAI / DeepSeek, Cloudflare Tunnel</dd></div>
+    <div><dt>Source code</dt><dd><a href="https://github.com/shtmthw/Iris">github.com/shtmthw/<wbr>Iris</a></dd></div>
+  </dl>
+  <p class="p-what">Footage finder for a described shot</p>
+  <p class="p-desc">An openly licensed footage finder for video editors. Describe a shot and one request searches Pexels, Pixabay, Coverr, Unsplash, Wikimedia Commons, NASA, DVIDS, the U.S. National Archives, the Internet Archive, Europeana and Openverse at once. Only licences on an allowlist get through, non-commercial and no-derivatives are refused, and anything needing a second look is flagged. An LLM scores each candidate against the description, downloads the best ones and cuts source videos into short clips; every clip and image carries a licence badge and a credit line, with a CREDITS.md saved beside the files. YouTube Creative Commons videos are listed as links only and never downloaded. Upload a script instead and Iris extracts topics with categories, importance ratings, search terms and the excerpts they come from, ready to search one by one or by category. A Leads tab finds YouTube channels in a niche, scores the fit and collects published contact details for the team to pitch by hand. It runs as a local service on Windows, macOS and Linux, or as a hosted server behind Cloudflare Tunnel, with a small Rust key server that hands API keys to each install. Its clipcut Go library lets an LLM cut clips through four typed tools while Go validates every path and builds every ffmpeg argument list.</p>
+  <div class="p-stage has-side" data-stage data-loop>
+    <a class="frame frame--main" href="assets/shots/iris-results.webp" target="_blank" rel="noopener" style="--ar: 1513 / 1600" aria-label="Open the current Iris screenshot full size">
+      <img class="is-active" src="assets/shots/iris-results.webp" width="1513" height="1600" loading="lazy" decoding="async" alt="A finished Iris request: two clips cut from NASA spacewalk footage and four NASA photos, each with a licence badge and a Download button" data-slide data-n="1 of 6" data-cap="A finished request: clips, photos and credits" data-href="assets/shots/iris-results.webp">
+      <img src="assets/shots/iris-script-topics.webp" width="1600" height="1527" loading="lazy" decoding="async" alt="A script page: six topics found in a voiceover script, the first already searched with thumbnails of NASA launch photos, the others ready to search" data-slide data-n="2 of 6" data-cap="Topics found in a script" data-href="assets/shots/iris-script-topics.webp">
+      <img src="assets/shots/iris-form.webp" width="1600" height="1150" loading="lazy" decoding="async" alt="The Iris request form: a yellow search bar, media and source options, the request list and the API-key panel" data-slide data-n="3 of 6" data-cap="The request form and settings" data-href="assets/shots/iris-form.webp">
+      <img src="assets/shots/iris-progress.webp" width="1600" height="1033" loading="lazy" decoding="async" alt="A running Iris request at the cut stage, with the stage strip showing search, licence check, score and download done" data-slide data-n="4 of 6" data-cap="A request at the cut stage" data-href="assets/shots/iris-progress.webp">
+      <img src="assets/shots/iris-images.webp" width="1600" height="661" loading="lazy" decoding="async" alt="The image grid: four NASA launch photos with licence badges and View and Download buttons" data-slide data-n="5 of 6" data-cap="Images with licence badges" data-href="assets/shots/iris-images.webp">
+      <img src="assets/shots/iris-credits.webp" width="1600" height="786" loading="lazy" decoding="async" alt="The credits section listing a credit line for every clip and image, with Copy all credits buttons" data-slide data-n="6 of 6" data-cap="Ready-to-paste credit lines" data-href="assets/shots/iris-credits.webp">
+    </a>
+    <div class="loop-meta">
+      <p class="cap"><span class="cap-n">1 of 6</span> <span class="cap-t">A finished request: clips, photos and credits</span></p>
+      <div class="loop-ctl"><ol class="bars" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li></ol><button class="pause" type="button" aria-pressed="false">Pause</button></div>
+    </div>
+    <a class="frame frame--side" href="assets/shots/iris-phone-results.webp" target="_blank" rel="noopener" style="--ar: 720 / 1387"><img src="assets/shots/iris-phone-results.webp" width="720" height="1387" loading="lazy" decoding="async" alt="A finished Iris request on a phone in light mode, with the result count, clips and images"></a>
+    <p class="side-cap">A finished request on a phone</p>
+  </div>
+  <ul class="p-thumbs" aria-label="All screenshots">
+    <li><a href="assets/shots/iris-results.webp" target="_blank" rel="noopener" data-go="0"><img style="--ar: 1513 / 1600" src="assets/shots/iris-results.webp" width="1513" height="1600" loading="lazy" decoding="async" alt="A finished Iris request: two clips cut from NASA spacewalk footage and four NASA photos, each with a licence badge and a Download button"><span>A finished request: clips, photos and credits</span></a></li>
+    <li><a href="assets/shots/iris-script-topics.webp" target="_blank" rel="noopener" data-go="1"><img style="--ar: 1600 / 1527" src="assets/shots/iris-script-topics.webp" width="1600" height="1527" loading="lazy" decoding="async" alt="A script page: six topics found in a voiceover script, the first already searched with thumbnails of NASA launch photos, the others ready to search"><span>Topics found in a script</span></a></li>
+    <li><a href="assets/shots/iris-form.webp" target="_blank" rel="noopener" data-go="2"><img style="--ar: 1600 / 1150" src="assets/shots/iris-form.webp" width="1600" height="1150" loading="lazy" decoding="async" alt="The Iris request form: a yellow search bar, media and source options, the request list and the API-key panel"><span>The request form and settings</span></a></li>
+    <li><a href="assets/shots/iris-progress.webp" target="_blank" rel="noopener" data-go="3"><img style="--ar: 1600 / 1033" src="assets/shots/iris-progress.webp" width="1600" height="1033" loading="lazy" decoding="async" alt="A running Iris request at the cut stage, with the stage strip showing search, licence check, score and download done"><span>A request at the cut stage</span></a></li>
+    <li><a href="assets/shots/iris-images.webp" target="_blank" rel="noopener" data-go="4"><img style="--ar: 1600 / 661" src="assets/shots/iris-images.webp" width="1600" height="661" loading="lazy" decoding="async" alt="The image grid: four NASA launch photos with licence badges and View and Download buttons"><span>Images with licence badges</span></a></li>
+    <li><a href="assets/shots/iris-credits.webp" target="_blank" rel="noopener" data-go="5"><img style="--ar: 1600 / 786" src="assets/shots/iris-credits.webp" width="1600" height="786" loading="lazy" decoding="async" alt="The credits section listing a credit line for every clip and image, with Copy all credits buttons"><span>Ready-to-paste credit lines</span></a></li>
+  </ul>
+</article>
+<article class="project grid" id="automatioagentica" aria-labelledby="automatioagentica-h">
   <div class="rule" aria-hidden="true"></div>
   <h3 class="p-title p-title--long" id="automatioagentica-h">AutomatioAgentica</h3>
   <dl class="p-spec">
@@ -180,7 +223,7 @@
     </div>
   </div>
 </article>
-<article class="project grid" id="eaternity" aria-labelledby="eaternity-h">
+<article class="project grid is-mirror" id="eaternity" aria-labelledby="eaternity-h">
   <div class="rule" aria-hidden="true"></div>
   <h3 class="p-title" id="eaternity-h">eaternity</h3>
   <dl class="p-spec">
@@ -207,7 +250,7 @@
     <li><a href="assets/shots/eaternity-admin.webp" target="_blank" rel="noopener" data-go="2"><img style="--ar: 1600 / 1000" src="assets/shots/eaternity-admin.webp" width="1600" height="1000" loading="lazy" decoding="async" alt=""><span>Admin orders</span></a></li>
   </ul>
 </article>
-<article class="project grid is-mirror" id="scriptcast" aria-labelledby="scriptcast-h">
+<article class="project grid" id="scriptcast" aria-labelledby="scriptcast-h">
   <div class="rule" aria-hidden="true"></div>
   <h3 class="p-title" id="scriptcast-h">Scriptcast</h3>
   <dl class="p-spec">
@@ -234,7 +277,7 @@
     <li><a href="assets/shots/scriptcast-settings.webp" target="_blank" rel="noopener" data-go="1"><img style="--ar: 857 / 717" src="assets/shots/scriptcast-settings.webp" width="857" height="717" loading="lazy" decoding="async" alt="Scriptcast settings, Accounts tab, with the ElevenLabs key and Google Drive connection"><span>Settings, Accounts tab</span></a></li>
   </ul>
 </article>
-<article class="project grid" id="cart2heavy" aria-labelledby="cart2heavy-h">
+<article class="project grid is-mirror" id="cart2heavy" aria-labelledby="cart2heavy-h">
   <div class="rule" aria-hidden="true"></div>
   <h3 class="p-title" id="cart2heavy-h">cart2heavy</h3>
   <dl class="p-spec">

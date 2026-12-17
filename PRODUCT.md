@@ -16,7 +16,7 @@ A single-page portfolio for Matthew Baroi (GitHub `shtmthw`, YouTube `@anon14non
 
 ## Positioning
 
-He builds tools that make AI agents do real work, and every project on the page exists as a working repository with screenshots taken from it: a terminal agent harness with a sandboxed review mode, a price finder for Bangladesh that refuses to guess without evidence, a self-hosted social app with post-quantum encrypted media, and the pipeline that produces his own YouTube videos.
+He builds tools that make AI agents do real work, and every project on the page exists as a working repository with screenshots taken from it: a terminal agent harness with a sandboxed review mode, a price finder for Bangladesh that refuses to guess without evidence, a self-hosted social app with post-quantum encrypted media, an openly licensed footage finder for video editors, and the pipeline that produces his own YouTube videos.
 
 ## Operating Context
 
@@ -28,7 +28,7 @@ He builds tools that make AI agents do real work, and every project on the page 
 ## Capabilities and Constraints
 
 - Static site on GitHub Pages (`shtmthw.github.io`), plain HTML and CSS, no build step.
-- Seven featured projects, in this fixed order: optine, ponnoKhoj, jessDek, AutomatioAgentica, eaternity, Scriptcast, cart2heavy. Then three smaller ones: anonSend, memoryCleaner, Learning-projects.
+- Eight featured projects, in this fixed order: optine, jessDek, ponnoKhoj, Iris, AutomatioAgentica, eaternity, Scriptcast, cart2heavy. Then three smaller ones: anonSend, memoryCleaner, Learning-projects.
 - Three exits: email (`mathiwasbaroi@gmail.com`), the GitHub repositories, the YouTube channel.
 
 ## Brand Commitments
@@ -39,7 +39,7 @@ He builds tools that make AI agents do real work, and every project on the page 
 
 ## Evidence on Hand
 
-- Screenshots for six projects in `assets/shots/` (webp, up to 1600px wide), taken from each project's own repository. AutomatioAgentica has no screenshot; its pipeline is shown as a step diagram.
+- Screenshots for seven projects in `assets/shots/` (webp, up to 1600px wide), taken from each project's own repository. AutomatioAgentica has no screenshot; its pipeline is shown as a step diagram.
 - Public repositories for every project under `github.com/shtmthw`.
 - No testimonials, employer names, client names, usage numbers or benchmarks exist. Do not invent them.
 
