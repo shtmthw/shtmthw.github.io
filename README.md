@@ -13,7 +13,7 @@ My portfolio. One static page, plain HTML and CSS, no build step.
 
 - Content: `index.html`
 - Styles: `styles.css`
-- Motion (red field wipe, screenshot loops, pause): `main.js`
+- Motion (red field wipe, screenshot loops, pause, theme switch, counted facts, scroll reveals, section index bar): `main.js`
 - Font: `assets/fonts/archivo-latin-var.woff2` (Archivo, self-hosted)
 - Screenshots: `assets/shots/` (webp, max 1600 px on the long edge, each with a `.json` provenance sidecar)
 
