@@ -19,6 +19,9 @@
   --muted: #5a5a58;
   --hair: rgba(18, 18, 18, 0.06);
   --soft: rgba(18, 18, 18, 0.16);
+  --body: #1c1c1c;
+  --band: #121212;
+  --index-h: 52px;
 
   --gap: 24px;
   --edge: 24px;
@@ -31,6 +34,30 @@
   color-scheme: light;
 }
 
+/* dark: the same poster printed in reverse. Red stays red. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #121212;
+    --ink: #f1f1ee;
+    --muted: #a2a29f;
+    --hair: rgba(241, 241, 238, 0.07);
+    --soft: rgba(241, 241, 238, 0.18);
+    --body: #e2e2df;
+    --band: #000;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #121212;
+  --ink: #f1f1ee;
+  --muted: #a2a29f;
+  --hair: rgba(241, 241, 238, 0.07);
+  --soft: rgba(241, 241, 238, 0.18);
+  --body: #e2e2df;
+  --band: #000;
+  color-scheme: dark;
+}
+
 *,
 *::before,
 *::after { box-sizing: border-box; }
@@ -38,6 +65,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
+  scroll-padding-top: var(--index-h); /* anchors and focus land below the sticky index */
   scrollbar-width: none;
 }
 
@@ -138,7 +166,7 @@ header, main, footer {
 
 .hero {
   min-height: clamp(720px, 100svh, 960px);
-  grid-template-rows: auto auto auto auto 1fr auto;
+  grid-template-rows: auto auto auto auto auto 1fr auto;
 }
 
 .id {
@@ -154,7 +182,7 @@ header, main, footer {
 .id-role { grid-column: 3 / 7; white-space: nowrap; }
 
 .nav {
-  grid-column: 10 / 13;
+  grid-column: 10 / 14;
   grid-row: 1;
   display: grid;
   grid-template-columns: subgrid;
@@ -189,7 +217,7 @@ header, main, footer {
 
 .to-work {
   grid-column: 2 / 6;
-  grid-row: 6;
+  grid-row: 7;
   align-self: end;
   display: inline-flex;
   align-items: flex-start;
@@ -416,7 +444,7 @@ html:not(.js) .pause { display: none; }
   max-width: 62ch;
   font-size: 19px;
   line-height: 1.55;
-  color: #1c1c1c;
+  color: var(--body);
 }
 
 .p-stage {
@@ -479,6 +507,16 @@ html:not(.js) .pause { display: none; }
   line-height: 1.35;
   text-decoration: none;
 }
+.p-thumbs .thumb-frame {
+  display: block;
+  margin-bottom: 10px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--ink) 5%, var(--paper));
+  border-radius: 4px;
+  outline: 2px solid transparent;
+  outline-offset: 4px;
+  transition: outline-color 200ms ease;
+}
 .p-thumbs img {
   display: block;
   width: 100%;
@@ -486,15 +524,9 @@ html:not(.js) .pause { display: none; }
   aspect-ratio: 16 / 10;
   object-fit: contain;
   object-position: center top;
-  margin-bottom: 10px;
-  background: color-mix(in srgb, var(--ink) 5%, var(--paper));
-  border-radius: 4px;
-  outline: 2px solid transparent;
-  outline-offset: 4px;
-  transition: outline-color 200ms ease;
 }
-.p-thumbs a:hover img,
-.p-thumbs a[aria-current="true"] img { outline-color: var(--red); }
+.p-thumbs a:hover .thumb-frame,
+.p-thumbs a[aria-current="true"] .thumb-frame { outline-color: var(--red); }
 .p-thumbs a[aria-current="true"] { color: var(--ink); }
 
 /* AutomatioAgentica has no screenshots: its pipeline is the artwork */
@@ -618,7 +650,7 @@ html:not(.js) .pipeline li { opacity: 1; }
 .close {
   grid-template-rows: 12px auto auto auto;
   padding-bottom: 44px;
-  background: var(--ink);
+  background: var(--band);
   color: #fff;
 }
 .close::before {
@@ -836,7 +868,7 @@ html:not(.js) .pipeline li { opacity: 1; }
 
   .stage--hero {
     grid-column: 2 / 7;
-    grid-row: 5;
+    grid-row: 6;
     margin-top: 40px;
   }
   .stage--hero::before { grid-column: 3 / -1; }
@@ -893,8 +925,8 @@ html:not(.js) .pipeline li { opacity: 1; }
     width: 100%;
     height: auto;
     aspect-ratio: var(--ar, auto);
-    margin-bottom: 8px;
   }
+  .p-thumbs .thumb-frame { margin-bottom: 8px; }
 
   .is-mirror .p-desc,
   .is-mirror .p-thumbs { grid-column: 2 / 6; }
@@ -933,6 +965,193 @@ html:not(.js) .pipeline li { opacity: 1; }
   .bars li { flex: 1 1 0; width: auto; min-width: 12px; max-width: 48px; }
 }
 
+/* ---------- counted facts in the hero ---------- */
+
+.stats {
+  grid-column: 2 / 8;
+  grid-row: 5;
+  display: grid;
+  grid-template-columns: subgrid;
+  margin-top: clamp(36px, 6vh, 72px);
+}
+.stats div {
+  grid-column: span 2;
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 6px;
+}
+.stats dt { font-size: 15px; font-weight: 700; line-height: 1.35; }
+.stats dd {
+  font-size: clamp(40px, 4.4vw, 64px);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- theme switch ---------- */
+
+.theme-btn {
+  justify-self: start;
+  align-self: start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 160ms ease;
+  cursor: pointer;
+}
+.theme-btn:hover { text-decoration-color: var(--red); }
+html:not(.theme-ready) .theme-btn { display: none; }
+
+/* the switch crossfades: a view transition where the browser has one,
+   otherwise colours fade on every element for a moment */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 200ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+html.theme-fading,
+html.theme-fading *,
+html.theme-fading *::before,
+html.theme-fading *::after {
+  transition-property: background-color, color, border-color, text-decoration-color, outline-color, fill, stroke !important;
+  transition-duration: 200ms !important;
+  transition-timing-function: ease-out !important;
+  transition-delay: 0s !important;
+}
+
+/* ---------- section index ----------
+   Sticks to the top once the hero has scrolled away. A red bar slides
+   under the section in view. Without JavaScript it is a plain link row. */
+
+.index {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--paper);
+  border-bottom: 1px solid var(--soft);
+}
+.index-track {
+  grid-column: 2 / 14;
+  position: relative;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.index-track::-webkit-scrollbar { display: none; }
+.index-list {
+  display: flex;
+  gap: 28px;
+  width: max-content;
+  min-width: 100%;
+  padding: 0;
+  list-style: none;
+}
+.index-list a {
+  display: flex;
+  align-items: center;
+  height: var(--index-h);
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.index-list a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--red);
+}
+.index-list a[aria-current="true"]:hover { text-decoration: none; }
+.index-list li:last-child { margin-left: auto; }
+.index-mark {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 3px;
+  background: var(--red);
+  opacity: 0;
+  pointer-events: none;
+}
+.index.is-tracking .index-mark { opacity: 1; }
+
+/* ---------- motion added on top of the stage wipe ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* 1. the opening lines rise into place, 60ms apart (pure CSS, so text
+        still appears if JavaScript never runs) */
+  .id-name, .id-role, .nav > *, .statement, .cv, .stats {
+    animation: rise 400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--i, 0) * 60ms);
+  }
+  .id-name { --i: 0; }
+  .id-role { --i: 1; }
+  .nav > :nth-child(1) { --i: 2; }
+  .nav > :nth-child(2) { --i: 3; }
+  .nav > :nth-child(3) { --i: 4; }
+  .nav > :nth-child(4) { --i: 5; }
+  .statement { --i: 3; }
+  .cv { --i: 5; }
+  .stats { --i: 7; }
+
+  /* 2. project text fades up once as it scrolls into view */
+  .reveal-on [data-reveal]:not(.is-revealed) {
+    opacity: 0;
+    translate: 0 12px;
+  }
+  .reveal-on [data-reveal] {
+    transition:
+      opacity 400ms cubic-bezier(0.22, 1, 0.36, 1),
+      translate 400ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(var(--rd, 0) * 60ms);
+  }
+
+  /* 3. the index bar glides between sections */
+  .index-mark {
+    transition:
+      translate 300ms cubic-bezier(0.22, 1, 0.36, 1),
+      width 300ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 200ms ease-out;
+  }
+
+  /* 4. thumbnails lift 2px and the screenshot zooms 2% inside its frame */
+  .p-thumbs a { transition: translate 250ms cubic-bezier(0.22, 1, 0.36, 1); }
+  .p-thumbs img { transition: scale 300ms cubic-bezier(0.22, 1, 0.36, 1); }
+  @media (hover: hover) {
+    .p-thumbs a:hover { translate: 0 -2px; }
+    .p-thumbs a:hover img { scale: 1.02; }
+  }
+  .p-thumbs a:focus-visible { translate: 0 -2px; }
+  .p-thumbs a:focus-visible img { scale: 1.02; }
+}
+
+@keyframes rise {
+  from { opacity: 0; translate: 0 8px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@media (max-width: 719px) {
+  :root { --index-h: 46px; }
+  .stats {
+    grid-column: 2 / 6;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 12px;
+    margin-top: 28px;
+  }
+  .stats div { grid-column: auto; }
+  .stats dt { font-size: 13px; }
+  .stats dd { font-size: clamp(34px, 11vw, 48px); }
+  .nav .theme-btn { display: inline-flex; align-items: center; min-height: 32px; }
+  .index-track { grid-column: 1 / -1; padding-inline: 8px; }
+  .index-list { gap: 20px; }
+  .index-list a { font-size: 14px; }
+  .index-list li:last-child { margin-left: 0; padding-right: 8px; }
+}
+
 /* ---------- phone screenshot viewer ---------- */
 
 .lightbox {
@@ -945,10 +1164,10 @@ html:not(.js) .pipeline li { opacity: 1; }
   margin: 0;
   padding: 0;
   border: 0;
-  background: var(--ink);
+  background: var(--band);
   color: #fff;
 }
-.lightbox::backdrop { background: var(--ink); }
+.lightbox::backdrop { background: var(--band); }
 .lightbox img {
   position: absolute;
   inset: 0;

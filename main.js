@@ -1,5 +1,7 @@
 // The red stage wipes in when a project arrives, then its screenshots
 // cycle in place. Hover, focus or the Pause button stops the loop.
+// Below that: the theme switch, the counted facts, project text that
+// fades up once, and the section index bar.
 // Without JavaScript, or with reduced motion, everything is static.
 (() => {
   if (!("IntersectionObserver" in window)) return;
@@ -213,4 +215,219 @@
       returnFocus?.focus?.();
     });
   }
+})();
+
+// Theme switch. The page follows the system setting until someone picks;
+// the pick is saved, and an inline script in <head> applies it before paint.
+(() => {
+  const root = document.documentElement;
+  const button = document.querySelector(".theme-btn");
+  const meta = document.querySelector('meta[name="theme-color"]');
+  const systemDark = matchMedia("(prefers-color-scheme: dark)");
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  const current = () => root.dataset.theme || (systemDark.matches ? "dark" : "light");
+  let fadeTimer = 0;
+
+  const sync = () => {
+    const theme = current();
+    const other = theme === "dark" ? "light" : "dark";
+    if (button) {
+      button.textContent = other === "dark" ? "Dark" : "Light";
+      button.setAttribute("aria-label", `Switch to ${other} theme`);
+    }
+    if (meta) meta.setAttribute("content", theme === "dark" ? "#121212" : "#F4F4F2");
+  };
+
+  sync();
+  systemDark.addEventListener?.("change", sync);
+  if (!button) return;
+  root.classList.add("theme-ready");
+
+  button.addEventListener("click", () => {
+    const next = current() === "dark" ? "light" : "dark";
+    const apply = () => {
+      root.dataset.theme = next;
+      try {
+        localStorage.setItem("theme", next);
+      } catch {
+        // private mode: the choice lasts for this visit only
+      }
+      sync();
+    };
+    if (still.matches) {
+      apply();
+    } else if (typeof document.startViewTransition === "function") {
+      document.startViewTransition(apply);
+    } else {
+      root.classList.add("theme-fading");
+      void root.offsetWidth;
+      apply();
+      clearTimeout(fadeTimer);
+      fadeTimer = setTimeout(() => root.classList.remove("theme-fading"), 260);
+    }
+  });
+})();
+
+// Counted facts: each number counts up once when it is first seen.
+// The real number is in the HTML, so it shows as-is without JavaScript.
+(() => {
+  if (!("IntersectionObserver" in window)) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const numbers = [...document.querySelectorAll("[data-count]")];
+  if (!numbers.length) return;
+
+  const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+  const count = (el) => {
+    const to = Number(el.dataset.count);
+    const duration = 700;
+    let start = 0;
+    const tick = (now) => {
+      if (!start) start = now;
+      const t = Math.min(1, (now - start) / duration);
+      el.textContent = String(Math.round(to * easeOut(t)));
+      if (t < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+
+  numbers.forEach((el) => {
+    el.closest("dd")?.setAttribute("aria-label", el.closest("dd").textContent.trim());
+    el.textContent = "0";
+  });
+  const watch = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        watch.unobserve(entry.target);
+        // start once the row has risen into place
+        setTimeout(() => count(entry.target), 320);
+      }
+    },
+    { threshold: 0.6 }
+  );
+  numbers.forEach((el) => watch.observe(el));
+})();
+
+// Project text fades up once as it scrolls into view. Anything already on
+// screen when the page loads is left alone, so nothing blinks out.
+(() => {
+  if (!("IntersectionObserver" in window)) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const items = [];
+  const mark = (el, order) => {
+    if (!el) return;
+    el.setAttribute("data-reveal", "");
+    el.style.setProperty("--rd", String(order));
+    items.push(el);
+  };
+  document.querySelectorAll(".project").forEach((project) => {
+    [".p-title", ".p-what", ".p-spec", ".p-desc", ".p-thumbs"].forEach((selector, order) =>
+      mark(project.querySelector(selector), order)
+    );
+  });
+  mark(document.querySelector(".also-h"), 0);
+  document.querySelectorAll(".also-list li").forEach((row, k) => mark(row, k + 1));
+
+  const height = window.innerHeight;
+  items.forEach((el) => {
+    const box = el.getBoundingClientRect();
+    if (box.top < height && box.bottom > 0) el.classList.add("is-revealed");
+  });
+
+  const reveal = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add("is-revealed");
+        reveal.unobserve(entry.target);
+      }
+    },
+    { rootMargin: "0px 0px -8% 0px" }
+  );
+  items.forEach((el) => {
+    if (!el.classList.contains("is-revealed")) reveal.observe(el);
+  });
+  document.documentElement.classList.add("reveal-on");
+})();
+
+// Section index: a red bar slides under the section in view, and on
+// narrow screens the row scrolls sideways to keep that name visible.
+(() => {
+  const nav = document.querySelector(".index");
+  if (!nav) return;
+  const track = nav.querySelector(".index-track");
+  const bar = nav.querySelector(".index-mark");
+  const links = [...nav.querySelectorAll(".index-list a")];
+  const targets = links.map((link) => document.getElementById(link.getAttribute("href").slice(1)));
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  let active = -1;
+  let queued = false;
+
+  const place = () => {
+    const link = links[active];
+    if (!link) {
+      nav.classList.remove("is-tracking");
+      return;
+    }
+    const jump = !nav.classList.contains("is-tracking");
+    if (jump) bar.style.transition = "none";
+    bar.style.width = `${link.offsetWidth}px`;
+    bar.style.translate = `${link.offsetLeft}px 0`;
+    if (jump) {
+      void bar.offsetWidth;
+      bar.style.transition = "";
+    }
+    nav.classList.add("is-tracking");
+  };
+
+  const keepVisible = (link) => {
+    if (track.scrollWidth <= track.clientWidth) return;
+    const left = link.offsetLeft;
+    const right = left + link.offsetWidth;
+    if (left >= track.scrollLeft + 16 && right <= track.scrollLeft + track.clientWidth - 16) return;
+    track.scrollTo({
+      left: left - (track.clientWidth - link.offsetWidth) / 2,
+      behavior: still.matches ? "auto" : "smooth"
+    });
+  };
+
+  const setActive = (next) => {
+    if (next === active) return;
+    links[active]?.removeAttribute("aria-current");
+    active = next;
+    const link = links[active];
+    if (link) {
+      link.setAttribute("aria-current", "true");
+      keepVisible(link);
+    }
+    place();
+  };
+
+  const measure = () => {
+    queued = false;
+    const doc = document.documentElement;
+    if (window.scrollY + window.innerHeight >= doc.scrollHeight - 2) {
+      setActive(targets.length - 1);
+      return;
+    }
+    const line = window.innerHeight * 0.35;
+    let found = -1;
+    targets.forEach((target, k) => {
+      if (target && target.getBoundingClientRect().top <= line) found = k;
+    });
+    setActive(found);
+  };
+  const queue = () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(measure);
+  };
+
+  window.addEventListener("scroll", queue, { passive: true });
+  window.addEventListener("resize", () => {
+    place();
+    queue();
+  });
+  document.fonts?.ready.then(place);
+  measure();
 })();

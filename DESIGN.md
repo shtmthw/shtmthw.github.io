@@ -141,6 +141,8 @@ Density is low around the work and high inside it. Type does the hierarchy throu
 
 Motion is a single orchestrated idea: as a project arrives, its red field wipes in from the grid column edge and its screenshots start cycling in place with a filling progress bar. Everything stops for hover, focus, the Pause control or reduced motion.
 
+Around that idea sit small, quiet moves, each 150 to 400ms on an ease-out curve: the opening lines rise 8px into place 60ms apart, project text fades up 12px once as it scrolls into view, the hero's counted facts count up once, a red bar glides under the active name in the section index, thumbnails lift 2px while their screenshot zooms 2% inside its frame, and the light and dark themes crossfade over 200ms. Under reduced motion all of them are off, and without JavaScript every word and number is already in place.
+
 **Key Characteristics:**
 - Paper, ink, one red; red only as full-height fields and the active state.
 - Archivo throughout, 800 for project names with very tight tracking.
@@ -170,6 +172,9 @@ A strict three-colour poster palette: warm-neutral paper, near-black ink, and on
 **The Field, Not the Frame Rule.** Screenshots are never boxed. They hang on the red field, overlapping its inner edge; the field carries them.
 
 **The Alternating Field Rule.** Project entries alternate sides. Odd entries (optine, ponnoKhoj, AutomatioAgentica, Scriptcast) bleed the red field off the right edge with the text on the left; even entries (`.is-mirror`: jessDek, Iris, eaternity, cart2heavy) bleed it off the left edge, move the description and thumbnails to the right, start the field level with the description and drop the screenshots 40px onto it. The title and spec table never move, and the field always wipes in from its grid-column edge outward.
+
+### Dark Theme
+The same poster printed in reverse: paper becomes `#121212`, ink becomes `#f1f1ee`, muted graphite `#a2a29f`, hairlines and dividers keep their opacity in light ink, and the close band and phone viewer drop to `#000`. Signal red and white-on-red are unchanged. The page follows the system setting until the visitor presses the theme switch; the choice is saved and applied before first paint.
 
 ## Typography
 
@@ -225,6 +230,15 @@ A 2px ink bar across content columns 1 to 12. It opens every project, the "Also 
 - **Projects link:** No underline, 700 weight, with a drawn 16 x 36 down arrow that drops 6px on hover (400ms, poster ease).
 - **Live site:** jessDek's and Iris's live URLs sit beside their names on the title baseline, with a 10px signal-red square and the literal word "Live" before each. The square is the active-state red; the URL keeps the standard underline and turns red on hover.
 
+### Section Index
+A slim row of every project name, "Also built" and "Contact", sticky to the top once the hero scrolls away: paper ground, 15px names at 500 with no underline (red underline on hover), a 1px divider below. The section in view gets a 3px signal-red bar under its name that glides between names; square, like the progress bars, never a rounded pill. On narrow screens the row scrolls sideways and keeps the active name in view. Without JavaScript it is a plain row of links.
+
+### Theme Switch
+The fourth item in the top row after Email, GitHub and YouTube: a text button reading "Dark" or "Light" (the theme it switches to), underlined like a link. Hidden without JavaScript, where the system setting decides.
+
+### Counted Facts
+Three facts under Now and Before: "4+ Years programming", "8 Featured projects", "2 Live sites". The number at 800 weight and 40 to 64px with tabular figures, the label beneath it as a 15px Label. Each counts up from 0 once when seen.
+
 ### Pause Control
 A text button, not a pill: 14px, weight 700, underlined like a link, no border or fill. Toggles between "Pause" and "Play" with `aria-pressed`. Hidden without JavaScript and under reduced motion.
 
@@ -238,7 +252,7 @@ The field a project's screenshots hang on. A red block begins one column in from
 One bar per slide, 48px x 3px, 8px apart, track at 22% of the current colour. The active bar fills left to right over the dwell time (4.6s) and finished bars stay full. On phones bars flex down to fit, capped at 48px.
 
 ### Screenshot Thumbnails
-The remaining screenshots of each project, under its description: auto-sized images up to 150px tall (120px medium, 96px phones), 4px radius, captions in muted graphite at 14px with their counter. Hover or the active slide draws a 2px red outline at 4px offset and the caption turns ink. Clicking a thumbnail jumps the loop to that slide; on phones a thumbnail or the stage opens the viewer below instead.
+The remaining screenshots of each project, under its description: auto-sized images up to 150px tall (120px medium, 96px phones), 4px radius, captions in muted graphite at 14px with their counter. Hover or the active slide draws a 2px red outline at 4px offset and the caption turns ink. On hover or keyboard focus the thumbnail lifts 2px and the screenshot zooms 2% inside its rounded frame; no shadow, per the Print Rule. Clicking a thumbnail jumps the loop to that slide; on phones a thumbnail or the stage opens the viewer below instead.
 
 ### Phone Viewer
 On phones, tapping a screenshot opens it in a full-screen ink viewer with "Close", "Previous" and "Next" text controls (arrow keys step too, Escape or the empty backdrop closes). The image is shown whole at contain, so the phone-shaped slides stay legible; larger screens keep the loop and the new-tab links.
