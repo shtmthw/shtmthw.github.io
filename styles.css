@@ -240,6 +240,8 @@ header, main, footer {
   font-size: 18px;
 }
 
+@media (max-width: 1099px) { .to-work { gap: 14px; } }
+
 /* the red stage: the field a screenshot hangs on */
 
 .stage--hero {
@@ -1155,10 +1157,130 @@ html.theme-fading *::after {
   .stats dt { font-size: 13px; }
   .stats dd { font-size: clamp(34px, 11vw, 48px); }
   .nav .theme-btn { display: inline-flex; align-items: center; min-height: 32px; }
-  .index-track { grid-column: 1 / -1; padding-inline: 8px; }
+  .index-track { grid-column: 1 / -1; padding-inline: 20px; }
   .index-list { gap: 20px; }
   .index-list a { font-size: 14px; }
-  .index-list li:last-child { margin-left: 0; padding-right: 8px; }
+  .index-list li:last-child { margin-left: 0; padding-right: 20px; }
+}
+
+/* touch screens keep the last tapped link in :hover, so leave the red line to the bar */
+@media (hover: none) {
+  .index-list a:hover { text-decoration: none; }
+}
+
+/* ---------- phones ----------
+   Order: name, what it is, screenshots, facts, description. The screenshots
+   come first, the thumbnails swipe sideways, and a long description shows its
+   first lines with the rest one tap away (all of it without JavaScript). */
+
+.more { display: none; }
+
+@media (max-width: 719px) {
+  /* the top row stays on one line */
+  .hero .id { grid-column: 2 / 6; }
+  .hero .nav {
+    grid-column: 2 / 6;
+    justify-self: end;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 0 0;
+  }
+  .hero .nav > * { display: inline-flex; align-items: center; align-self: center; min-height: 40px; line-height: 1.45; }
+  .hero .id-name, .hero .id-role { width: max-content; }
+  @media (max-width: 359px) { .hero .nav { gap: 7px; font-size: 12px; } .hero .id { font-size: 14px; } }
+
+  .hero .to-play {
+    display: inline-flex;
+    align-items: center;
+    grid-column: 2 / 6;
+    grid-row: 6;
+    min-height: 44px;
+    margin-top: 18px;
+    padding: 0;
+    font-size: 17px;
+    font-weight: 700;
+  }
+  .hero .stage--hero { grid-row: 7; margin-top: 22px; }
+
+  .project { padding-top: 40px; padding-bottom: 72px; }
+  .project .p-stage { grid-row: 4; margin-top: 52px; }
+  .project .p-thumbs { grid-row: 5; }
+  .project .p-spec { grid-row: 6; }
+  .project .p-desc { grid-row: 7; }
+  .project .more { grid-row: 8; }
+
+  /* as tall as its first screenshot, so no gap opens above the caption */
+  .p-stage .frame--main { aspect-ratio: max(1.3, var(--ar)); }
+  .p-stage .loop-meta { padding-top: 16px; }
+  .loop-ctl { margin-top: 4px; }
+  .pause { min-height: 44px; }
+  .p-stage .pause { padding-inline: 8px; margin-right: -8px; }
+
+  /* thumbnails: one row that swipes, from edge to edge */
+  .project .p-thumbs {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 16px;
+    columns: auto;
+    margin-top: 16px;
+    padding: 8px 20px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 20px;
+    scrollbar-width: none;
+  }
+  .project .p-thumbs::-webkit-scrollbar { display: none; }
+  .project .p-thumbs li {
+    flex: none;
+    min-width: 104px;
+    margin: 0;
+    scroll-snap-align: start;
+  }
+  .project .p-thumbs a { width: auto; }
+  .project .p-thumbs .thumb-frame { width: max-content; }
+  .project .p-thumbs img { width: auto; height: 128px; max-width: none; }
+  .project .p-thumbs a > span { display: block; width: 0; min-width: 100%; }
+
+  /* facts: label on the left, value on the right, like Now and Before */
+  .project .p-spec { display: block; margin-top: 28px; padding: 0; }
+  .project .p-spec div,
+  .project .p-spec div:last-child {
+    display: grid;
+    grid-template-columns: 100px minmax(0, 1fr);
+    padding-block: 10px;
+    border-top: 1px solid var(--soft);
+  }
+  .project .p-spec dd { margin-top: 0; }
+  .project .p-spec a { display: inline-block; padding-block: 10px; margin-block: -10px; }
+
+  .project .p-desc { margin-top: 18px; }
+  .js .p-desc.is-short {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 6;
+    overflow: hidden;
+  }
+  .more {
+    display: block;
+    grid-column: 2 / 6;
+    justify-self: start;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+  }
+
+  .also-list a { display: inline-block; padding-block: 8px; margin-block: -8px; }
+  .p-live a, .close-links a { display: inline-block; padding-block: 10px; margin-block: -10px; }
 }
 
 /* ---------- phone screenshot viewer ---------- */

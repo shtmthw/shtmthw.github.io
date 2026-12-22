@@ -2,6 +2,39 @@
 // Each one is built around what the project does.
 import { line } from "./world.js";
 
+// The same screenshots as the home page, from ../assets/shots.
+const shot = (file, width, height, title) => ({ file, width, height, title });
+
+const STEPS = [
+  "script.md + plan.md",
+  "validate, approve",
+  "translate, scenes",
+  "voice, render, assemble",
+  "subtitles, verify, deliver",
+  "final-video.mp4"
+];
+
+const BLADES = [
+  shot("iris-clips", 1375, 868),
+  shot("iris-phone-results", 486, 992),
+  shot("iris-script", 1375, 868)
+];
+
+/** Pictures side by side on a shelf. `rise` lifts each stand a little more. */
+function gallery(w, shots, { x = 0, y, z, height, gap = 0.35, rise = 0 }) {
+  const widths = shots.map((s) => (height * s.width) / s.height);
+  const total = widths.reduce((a, b) => a + b, 0) + gap * (shots.length - 1);
+  if (!rise) w.block(total + 0.5, y, 1, { x, z });
+  let left = x - total / 2;
+  shots.forEach((s, i) => {
+    const middle = left + widths[i] / 2;
+    const top = y + rise * i;
+    if (rise) w.block(widths[i] + gap, top, 1, { x: middle, z });
+    w.picture(s, height, { x: middle, y: top, z });
+    left += widths[i] + gap;
+  });
+}
+
 // `view` is where the camera looks (y), how high it stands, and the box that
 // has to fit on screen.
 export const LEVELS = [
@@ -11,8 +44,17 @@ export const LEVELS = [
     what: "Agent harness for the terminal",
     hint: "One row, nothing hidden.",
     throws: 4,
-    view: { y: 1.4, up: 4.2, wide: 9.5, tall: 5 },
+    view: { y: 2.6, up: 4.8, wide: 10.5, tall: 6.6 },
     build(w) {
+      gallery(
+        w,
+        [
+          shot("optine-launcher", 1510, 964, "Launcher with the command palette"),
+          shot("optine-session", 1518, 1331, "Fixing a failing test"),
+          shot("optine-review-diff", 1518, 1331, "Secure Mode review of a staged change")
+        ],
+        { y: 3.3, z: -5, height: 2.7 }
+      );
       const size = 2.7;
       for (const { char, x, width, drop } of line("optine", size)) {
         // Each letter has its own stand, so a "p" can hang below the line.
@@ -28,8 +70,18 @@ export const LEVELS = [
     what: "Self-hosted social app",
     hint: "A deck of cards. Hit it low.",
     throws: 2,
-    view: { y: 2.2, up: 4.6, wide: 11.5, tall: 6.5 },
+    view: { y: 3.5, up: 5.2, wide: 12, tall: 8.4 },
     build(w) {
+      gallery(
+        w,
+        [
+          shot("jessdek-card", 739, 1600, "The card studio"),
+          shot("jessdek-discover", 1600, 1000, "The Discover deck"),
+          shot("jessdek-chat", 1600, 1000, "A group chat with replies and reactions"),
+          shot("jessdek-phone", 739, 1600, "A direct chat on a phone")
+        ],
+        { y: 5, z: -5, height: 2.8 }
+      );
       const size = 2.6;
       const spots = line("jessDek", size, 0.16);
       const card = (width, height, depth, at) =>
@@ -59,8 +111,18 @@ export const LEVELS = [
     what: "Price finder for Bangladesh",
     hint: "Cheapest first. The high ones fall hardest.",
     throws: 6,
-    view: { y: 2.4, up: 4.8, wide: 13.5, tall: 7 },
+    view: { y: 3.7, up: 5.6, wide: 13.5, tall: 8.8 },
     build(w) {
+      gallery(
+        w,
+        [
+          shot("ponnokhoj-home", 1268, 900, "Search a product and pick a location"),
+          shot("ponnokhoj-local", 1268, 1192, "Local shops, cheapest first"),
+          shot("ponnokhoj-online-prices", 1268, 1309, "Online prices from five shops"),
+          shot("ponnokhoj-ai", 1268, 1128, "AI estimate with cited evidence")
+        ],
+        { y: 2.6, z: -5, height: 2.7, rise: 1 }
+      );
       const size = 2.5;
       line("ponnoKhoj", size, 0.1).forEach(({ char, x, width }, i) => {
         const high = 0.5 + i * 0.36;
@@ -76,14 +138,22 @@ export const LEVELS = [
     what: "Footage finder and lead collector",
     hint: "Wait for the shutter to open.",
     throws: 5,
-    view: { y: 3.1, up: 5.2, wide: 8.6, tall: 6.6 },
+    view: { y: 3.1, up: 5.2, wide: 10.5, tall: 6.8 },
     build(w) {
+      [
+        shot("iris-form", 1375, 868, "The request form and request list"),
+        shot("iris-results", 1375, 868, "A finished request")
+      ].forEach((s, i) => {
+        const side = i ? 1 : -1;
+        w.block(3.9, 1.1, 1, { x: side * 5.3, z: -2.6, turn: -side * 0.35 });
+        w.picture(s, 2.3, { x: side * 5.3, y: 1.1, z: -2.6, turn: -side * 0.35 });
+      });
       const size = 3.8;
       for (const { char, x, width } of line("Iris", size, 0.2)) {
         w.block(width + 0.2, 1.5, 1.4, { x });
         w.letter(char, { x, y: 1.5, size, depth: 0.6, density: 0.55 });
       }
-      const shutter = w.shutter({ y: 5.7, z: 2.2, radius: 4.5, blades: 3, width: 1.5 });
+      const shutter = w.shutter({ y: 5.7, z: 2.2, radius: 4.5, blades: 3, width: 1.7, shots: BLADES });
       w.mover((t) => {
         const angle = t * 0.9;
         shutter.body.setNextKinematicRotation({ x: 0, y: 0, z: Math.sin(angle / 2), w: Math.cos(angle / 2) });
@@ -96,7 +166,8 @@ export const LEVELS = [
     what: "Video production pipeline",
     hint: "One push at the start does the rest.",
     throws: 2,
-    view: { y: 0.5, up: 8.5, wide: 12.5, tall: 7 },
+    linger: 4.5, // the big ones fall last, so give them time
+    view: { y: 2, up: 8.6, wide: 13.5, tall: 10 },
     build(w) {
       // The word stands like dominoes. It starts facing the player, swings
       // out to the right, and straightens up again at the far end.
@@ -110,6 +181,15 @@ export const LEVELS = [
         x += Math.sin(heading) * gap;
         z -= Math.cos(heading) * gap;
       });
+      // This project has no screenshots, so its six pipeline steps finish the
+      // chain: each one is bigger than the one that knocks it over.
+      z -= 0.15;
+      STEPS.forEach((text, i) => {
+        const high = 2.1 * 1.23 ** i;
+        const wide = 2.8 + i * 0.7;
+        w.picture({ step: i + 1, text, width: wide, height: high }, high, { x, z, depth: 0.24, stand: 0.24, tough: 9 });
+        z -= high * 0.52;
+      });
     }
   },
   {
@@ -118,11 +198,17 @@ export const LEVELS = [
     what: "Food-ordering app",
     hint: "The table never stops turning.",
     throws: 6,
-    view: { y: 1.5, up: 5.6, wide: 10.5, tall: 6 },
+    view: { y: 2.9, up: 7, wide: 11, tall: 8.6 },
     build(w) {
       const radius = 3.7;
       const speed = 0.32;
       const table = w.drum(radius + 0.75, 0.9, { move: "kinematic" });
+      const menu = shot("eaternity-menu", 1600, 1000, "The menu, grouped by category");
+      const cart = shot("eaternity-cart", 1600, 1000, "The cart with a running total");
+      const admin = shot("eaternity-admin", 1600, 1000, "Admin orders");
+      // One in the middle of the table, with the cart on its back.
+      w.picture(menu, 2.5, { y: 0.9, back: cart });
+      gallery(w, [cart, admin], { y: 3.6, z: -7, height: 2.9 });
       [..."eaternity"].forEach((char, i, all) => {
         const angle = (i / all.length) * Math.PI * 2 - 0.9;
         w.letter(char, { x: Math.sin(angle) * radius, y: 0.9, z: Math.cos(angle) * radius, turn: angle, size: 2.7 });
@@ -139,8 +225,16 @@ export const LEVELS = [
     what: "Script to voiceover, filed and sent",
     hint: "Start at the top and let it roll down.",
     throws: 6,
-    view: { y: 3.7, up: 6.4, wide: 9, tall: 9.4 },
+    view: { y: 3.7, up: 6.4, wide: 11.5, tall: 9.4 },
     build(w) {
+      [
+        shot("scriptcast-macos", 533, 614, "A finished run on macOS"),
+        shot("scriptcast-linux", 680, 940, "The same run on Linux")
+      ].forEach((s, i) => {
+        const side = i ? 1 : -1;
+        w.block(3, 2.2, 1, { x: side * 4.7, z: 0.4, turn: -side * 0.3 });
+        w.picture(s, 3.3, { x: side * 4.7, y: 2.2, z: 0.4, turn: -side * 0.3 });
+      });
       const size = 2.2;
       const rise = 1.5;
       const depth = 1.7;
@@ -162,8 +256,17 @@ export const LEVELS = [
     what: "Self-hosted shop",
     hint: "Aim ahead of the cart. The letters are heavy.",
     throws: 7,
-    view: { y: 2.4, up: 4.4, wide: 14.5, tall: 7 },
+    view: { y: 3.6, up: 5, wide: 14.5, tall: 8.6 },
     build(w) {
+      gallery(
+        w,
+        [
+          shot("cart2heavy-logistics", 1280, 800, "Logistics queue"),
+          shot("cart2heavy-home", 1280, 800, "The storefront"),
+          shot("cart2heavy-admin", 1280, 800, "Admin dashboard")
+        ],
+        { y: 5.2, z: -5, height: 2.7 }
+      );
       const parts = [];
       const part = (width, height, depth, at) => {
         const block = w.block(width, height, depth, { ...at, move: "kinematic" });
@@ -181,8 +284,8 @@ export const LEVELS = [
           letter.body.setLinvel({ x: 0, y: 0, z: 0 }, true);
         }
       };
-      load("heavy", 1, 2.5);
       load("cart2", 3.33, 2.5);
+      load("heavy", 1, 2.5);
 
       w.mover((t) => {
         // Eases in from rest, then rolls from side to side.

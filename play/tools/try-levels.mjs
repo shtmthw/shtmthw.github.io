@@ -17,6 +17,7 @@ for (const level of LEVELS) {
   const idle = new World(level);
   run(idle, 20);
   const fellAlone = idle.letters.filter((l) => l.down).map((l) => l.char).join("") || 0;
+  const brokeAlone = idle.pictures.length - idle.intact;
   idle.free();
 
   const used = [];
@@ -56,7 +57,7 @@ for (const level of LEVELS) {
   }
   const mean = (a) => (a.length ? (a.reduce((x, y) => x + y, 0) / a.length).toFixed(1) : "none");
   console.log(
-    `${level.name.padEnd(18)} falls alone: ${fellAlone}  cleared ${used.length}/${tries}` +
+    `${level.name.padEnd(18)} falls alone: ${fellAlone}, ${brokeAlone} pictures  cleared ${used.length}/${tries}` +
       `  best ${used.length ? Math.min(...used) : "none"} of ${level.throws}  average ${mean(used)}  left when lost ${mean(left)}  slowest throw ${cost.toFixed(0)} ms`
   );
 }

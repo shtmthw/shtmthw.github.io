@@ -308,6 +308,30 @@
   numbers.forEach((el) => watch.observe(el));
 })();
 
+// Phones show the first lines of each description, with the rest one tap
+// away. Larger screens always show all of it (the button is hidden there).
+(() => {
+  document.querySelectorAll(".p-desc").forEach((text, k) => {
+    text.id ||= `description-${k + 1}`;
+    text.classList.add("is-short");
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "more";
+    button.setAttribute("aria-controls", text.id);
+    const paint = () => {
+      const short = text.classList.contains("is-short");
+      button.textContent = short ? "Read all" : "Show less";
+      button.setAttribute("aria-expanded", String(!short));
+    };
+    button.addEventListener("click", () => {
+      text.classList.toggle("is-short");
+      paint();
+    });
+    paint();
+    text.after(button);
+  });
+})();
+
 // Project text fades up once as it scrolls into view. Anything already on
 // screen when the page loads is left alone, so nothing blinks out.
 (() => {

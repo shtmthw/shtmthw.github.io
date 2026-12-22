@@ -22,9 +22,9 @@ export function wake() {
 }
 
 /** `force` is how hard it was hit, `heft` (0 to 1) makes it lower. */
-export function knock(force, heft) {
+export function knock(force, heft, delay = 0) {
   if (!on || !context || context.state !== "running") return;
-  const now = context.currentTime;
+  const now = context.currentTime + delay;
   const loud = Math.min(1, force / 16) ** 1.4 * 0.4;
   if (loud < 0.006) return;
   const pitch = (620 - heft * 420) * (0.9 + Math.random() * 0.2);
@@ -53,4 +53,9 @@ export function knock(force, heft) {
   click.connect(band).connect(tap).connect(out);
   click.start(now);
   click.stop(now + 0.05);
+}
+
+/** A picture going to pieces: a clatter of small, high knocks. */
+export function smash() {
+  for (let i = 0; i < 9; i++) knock(13 - i, Math.random() * 0.15 - 0.45, i * 0.022 + Math.random() * 0.02);
 }

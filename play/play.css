@@ -220,7 +220,7 @@ body.play { overscroll-behavior: none; }
   .now-name { font-size: clamp(32px, 10.4vw, 48px); }
   .now-name.is-long { font-size: min(9.2vw, 48px); }
   .now-what { margin-top: 10px; font-size: 17px; }
-  .now-note { font-size: 15px; }
+  .now-note { min-height: 2.9em; font-size: 15px; }
   .throws { display: flex; align-items: center; gap: 14px; }
   .throws-n { flex: none; }
   .throws-bars { flex: 1; margin-top: 0; }

@@ -13,15 +13,15 @@
   <link rel="canonical" href="https://shtmthw.github.io/play/">
   <link rel="icon" href="../assets/favicon.svg?v=202612110452" type="image/svg+xml" sizes="any">
   <link rel="preload" href="../assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../styles.css?v=202612222300">
-  <link rel="stylesheet" href="play.css?v=202612222300">
+  <link rel="stylesheet" href="../styles.css?v=202612222359">
+  <link rel="stylesheet" href="play.css?v=202612222359">
   <link rel="modulepreload" href="vendor/three.module.min.js">
   <link rel="modulepreload" href="vendor/three.core.min.js">
   <link rel="modulepreload" href="vendor/rapier.es.js">
-  <script type="module" src="game.js?v=202612222300"></script>
+  <script type="module" src="game.js?v=202612222359"></script>
 </head>
 <body class="play">
-  <canvas class="scene" tabindex="0" aria-label="The game. Arrow keys aim, hold Space and let go to throw, A and D walk around, R starts the level again."></canvas>
+  <canvas class="scene" tabindex="0" aria-label="The game. Arrow keys aim, hold Space and let go to throw, A and D walk around, W and S look from higher or lower, plus and minus zoom, R starts the level again."></canvas>
 
   <header class="top">
     <div class="grid">
@@ -57,6 +57,7 @@
         <button class="text-btn" type="button" data-walk="-1">Walk left</button>
         <button class="text-btn" type="button" data-walk="1">Walk right</button>
         <button class="text-btn restart-btn" type="button">Restart</button>
+        <button class="text-btn free-btn" type="button" aria-pressed="false">Free play</button>
       </p>
     </section>
   </main>
