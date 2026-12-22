@@ -1,0 +1,265 @@
+/* ---------------------------------------------------------------
+   Knock down my projects · shtmthw.github.io/play
+   Colours, type, grid and the index row come from ../styles.css.
+   Red is the ball, the throws you have left, and the cleared field.
+   --------------------------------------------------------------- */
+
+html, body.play { height: 100%; overflow: hidden; }
+body.play { overscroll-behavior: none; }
+
+.scene {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  outline-offset: -4px;
+  touch-action: none;
+  cursor: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.text-btn {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: text-decoration-color 160ms ease;
+}
+.text-btn:hover { text-decoration-color: var(--red); }
+
+/* ---------- top: the same row and index bar as the home page ---------- */
+
+.play .top {
+  position: relative;
+  z-index: 3;
+  overflow: visible;
+  background: var(--paper);
+}
+.top .id { padding-top: 24px; }
+.top .nav { padding-top: 24px; }
+.top .nav .text-btn { padding: 0; justify-self: start; white-space: nowrap; }
+.top .nav { grid-column: 11 / 14; }
+.top .rule { margin-top: 18px; }
+.id-name a { text-decoration: none; }
+.id-name a:hover { text-decoration: underline; text-decoration-color: var(--red); }
+
+.play .index { position: static; }
+.play .index-list li:last-child { margin-left: 0; }
+.index-list a.is-cleared::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  margin-right: 8px;
+  background: var(--red);
+}
+
+/* ---------- bottom: what you are looking at, and what you can do ---------- */
+
+.hud {
+  position: fixed;
+  z-index: 2;
+  inset: auto 0 0;
+  align-items: end;
+  padding-bottom: 32px;
+  pointer-events: none;
+}
+.play main { overflow: visible; position: fixed; }
+.hud button { pointer-events: auto; }
+
+.now { grid-column: 2 / 9; }
+.now-name {
+  font-size: clamp(36px, 4.6vw, 68px);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+.now-name span {
+  display: inline-block;
+  transform-origin: 50% 88%;
+  transition: rotate 420ms var(--ease), translate 420ms var(--ease), color 200ms ease;
+}
+.now-name span.is-down { rotate: 9deg; translate: 0 0.05em; color: color-mix(in srgb, var(--ink) 24%, transparent); }
+.now-name span.is-down:nth-child(even) { rotate: -9deg; }
+.now-what { margin-top: 14px; font-size: 19px; font-weight: 500; letter-spacing: -0.02em; }
+.now-note { margin-top: 4px; min-height: 1.45em; color: var(--body); }
+.now-choice { display: flex; gap: 24px; margin-top: 8px; font-size: 19px; font-weight: 700; }
+.now-choice[hidden] { display: none; }
+
+.tools { grid-column: 11 / 14; font-size: 15px; }
+.throws-n { display: block; font-weight: 700; }
+.throws-bars { display: flex; gap: 8px; margin-top: 10px; }
+.throws-bars i {
+  flex: 0 1 36px;
+  height: 4px;
+  background: color-mix(in srgb, var(--ink) 20%, transparent);
+}
+.throws-bars i.is-left { background: var(--red); }
+.moves { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 14px; }
+
+/* ---------- the aim ring ---------- */
+
+.reticle {
+  position: fixed;
+  z-index: 1;
+  left: -44px;
+  top: -44px;
+  overflow: visible;
+  pointer-events: none;
+  opacity: 0;
+}
+.reticle.is-on { opacity: 1; }
+.reticle-ring { fill: none; stroke: var(--ink); stroke-width: 1.5; opacity: 0.45; }
+.reticle-fill {
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 6;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  transform: rotate(-90deg);
+  transform-origin: center;
+}
+.reticle-dot { fill: var(--red); }
+
+/* ---------- a cleared level: the red field wipes in from its column ---------- */
+
+.field {
+  position: fixed;
+  z-index: 4;
+  inset: 0 0 0 58.8%;
+  display: flex;
+  align-items: flex-end;
+  background: var(--red);
+  color: #fff;
+  opacity: 0.999; /* Chromium drops the canvas behind a solid full-width panel */
+  clip-path: inset(0 100% 0 0);
+  visibility: hidden;
+  transition: clip-path 500ms var(--ease), visibility 0s 500ms;
+}
+.field.is-on {
+  clip-path: inset(0 0 0 0);
+  visibility: visible;
+  transition: clip-path 1.1s var(--ease), visibility 0s;
+}
+.field-in { width: 100%; padding: 32px 32px 40px; }
+.field :focus-visible { outline-color: #fff; }
+.field h2:focus { outline: 0; }
+.field a:hover, .field button:hover { text-decoration-color: #121212; }
+.field-count { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+.field-name {
+  margin-top: 10px;
+  font-size: clamp(36px, calc(7.4vw - 12px), 116px);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+.field-name.is-long { font-size: clamp(20px, calc(4.4vw - 8px), 72px); }
+.field-what { margin-top: 18px; font-size: clamp(20px, 1.8vw, 28px); font-weight: 500; line-height: 1.2; letter-spacing: -0.02em; }
+.field-links { display: flex; flex-wrap: wrap; gap: 6px 24px; margin-top: 16px; font-size: 18px; }
+.field-total { margin-top: 24px; font-size: 18px; }
+.next-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: clamp(36px, 9vh, 96px);
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: clamp(24px, 2.4vw, 34px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  text-align: left;
+  cursor: pointer;
+}
+.next-btn .arrow { flex: none; transition: translate 400ms var(--ease); }
+.next-btn:hover .arrow { translate: 6px 0; }
+
+/* ---------- before it starts ---------- */
+
+.cover {
+  position: fixed;
+  z-index: 2;
+  inset: 0;
+  display: grid;
+  place-items: end start;
+  padding: 0 0 32px max(24px, calc((100vw - 1344px) / 2));
+  background: var(--paper);
+  transition: opacity 300ms ease, visibility 0s 300ms;
+}
+.cover.is-off { opacity: 0; visibility: hidden; }
+.cover-text, .no-js { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+.no-js { position: fixed; z-index: 5; left: 24px; bottom: 32px; }
+
+@media (max-width: 1099px) {
+  .top .id { grid-column: 2 / 9; display: flex; gap: 24px; }
+  .top .nav { grid-column: 9 / 14; display: flex; align-items: baseline; justify-content: flex-end; gap: 20px; font-size: 16px; }
+  .now { grid-column: 2 / 9; }
+  .tools { grid-column: 9 / 14; }
+}
+
+@media (max-width: 719px) {
+  .top .id { grid-column: 2 / 4; display: block; padding-top: 14px; }
+  .top .nav { grid-column: 4 / 6; padding: 14px 0 0; gap: 4px 10px; font-size: 13px; flex-wrap: nowrap; white-space: nowrap; }
+  .top .nav a { min-height: 0; }
+  .top .nav > * { display: inline-flex; align-items: center; min-height: 32px; }
+  .top .rule { margin-top: 10px; }
+
+  .hud { padding-bottom: max(14px, env(safe-area-inset-bottom)); row-gap: 14px; }
+  .now, .tools { grid-column: 2 / 6; }
+  .now-name { font-size: clamp(32px, 10.4vw, 48px); }
+  .now-name.is-long { font-size: min(9.2vw, 48px); }
+  .now-what { margin-top: 10px; font-size: 17px; }
+  .now-note { font-size: 15px; }
+  .throws { display: flex; align-items: center; gap: 14px; }
+  .throws-n { flex: none; }
+  .throws-bars { flex: 1; margin-top: 0; }
+  .moves { gap: 0 24px; margin-top: 4px; }
+  .moves .text-btn, .now-choice .text-btn { min-height: 44px; }
+
+  .field { inset: 46% 0 0 0; }
+  .field-in { padding: 20px 16px max(18px, env(safe-area-inset-bottom)); }
+  .field-count { font-size: 18px; }
+  .field-name { font-size: clamp(44px, 15vw, 72px); }
+  .field-name.is-long { font-size: clamp(30px, 10vw, 46px); }
+  .field-what { margin-top: 10px; }
+  .field-links { margin-top: 10px; font-size: 16px; }
+  .field-links a { padding: 6px 0; }
+  .field-total { margin-top: 10px; font-size: 16px; }
+  .next-btn { margin-top: 18px; min-height: 44px; }
+}
+
+/* the narrowest phones: the name at the top left already links home */
+@media (max-width: 374px) {
+  .top .nav > a { display: none; }
+}
+
+/* short, wide windows: a phone on its side */
+@media (max-height: 520px) and (min-width: 560px) {
+  .top .id, .top .nav { padding-top: 10px; }
+  .top .rule { margin-top: 8px; }
+  .play { --index-h: 36px; }
+  .hud { padding-bottom: 10px; }
+  .now-name { font-size: 32px; }
+  .now-what { margin-top: 4px; font-size: 15px; }
+  .now-note { font-size: 14px; }
+  .field { inset: 0 0 0 58.8%; }
+  .field-in { padding: 16px 20px; }
+  .field-name { font-size: clamp(34px, calc(7.4vw - 12px), 44px); }
+  .field-name.is-long { font-size: clamp(20px, calc(4.4vw - 8px), 28px); }
+  .next-btn { margin-top: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .field, .field.is-on, .now-name span, .cover, .next-btn .arrow { transition: none; }
+}

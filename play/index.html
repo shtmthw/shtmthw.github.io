@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Knock down my projects, Matthew Baroi</title>
+  <meta name="description" content="A small 3D game. Matthew Baroi's eight projects stand as letters, and you knock them down with a red ball.">
+  <meta name="theme-color" content="#F4F4F2">
+  <script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+  <meta property="og:title" content="Knock down my projects">
+  <meta property="og:description" content="Eight projects, one red ball. A small 3D game.">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://shtmthw.github.io/play/">
+  <link rel="icon" href="../assets/favicon.svg?v=202612110452" type="image/svg+xml" sizes="any">
+  <link rel="preload" href="../assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../styles.css?v=202612222300">
+  <link rel="stylesheet" href="play.css?v=202612222300">
+  <link rel="modulepreload" href="vendor/three.module.min.js">
+  <link rel="modulepreload" href="vendor/three.core.min.js">
+  <link rel="modulepreload" href="vendor/rapier.es.js">
+  <script type="module" src="game.js?v=202612222300"></script>
+</head>
+<body class="play">
+  <canvas class="scene" tabindex="0" aria-label="The game. Arrow keys aim, hold Space and let go to throw, A and D walk around, R starts the level again."></canvas>
+
+  <header class="top">
+    <div class="grid">
+      <h1 class="id"><span class="id-name"><a href="../">Matthew Baroi</a></span> <span class="id-role">Knock down my projects</span></h1>
+      <div class="nav">
+        <a href="../">Portfolio</a>
+        <button class="text-btn sound-btn" type="button" aria-pressed="true">Sound on</button>
+        <button class="text-btn theme-btn" type="button" aria-label="Switch to dark theme">Dark</button>
+      </div>
+      <div class="rule" aria-hidden="true"></div>
+    </div>
+    <nav class="index grid" aria-label="Levels">
+      <div class="index-track">
+        <ul class="index-list"></ul>
+        <span class="index-mark" aria-hidden="true"></span>
+      </div>
+    </nav>
+  </header>
+
+  <main class="hud grid">
+    <section class="now" aria-label="Level">
+      <h2 class="now-name"></h2>
+      <p class="now-what"></p>
+      <p class="now-note"></p>
+      <p class="now-choice" hidden>
+        <button class="text-btn again-btn" type="button">Try again</button>
+        <button class="text-btn skip-btn" type="button">Skip</button>
+      </p>
+    </section>
+    <section class="tools" aria-label="Controls">
+      <p class="throws"><span class="throws-n"></span><span class="throws-bars" aria-hidden="true"></span></p>
+      <p class="moves">
+        <button class="text-btn" type="button" data-walk="-1">Walk left</button>
+        <button class="text-btn" type="button" data-walk="1">Walk right</button>
+        <button class="text-btn restart-btn" type="button">Restart</button>
+      </p>
+    </section>
+  </main>
+
+  <aside class="field" aria-labelledby="field-name" inert>
+    <div class="field-in">
+      <p class="field-count"></p>
+      <h2 class="field-name" id="field-name" tabindex="-1"></h2>
+      <p class="field-what"></p>
+      <p class="field-links"></p>
+      <p class="field-total" hidden></p>
+      <button class="next-btn" type="button"><span class="next-label"></span> <svg class="arrow" width="36" height="16" viewBox="0 0 36 16" aria-hidden="true" focusable="false"><path d="M0 8h34M27 1l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+    </div>
+  </aside>
+
+  <svg class="reticle" viewBox="0 0 88 88" width="88" height="88" aria-hidden="true">
+    <circle class="reticle-ring" cx="44" cy="44" r="38"/>
+    <circle class="reticle-fill" cx="44" cy="44" r="38" pathLength="1"/>
+    <circle class="reticle-dot" cx="44" cy="44" r="2.5"/>
+  </svg>
+
+  <p class="sr-only" role="status" aria-live="polite"></p>
+  <div class="cover"><p class="cover-text">Loading the game</p></div>
+  <noscript><style>.cover-text{display:none}</style><p class="no-js">This game needs JavaScript. <a href="../">Back to the portfolio</a></p></noscript>
+</body>
+</html>

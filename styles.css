@@ -231,6 +231,15 @@ header, main, footer {
 .to-work .arrow { margin-top: -4px; transition: translate 400ms var(--ease); }
 .to-work:hover .arrow { translate: 0 6px; }
 
+.to-play {
+  grid-column: 4 / 8;
+  grid-row: 7;
+  align-self: end;
+  width: max-content;
+  padding-bottom: 47px;
+  font-size: 18px;
+}
+
 /* the red stage: the field a screenshot hangs on */
 
 .stage--hero {
@@ -864,7 +873,7 @@ html:not(.js) .pipeline li { opacity: 1; }
   }
   .cv dt { grid-column: 1; }
   .cv dd { grid-column: 2; }
-  .to-work { display: none; }
+  .to-work, .to-play { display: none; }
 
   .stage--hero {
     grid-column: 2 / 7;

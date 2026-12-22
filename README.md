@@ -1,6 +1,6 @@
 # shtmthw.github.io
 
-My portfolio. One static page, plain HTML and CSS, no build step.
+My portfolio. One static page, plain HTML and CSS, no build step. There is also a small 3D game at `/play/`.
 
 ## Publish
 
@@ -18,3 +18,18 @@ My portfolio. One static page, plain HTML and CSS, no build step.
 - Screenshots: `assets/shots/` (webp, max 1600 px on the long edge, each with a `.json` provenance sidecar)
 
 Each project shows a capped selection of its README screenshots. The same images form the animated loop and the contact sheet, and clicking any thumbnail selects it in the loop.
+
+## The game
+
+`play/` is "Knock down my projects": eight levels, one per featured project. It also has no build step.
+
+- Levels: `play/levels.js` (names, hints, number of throws, and what each level is built from)
+- Physics and throwing: `play/world.js`
+- Drawing: `play/scene.js`
+- Rules, controls and text: `play/game.js`
+- Sound: `play/sound.js` (made in the browser, no audio files)
+- Libraries, stored in `play/vendor/`: three.js 0.185.1 (MIT) and Rapier 0.14.0 (Apache 2.0)
+- `node play/tools/try-levels.mjs` plays every level without a screen and reports whether each one can be cleared
+- `python3 play/tools/make-letters.py` rebuilds `play/letters.js` from the Archivo font
+
+Visitors only download the game when they open it.
