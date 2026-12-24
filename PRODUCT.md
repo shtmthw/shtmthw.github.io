@@ -12,7 +12,7 @@ Hiring managers filling AI tooling, automation or software engineering roles. Th
 
 ## Product Purpose
 
-A single-page portfolio for Matthew Baroi (GitHub `shtmthw`, YouTube `@anon14none`). It shows the projects he has built, each with real screenshots, a full description and a link to its repository. Success is a hiring manager who emails him, opens the repositories to read the code, or watches the YouTube channel the video pipeline produces.
+A single-page portfolio for Matthew Baroi (GitHub `shtmthw`, YouTube `@anon14none`). It shows the projects he has built, each with real screenshots, a full description and a link to its repository or live site. Success is a hiring manager who emails him, opens the repositories to read the code, or watches the YouTube channel the video pipeline produces.
 
 ## Positioning
 
@@ -28,7 +28,7 @@ He builds tools that make AI agents do real work, and every project on the page 
 ## Capabilities and Constraints
 
 - Static site on GitHub Pages (`shtmthw.github.io`), plain HTML and CSS, no build step.
-- Eight featured projects, in this fixed order: optine, jessDek, ponnoKhoj, Iris, AutomatioAgentica, eaternity, Scriptcast, cart2heavy. Then three smaller ones: anonSend, memoryCleaner, Learning-projects.
+- Nine featured projects, in this fixed order: optine, jessDek, ponnoKhoj, Iris, AutomatioAgentica, eaternity, Scriptcast, cart2heavy, Teacup Arcade. Then three smaller ones: anonSend, memoryCleaner, Learning-projects.
 - Three exits: email (`mathiwasbaroi@gmail.com`), the GitHub repositories, the YouTube channel.
 
 ## Brand Commitments
@@ -39,8 +39,8 @@ He builds tools that make AI agents do real work, and every project on the page 
 
 ## Evidence on Hand
 
-- Screenshots for seven projects in `assets/shots/` (webp, up to 1600px wide), taken from each project's own repository. AutomatioAgentica has no screenshot; its pipeline is shown as a step diagram.
-- Public repositories for every project under `github.com/shtmthw`.
+- Screenshots for eight projects in `assets/shots/` (webp, up to 1600px wide), taken from each project's own repository. AutomatioAgentica has no screenshot; its pipeline is shown as a step diagram.
+- Public repositories for every project under `github.com/shtmthw`, except Teacup Arcade: its repository is private, so its entry links the live site and the three games instead.
 - No testimonials, employer names, client names, usage numbers or benchmarks exist. Do not invent them.
 
 ## Product Principles

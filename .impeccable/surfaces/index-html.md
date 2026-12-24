@@ -11,7 +11,7 @@ Mode: Experience. The work leads from the first viewport.
 
 Audience and job: hiring managers for AI tooling, automation and engineering roles decide within a minute or two whether Matthew ships real software. Actions: email, open the repositories, watch the YouTube channel.
 
-Constraints: project order fixed (optine, jessDek, ponnoKhoj, Iris, AutomatioAgentica, eaternity, Scriptcast, cart2heavy), project descriptions verbatim and full length, few words elsewhere, no em dashes, static HTML/CSS on GitHub Pages.
+Constraints: project order fixed (optine, jessDek, ponnoKhoj, Iris, AutomatioAgentica, eaternity, Scriptcast, cart2heavy, Teacup Arcade), project descriptions verbatim and full length, few words elsewhere, no em dashes, static HTML/CSS on GitHub Pages.
 
 Approved composition: Penpot file "Portfolio directions" (local Penpot at localhost:9001), boards "1 Swiss poster / desktop", "1 Swiss poster / mobile", "1 Swiss poster / motion". Captures: .playwright-mcp/d1-desktop.png, .playwright-mcp/d1-mobile.png (untracked). Chosen by the user on 2026-12-11 from four directions.
 

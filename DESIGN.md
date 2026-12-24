@@ -171,7 +171,7 @@ A strict three-colour poster palette: warm-neutral paper, near-black ink, and on
 
 **The Field, Not the Frame Rule.** Screenshots are never boxed. They hang on the red field, overlapping its inner edge; the field carries them.
 
-**The Alternating Field Rule.** Project entries alternate sides. Odd entries (optine, ponnoKhoj, AutomatioAgentica, Scriptcast) bleed the red field off the right edge with the text on the left; even entries (`.is-mirror`: jessDek, Iris, eaternity, cart2heavy) bleed it off the left edge, move the description and thumbnails to the right, start the field level with the description and drop the screenshots 40px onto it. The title and spec table never move, and the field always wipes in from its grid-column edge outward.
+**The Alternating Field Rule.** Project entries alternate sides. Odd entries (optine, ponnoKhoj, AutomatioAgentica, Scriptcast, Teacup Arcade) bleed the red field off the right edge with the text on the left; even entries (`.is-mirror`: jessDek, Iris, eaternity, cart2heavy) bleed it off the left edge, move the description and thumbnails to the right, start the field level with the description and drop the screenshots 40px onto it. The title and spec table never move, and the field always wipes in from its grid-column edge outward.
 
 ### Dark Theme
 The same poster printed in reverse: paper becomes `#121212`, ink becomes `#f1f1ee`, muted graphite `#a2a29f`, hairlines and dividers keep their opacity in light ink, and the close band and phone viewer drop to `#000`. Signal red and white-on-red are unchanged. The page follows the system setting until the visitor presses the theme switch; the choice is saved and applied before first paint.
@@ -184,7 +184,7 @@ The same poster printed in reverse: paper becomes `#121212`, ink becomes `#f1f1e
 **Character:** One grotesque family carries everything. Heavy weights with negative tracking make the poster voice; the same face at 400 keeps descriptions quiet and readable.
 
 ### Hierarchy
-- **Display** (800, clamp 64 to 176px; 48 to 96px on phones; line-height 0.9, -0.04em): The project name, flush left across columns 1 to 9. A long name (AutomatioAgentica) steps down to clamp 34 to 112px and keeps the display row height so the spec table stays aligned.
+- **Display** (800, clamp 64 to 176px; 48 to 96px on phones; line-height 0.9, -0.04em): The project name, flush left across columns 1 to 9. A long name (AutomatioAgentica, Teacup Arcade) steps down to clamp 34 to 112px and keeps the display row height so the spec table stays aligned.
 - **Headline** (700, clamp 44 to 88px, line-height 0.98, -0.036em, balanced wrap): The opening statement. The closing "Email" uses the same size at 800, with the address directly beneath it; this pairing is deliberate.
 - **Title** (500, clamp 26 to 36px, line-height 1.15, -0.028em): The one-line "what it is" under each project name, and the "Also built" heading.
 - **Body Long** (400, 19px, line-height 1.55, max 62ch): Project descriptions, set at full length.
@@ -228,7 +228,7 @@ A 2px ink bar across content columns 1 to 12. It opens every project, the "Also 
 - **Hover:** The underline turns signal red (160ms). Underlines never disappear.
 - **Focus:** 2px ink outline, 3px offset; white on red and on ink.
 - **Projects link:** No underline, 700 weight, with a drawn 16 x 36 down arrow that drops 6px on hover (400ms, poster ease).
-- **Live site:** jessDek's and Iris's live URLs sit beside their names on the title baseline, with a 10px signal-red square and the literal word "Live" before each. The square is the active-state red; the URL keeps the standard underline and turns red on hover.
+- **Live site:** jessDek's, Iris's and Teacup Arcade's live URLs sit beside their names on the title baseline, with a 10px signal-red square and the literal word "Live" before each. The square is the active-state red; the URL keeps the standard underline and turns red on hover.
 
 ### Section Index
 A slim row of every project name, "Also built" and "Contact", sticky to the top once the hero scrolls away: paper ground, 15px names at 500 with no underline (red underline on hover), a 1px divider below. The section in view gets a 3px signal-red bar under its name that glides between names; square, like the progress bars, never a rounded pill. On narrow screens the row scrolls sideways and keeps the active name in view. Without JavaScript it is a plain row of links.
@@ -237,7 +237,7 @@ A slim row of every project name, "Also built" and "Contact", sticky to the top 
 The fourth item in the top row after Email, GitHub and YouTube: a text button reading "Dark" or "Light" (the theme it switches to), underlined like a link. Hidden without JavaScript, where the system setting decides.
 
 ### Counted Facts
-Three facts under Now and Before: "4+ Years programming", "8 Featured projects", "2 Live sites". The number at 800 weight and 40 to 64px with tabular figures, the label beneath it as a 15px Label. Each counts up from 0 once when seen.
+Three facts under Now and Before: "4+ Years programming", "9 Featured projects", "3 Live sites". The number at 800 weight and 40 to 64px with tabular figures, the label beneath it as a 15px Label. Each counts up from 0 once when seen.
 
 ### Pause Control
 A text button, not a pill: 14px, weight 700, underlined like a link, no border or fill. Toggles between "Pause" and "Play" with `aria-pressed`. Hidden without JavaScript and under reduced motion.
