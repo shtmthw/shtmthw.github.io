@@ -33,11 +33,12 @@
     <dl class="cv">
       <div><dt>Now</dt><dd>Sole AI tooling and automation engineer at a video production agency.</dd></div>
       <div><dt>Before</dt><dd>Freelance software engineer on client web apps, 2022 to 2023.</dd></div>
+      <div><dt>CV</dt><dd><a href="https://drive.google.com/file/d/1A4U_GSzqaPJue5ei2U5Bdo0YqIduVq7K/view?usp=sharing">Open my CV (PDF)</a></dd></div>
     </dl>
     <dl class="stats">
       <div><dt>Years programming</dt><dd><span data-count="4">4</span>+</dd></div>
       <div><dt>Featured projects</dt><dd><span data-count="9">9</span></dd></div>
-      <div><dt>Live sites</dt><dd><span data-count="3">3</span></dd></div>
+      <div><dt>Live sites</dt><dd><span data-count="6">6</span></dd></div>
     </dl>
     <a class="to-work" href="#work">Projects <svg class="arrow" width="16" height="36" viewBox="0 0 16 36" aria-hidden="true" focusable="false"><path d="M8 0v34M1 27l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
     <a class="to-play" href="play/">Knock them down in 3D</a>
@@ -65,11 +66,11 @@
         <li><a href="#jessdek">jessDek</a></li>
         <li><a href="#ponnokhoj">ponnoKhoj</a></li>
         <li><a href="#iris">Iris</a></li>
-        <li><a href="#automatioagentica">AutomatioAgentica</a></li>
         <li><a href="#eaternity">eaternity</a></li>
+        <li><a href="#teacup-arcade">Teacup Arcade</a></li>
+        <li><a href="#automatioagentica">AutomatioAgentica</a></li>
         <li><a href="#scriptcast">Scriptcast</a></li>
         <li><a href="#cart2heavy">cart2heavy</a></li>
-        <li><a href="#teacup-arcade">Teacup Arcade</a></li>
         <li><a href="#also">Also built</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -81,14 +82,21 @@
     <h2 class="sr-only">Projects</h2>
 <article class="project grid" id="optine" aria-labelledby="optine-h">
   <div class="rule" aria-hidden="true"></div>
-  <h3 class="p-title" id="optine-h">optine</h3>
+  <h3 class="p-title p-title--live" id="optine-h">
+    <span>optine</span>
+    <span class="p-live">
+      <span class="p-live-mark" aria-hidden="true"></span>
+      <span class="p-live-word">Live</span>
+      <a href="https://optine.podu.dev" target="_blank" rel="noopener">optine.podu.dev</a>
+    </span>
+  </h3>
   <dl class="p-spec">
     <div><dt>Language</dt><dd>Go</dd></div>
-    <div><dt>Built with</dt><dd>Go, Bubble Tea, bubblewrap, OpenRouter / Ollama / vLLM, OpenAI / Anthropic (next), SearXNG / Tavily</dd></div>
+    <div><dt>Built with</dt><dd>Go, Bubble Tea, bubblewrap / Seatbelt, OpenRouter / OpenAI / Anthropic / Ollama / vLLM, SearXNG / Tavily</dd></div>
     <div><dt>Source code</dt><dd><a href="https://github.com/shtmthw/optine">github.com/shtmthw/<wbr>optine</a></dd></div>
   </dl>
   <p class="p-what">Agent harness for the terminal</p>
-  <p class="p-desc">An agent harness for the terminal that reshapes itself around the model in front of it: native tool calls for capable models, a JSON envelope for small local ones, and OpenRouter, Ollama or vLLM picked per session; OpenAI and Anthropic providers are next. It reads each model&#x27;s context window and reasoning controls, budgets tool output to a quarter of the window, compacts past three quarters, and shrinks and retries an oversized request up to eight times. Five tools cover search, read, edit, write and bash. Every bash command is parsed into the paths and effects it touches before it runs, anything it cannot analyze is denied, and the audit log is written first. Casual Mode adds approvals; both modes route bash traffic through a proxy that allows, denies or asks per host. Secure Mode stages everything inside a bubblewrap sandbox for review, merge or discard. Snapshots give undo, redo and rewind across files and conversation, sessions resume, and the TUI has a command palette, pickers and side-by-side diffs. Its 534 tests and 187 subtests include seven real bubblewrap escape attempts and randomized undo flows.</p>
+  <p class="p-desc">An agent harness for the terminal that reshapes itself around the model in front of it: native tool calls for capable models, a JSON envelope for small local ones, and OpenRouter, OpenAI, Anthropic, Ollama or vLLM picked per session. It reads each model&#x27;s context window and reasoning controls, budgets tool output to a quarter of the window, compacts past three quarters, and shrinks and retries an oversized request up to eight times. Five tools cover search, read, edit, write and bash. Every bash command is parsed into the paths and effects it touches before it runs, anything it cannot analyze is denied, and the audit log is written first. Casual Mode adds approvals; both modes route bash traffic through a proxy that allows, denies or asks per host. Secure Mode stages everything inside a sandbox for review, merge or discard: bubblewrap on Linux, Seatbelt on macOS, a separate local account on Windows. Snapshots give undo, redo and rewind across files and conversation, sessions resume, and the TUI has a command palette, pickers and side-by-side diffs. Its 597 tests and 218 subtests include seven escape attempts in a real sandbox and randomized undo flows. The live site starts the real optine in a Linux container for 20 minutes, with your own model key.</p>
   <div class="p-stage" data-stage data-loop>
     <a class="frame frame--main" href="assets/shots/optine-session.webp" target="_blank" rel="noopener" style="--ar: 1518 / 1331" aria-label="Open the current optine screenshot full size">
       <img class="is-active" src="assets/shots/optine-session.webp" width="1518" height="1331" loading="eager" fetchpriority="high" decoding="async" alt="optine fixing a failing test: a side-by-side diff of ledger.py, then an approval prompt before running the tests" data-slide data-n="1 of 6" data-cap="Fixing a failing test: diff, then approval" data-href="assets/shots/optine-session.webp">
@@ -154,14 +162,21 @@
 </article>
 <article class="project grid" id="ponnokhoj" aria-labelledby="ponnokhoj-h">
   <div class="rule" aria-hidden="true"></div>
-  <h3 class="p-title" id="ponnokhoj-h">ponnoKhoj</h3>
+  <h3 class="p-title p-title--live" id="ponnokhoj-h">
+    <span>ponnoKhoj</span>
+    <span class="p-live">
+      <span class="p-live-mark" aria-hidden="true"></span>
+      <span class="p-live-word">Live</span>
+      <a href="https://ponno-khoj.vercel.app" target="_blank" rel="noopener">ponno-khoj.vercel.app</a>
+    </span>
+  </h3>
   <dl class="p-spec">
     <div><dt>Language</dt><dd>Go</dd></div>
-    <div><dt>Built with</dt><dd>Go, PostgreSQL + PostGIS, HTMX, Leaflet, River jobs, Prometheus, Kubernetes</dd></div>
+    <div><dt>Built with</dt><dd>Go, PostgreSQL + PostGIS, HTMX, Leaflet, River jobs, Prometheus, Kubernetes, Vercel</dd></div>
     <div><dt>Source code</dt><dd><a href="https://github.com/shtmthw/ponnoKhoj">github.com/shtmthw/<wbr>ponnoKhoj</a></dd></div>
   </dl>
   <p class="p-what">Price finder for Bangladesh</p>
-  <p class="p-desc">A price finder for Bangladesh that shows the same product&#x27;s price from neighbourhood shops, six online shops and an AI estimate side by side. Search in English, Bangla or Banglish, then narrow by district, upazila or a pin on the map with a radius. Shop owners list prices without needing a website, by hand or CSV, and admins review shops, products, reports, unusual prices and every online source on one page. Every price shows when it was last seen, and online prices refresh in the background. When nobody nearby lists the product, an AI estimate checked against its evidence gives a range, a confidence level, an explanation in English and Bangla and every source it used, or refuses when the evidence is too thin. One Go binary on PostgreSQL runs the server, worker, migrations and seeder; the site is phone-first, works without JavaScript, and ships as a distroless container with Kubernetes manifests and Prometheus metrics.</p>
+  <p class="p-desc">A price finder for Bangladesh that shows the same product&#x27;s price from neighbourhood shops, six online shops and an AI estimate side by side. Search in English, Bangla or Banglish, then narrow by district, upazila or a pin on the map with a radius. Shop owners list prices without needing a website, by hand or CSV, and admins review shops, products, reports, unusual prices and every online source on one page. Every price shows when it was last seen, and online prices refresh in the background. When nobody nearby lists the product, an AI estimate checked against its evidence gives a range, a confidence level, an explanation in English and Bangla and every source it used, or refuses when the evidence is too thin. One Go binary on PostgreSQL runs the server, worker, migrations and seeder; the site is phone-first, works without JavaScript, and ships as a distroless container with Kubernetes manifests and Prometheus metrics. It also runs on Vercel, where the web server does the worker&#x27;s jobs itself. The local shops on the live site are fictional and marked Demo.</p>
   <div class="p-stage has-side" data-stage data-loop>
     <a class="frame frame--main" href="assets/shots/ponnokhoj-home.webp" target="_blank" rel="noopener" style="--ar: 1268 / 900" aria-label="Open the current ponnoKhoj screenshot full size">
       <img class="is-active" src="assets/shots/ponnokhoj-home.webp" width="1268" height="900" loading="lazy" decoding="async" alt="ponnoKhoj home page: type a product, then pick a district, an upazila or an exact location" data-slide data-n="1 of 4" data-cap="Home: search a product and pick a location" data-href="assets/shots/ponnokhoj-home.webp">
@@ -223,41 +238,23 @@
     <li><a href="assets/shots/iris-credits.webp" target="_blank" rel="noopener" data-go="4"><picture class="thumb-frame"><img style="--ar: 1375 / 416" src="assets/shots/iris-credits.webp" width="1375" height="416" loading="lazy" decoding="async" alt="The credits section listing a credit line for every clip, with its source link, licence and trim points, and Copy all credits buttons"></picture><span>Ready-to-paste credit lines</span></a></li>
   </ul>
 </article>
-<article class="project grid" id="automatioagentica" aria-labelledby="automatioagentica-h">
+<article class="project grid" id="eaternity" aria-labelledby="eaternity-h">
   <div class="rule" aria-hidden="true"></div>
-  <h3 class="p-title p-title--long" id="automatioagentica-h">AutomatioAgentica</h3>
-  <dl class="p-spec">
-    <div><dt>Language</dt><dd>Python</dd></div>
-    <div><dt>Built with</dt><dd>Python, Manim, ElevenLabs / edge-tts, ffmpeg, MCP</dd></div>
-    <div><dt>Source code</dt><dd><a href="https://github.com/shtmthw/AutomatioAgentica">github.com/shtmthw/<wbr>AutomatioAgentica</a></dd></div>
-  </dl>
-  <p class="p-what">Video production pipeline</p>
-  <p class="p-desc">An agent-driven, end-to-end video production pipeline, and the one behind every video on my YouTube channel. Any shell-based agent harness (Claude Code, Codex, Cursor, Gemini CLI) or any MCP client gets a script and a production plan; the pipeline validates, translates into Hindi for bilingual runs, writes Manim scenes, voices them with ElevenLabs or edge-tts, renders, assembles, verifies and delivers finished versions in English, Hindi or both with separate SRT/VTT subtitles, chapters, topics, timings, a thumbnail where the production defines one, and a report. Dubs are fitted to the master&#x27;s picture and timeline. Paid voice work is forecast, budgeted and approved before a credit is spent, the run is resumable, renders are content-addressed and cached, and the bundled MCP server exposes 24 tools.</p>
-  <div class="p-stage p-stage--pipeline" data-stage data-loop>
-    <ol class="pipeline" aria-label="Pipeline steps">
-      <li data-slide data-n="Step 1 of 6" class="is-active">script.md + plan.md</li>
-      <li data-slide data-n="Step 2 of 6">validate <svg class="step-arrow" width="22" height="12" viewBox="0 0 22 12" aria-hidden="true" focusable="false"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="sr-only">then</span> approve</li>
-      <li data-slide data-n="Step 3 of 6">translate <svg class="step-arrow" width="22" height="12" viewBox="0 0 22 12" aria-hidden="true" focusable="false"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="sr-only">then</span> scenes</li>
-      <li data-slide data-n="Step 4 of 6">voice <svg class="step-arrow" width="22" height="12" viewBox="0 0 22 12" aria-hidden="true" focusable="false"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="sr-only">then</span> render <svg class="step-arrow" width="22" height="12" viewBox="0 0 22 12" aria-hidden="true" focusable="false"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="sr-only">then</span> assemble</li>
-      <li data-slide data-n="Step 5 of 6">subtitles <svg class="step-arrow" width="22" height="12" viewBox="0 0 22 12" aria-hidden="true" focusable="false"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="sr-only">then</span> verify <svg class="step-arrow" width="22" height="12" viewBox="0 0 22 12" aria-hidden="true" focusable="false"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="sr-only">then</span> deliver</li>
-      <li data-slide data-n="Step 6 of 6">final-video.mp4, subtitles-en.srt, chapters.txt, thumbnail</li>
-    </ol>
-    <div class="loop-meta">
-      <p class="cap"><span class="cap-n">Step 1 of 6</span></p>
-      <div class="loop-ctl"><ol class="bars" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li></ol><button class="pause" type="button" aria-pressed="false">Pause</button></div>
-    </div>
-  </div>
-</article>
-<article class="project grid is-mirror" id="eaternity" aria-labelledby="eaternity-h">
-  <div class="rule" aria-hidden="true"></div>
-  <h3 class="p-title" id="eaternity-h">eaternity</h3>
+  <h3 class="p-title p-title--live" id="eaternity-h">
+    <span>eaternity</span>
+    <span class="p-live">
+      <span class="p-live-mark" aria-hidden="true"></span>
+      <span class="p-live-word">Live</span>
+      <a href="https://eaternity-seven.vercel.app" target="_blank" rel="noopener">eaternity-seven.vercel.app</a>
+    </span>
+  </h3>
   <dl class="p-spec">
     <div><dt>Language</dt><dd>TypeScript</dd></div>
-    <div><dt>Built with</dt><dd>TypeScript, Hono, tRPC, React, TanStack Router, Drizzle, SQLite, Stripe</dd></div>
+    <div><dt>Built with</dt><dd>TypeScript, Hono, tRPC, React, TanStack Router, Drizzle, SQLite / Turso, Stripe, Vercel</dd></div>
     <div><dt>Source code</dt><dd><a href="https://github.com/shtmthw/eaternity">github.com/shtmthw/<wbr>eaternity</a></dd></div>
   </dl>
   <p class="p-what">Food-ordering app</p>
-  <p class="p-desc">A food-ordering app with a customer shop, an admin page and Stripe checkout, running as one container on a SQLite file. The menu is grouped by category with photos and search; guests fill a cart without an account, checkout attaches it to one, and the server looks up current prices, adds the delivery fee and saves the order. The server verifies the Stripe session before an order counts as paid; paid orders wait on the admin page, and the customer&#x27;s order page follows the kitchen&#x27;s confirmation on its own, with an optional confirmation email. Without a Stripe key the app runs in demo mode. Admins add and edit dishes and resize photos in the browser. Everything is typed end to end with tRPC and Zod, the server runs TypeScript directly with no build step, and sessions use HTTP-only cookies with scrypt-hashed passwords.</p>
+  <p class="p-desc">A food-ordering app with a customer shop, an admin page and Stripe checkout, running as one container on a SQLite file or on Vercel with a Turso database. The menu is grouped by category with photos and search; guests fill a cart without an account, checkout attaches it to one, and the server looks up current prices, adds the delivery fee and saves the order. The server verifies the Stripe session before an order counts as paid; paid orders wait on the admin page, and the customer&#x27;s order page follows the kitchen&#x27;s confirmation on its own, with an optional confirmation email. Without a Stripe key the app runs in demo mode. Admins add and edit dishes and resize photos in the browser. Everything is typed end to end with tRPC and Zod, the server runs TypeScript directly with no build step, and sessions use HTTP-only cookies with scrypt-hashed passwords.</p>
   <div class="p-stage" data-stage data-loop>
     <a class="frame frame--main" href="assets/shots/eaternity-menu.webp" target="_blank" rel="noopener" style="--ar: 1600 / 1000" aria-label="Open the current eaternity screenshot full size">
       <img class="is-active" src="assets/shots/eaternity-menu.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="The eaternity menu, grouped by category with photos, descriptions and prices" data-slide data-n="1 of 3" data-cap="The menu, grouped by category" data-href="assets/shots/eaternity-menu.webp">
@@ -275,61 +272,7 @@
     <li><a href="assets/shots/eaternity-admin.webp" target="_blank" rel="noopener" data-go="2"><picture class="thumb-frame"><img style="--ar: 1600 / 1000" src="assets/shots/eaternity-admin.webp" width="1600" height="1000" loading="lazy" decoding="async" alt=""></picture><span>Admin orders</span></a></li>
   </ul>
 </article>
-<article class="project grid" id="scriptcast" aria-labelledby="scriptcast-h">
-  <div class="rule" aria-hidden="true"></div>
-  <h3 class="p-title" id="scriptcast-h">Scriptcast</h3>
-  <dl class="p-spec">
-    <div><dt>Language</dt><dd>Go, Python, Swift</dd></div>
-    <div><dt>Built with</dt><dd>Go, SwiftUI, PySide6, Google Drive API, ElevenLabs, WhatsApp</dd></div>
-    <div><dt>Source code</dt><dd><a href="https://github.com/shtmthw/Scriptcast">github.com/shtmthw/<wbr>Scriptcast</a></dd></div>
-  </dl>
-  <p class="p-what">Script to voiceover, filed and sent</p>
-  <p class="p-desc">Turns a script file into an ElevenLabs voiceover, files the MP3 and the script in a Google Drive folder named after the title inside the client&#x27;s folder, then sends the folder link by WhatsApp or email. The client folder stays private; only the title folder is shared, by a setting. Long scripts are split automatically, re-running a title updates its files instead of duplicating them, and a dry run estimates characters and credits without spending any. Runs as a native SwiftUI macOS app, a Qt app on Linux, or a headless Go CLI for cron and SSH, with secrets kept in the macOS Keychain or Secret Service.</p>
-  <div class="p-stage has-side is-portrait" data-stage data-loop>
-    <a class="frame frame--main" href="assets/shots/scriptcast-macos.webp" target="_blank" rel="noopener" style="--ar: 533 / 614" aria-label="Open the current Scriptcast screenshot full size">
-      <img class="is-active" src="assets/shots/scriptcast-macos.webp" width="533" height="614" loading="lazy" decoding="async" alt="Scriptcast on macOS after a run: the four steps done and the Drive folder link sent by WhatsApp and email" data-slide data-n="1 of 2" data-cap="A finished run on macOS" data-href="assets/shots/scriptcast-macos.webp">
-      <img src="assets/shots/scriptcast-settings.webp" width="857" height="717" loading="lazy" decoding="async" alt="Scriptcast settings, Accounts tab, with the ElevenLabs key and Google Drive connection" data-slide data-n="2 of 2" data-cap="Settings, Accounts tab" data-href="assets/shots/scriptcast-settings.webp">
-    </a>
-    <div class="loop-meta">
-      <p class="cap"><span class="cap-n">1 of 2</span> <span class="cap-t">A finished run on macOS</span></p>
-      <div class="loop-ctl"><ol class="bars" aria-hidden="true"><li></li><li></li></ol><button class="pause" type="button" aria-pressed="false">Pause</button></div>
-    </div>
-    <a class="frame frame--side" href="assets/shots/scriptcast-linux.webp" target="_blank" rel="noopener" style="--ar: 680 / 940"><img src="assets/shots/scriptcast-linux.webp" width="680" height="940" loading="lazy" decoding="async" alt="Scriptcast on Linux after the same run"></a>
-    <p class="side-cap">The same run on Linux</p>
-  </div>
-  <ul class="p-thumbs" aria-label="All screenshots">
-    <li><a href="assets/shots/scriptcast-macos.webp" target="_blank" rel="noopener" data-go="0"><picture class="thumb-frame"><img style="--ar: 533 / 614" src="assets/shots/scriptcast-macos.webp" width="533" height="614" loading="lazy" decoding="async" alt="Scriptcast on macOS after a run: the four steps done and the Drive folder link sent by WhatsApp and email"></picture><span>A finished run on macOS</span></a></li>
-    <li><a href="assets/shots/scriptcast-settings.webp" target="_blank" rel="noopener" data-go="1"><picture class="thumb-frame"><img style="--ar: 857 / 717" src="assets/shots/scriptcast-settings.webp" width="857" height="717" loading="lazy" decoding="async" alt="Scriptcast settings, Accounts tab, with the ElevenLabs key and Google Drive connection"></picture><span>Settings, Accounts tab</span></a></li>
-  </ul>
-</article>
-<article class="project grid is-mirror" id="cart2heavy" aria-labelledby="cart2heavy-h">
-  <div class="rule" aria-hidden="true"></div>
-  <h3 class="p-title" id="cart2heavy-h">cart2heavy</h3>
-  <dl class="p-spec">
-    <div><dt>Language</dt><dd>TypeScript</dd></div>
-    <div><dt>Built with</dt><dd>TypeScript, Express, MongoDB, React, Stripe, Docker Compose</dd></div>
-    <div><dt>Source code</dt><dd><a href="https://github.com/shtmthw/cart2heavy">github.com/shtmthw/<wbr>cart2heavy</a></dd></div>
-  </dl>
-  <p class="p-what">Self-hosted shop</p>
-  <p class="p-desc">A self-hosted shop with three roles working through one order pipeline: customers buy, admins confirm orders and logistics handles delivery. The storefront has category filters, sorting, pagination, instant search with suggestions, a guest cart that merges into the account after login, server-side pricing and delivery fees with a $25 minimum, previous-address autofill, order tracking with email notifications, and account management. The admin panel has revenue and order statistics, product and category management with photo uploads and package sizes, and order confirmation or cancellation; ordered products are hidden rather than deleted. The logistics queue moves paid and confirmed orders through delivery, recording every status change and who made it. Payments are Stripe Checkout with webhook verification or simulated, all three panels work on phones, and the stack starts with one docker compose command.</p>
-  <div class="p-stage" data-stage data-loop>
-    <a class="frame frame--main" href="assets/shots/cart2heavy-home.webp" target="_blank" rel="noopener" style="--ar: 1280 / 800" aria-label="Open the current cart2heavy screenshot full size">
-      <img class="is-active" src="assets/shots/cart2heavy-home.webp" width="1280" height="800" loading="lazy" decoding="async" alt="The cart2heavy storefront with product categories and a featured product" data-slide data-n="1 of 3" data-cap="The storefront" data-href="assets/shots/cart2heavy-home.webp">
-      <img src="assets/shots/cart2heavy-admin.webp" width="1280" height="800" loading="lazy" decoding="async" alt="The cart2heavy admin dashboard with revenue, order statistics and popular products" data-slide data-n="2 of 3" data-cap="Admin dashboard" data-href="assets/shots/cart2heavy-admin.webp">
-      <img src="assets/shots/cart2heavy-logistics.webp" width="1280" height="800" loading="lazy" decoding="async" alt="The cart2heavy logistics queue of paid and confirmed orders" data-slide data-n="3 of 3" data-cap="Logistics queue" data-href="assets/shots/cart2heavy-logistics.webp">
-    </a>
-    <div class="loop-meta">
-      <p class="cap"><span class="cap-n">1 of 3</span> <span class="cap-t">The storefront</span></p>
-      <div class="loop-ctl"><ol class="bars" aria-hidden="true"><li></li><li></li><li></li></ol><button class="pause" type="button" aria-pressed="false">Pause</button></div>
-    </div>
-  </div>
-  <ul class="p-thumbs" aria-label="All screenshots">
-    <li><a href="assets/shots/cart2heavy-home.webp" target="_blank" rel="noopener" data-go="0"><picture class="thumb-frame"><img style="--ar: 1280 / 800" src="assets/shots/cart2heavy-home.webp" width="1280" height="800" loading="lazy" decoding="async" alt="The cart2heavy storefront with product categories and a featured product"></picture><span>The storefront</span></a></li>
-    <li><a href="assets/shots/cart2heavy-admin.webp" target="_blank" rel="noopener" data-go="1"><picture class="thumb-frame"><img style="--ar: 1280 / 800" src="assets/shots/cart2heavy-admin.webp" width="1280" height="800" loading="lazy" decoding="async" alt="The cart2heavy admin dashboard with revenue, order statistics and popular products"></picture><span>Admin dashboard</span></a></li>
-    <li><a href="assets/shots/cart2heavy-logistics.webp" target="_blank" rel="noopener" data-go="2"><picture class="thumb-frame"><img style="--ar: 1280 / 800" src="assets/shots/cart2heavy-logistics.webp" width="1280" height="800" loading="lazy" decoding="async" alt="The cart2heavy logistics queue of paid and confirmed orders"></picture><span>Logistics queue</span></a></li>
-  </ul>
-</article>
-<article class="project grid" id="teacup-arcade" aria-labelledby="teacup-arcade-h">
+<article class="project grid is-mirror" id="teacup-arcade" aria-labelledby="teacup-arcade-h">
   <div class="rule" aria-hidden="true"></div>
   <h3 class="p-title p-title--long p-title--live" id="teacup-arcade-h">
     <span>Teacup Arcade</span>
@@ -369,6 +312,85 @@
     <li><a href="assets/shots/arcade-front.webp" target="_blank" rel="noopener" data-go="4"><picture class="thumb-frame"><img style="--ar: 1600 / 1000" src="assets/shots/arcade-front.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="The Teacup Arcade front page with its three games side by side"></picture><span>The front page</span></a></li>
   </ul>
 </article>
+<article class="project grid" id="automatioagentica" aria-labelledby="automatioagentica-h">
+  <div class="rule" aria-hidden="true"></div>
+  <h3 class="p-title p-title--long" id="automatioagentica-h">AutomatioAgentica</h3>
+  <dl class="p-spec">
+    <div><dt>Language</dt><dd>Python</dd></div>
+    <div><dt>Built with</dt><dd>Python, Manim, ElevenLabs / edge-tts, ffmpeg, MCP</dd></div>
+    <div><dt>Source code</dt><dd><a href="https://github.com/shtmthw/AutomatioAgentica">github.com/shtmthw/<wbr>AutomatioAgentica</a></dd></div>
+  </dl>
+  <p class="p-what">Video production pipeline</p>
+  <p class="p-desc">An agent-driven, end-to-end video production pipeline, and the one behind every video on my YouTube channel. Any shell-based agent harness (Claude Code, Codex, Cursor, Gemini CLI) or any MCP client gets a script and a production plan; the pipeline validates, translates into Hindi for bilingual runs, writes Manim scenes, voices them with ElevenLabs or edge-tts, renders, assembles, verifies and delivers finished versions in English, Hindi or both with separate SRT/VTT subtitles, chapters, topics, timings, a thumbnail where the production defines one, and a report. Dubs are fitted to the master&#x27;s picture and timeline. Paid voice work is forecast, budgeted and approved before a credit is spent, the run is resumable, renders are content-addressed and cached, and the bundled MCP server exposes 24 tools.</p>
+  <div class="p-stage p-stage--pipeline" data-stage data-loop>
+    <ol class="pipeline" aria-label="Pipeline steps">
+      <li data-slide data-n="Step 1 of 6" class="is-active">script.md + plan.md</li>
+      <li data-slide data-n="Step 2 of 6">validate <svg class="step-arrow" width="22" height="12" viewBox="0 0 22 12" aria-hidden="true" focusable="false"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="sr-only">then</span> approve</li>
+      <li data-slide data-n="Step 3 of 6">translate <svg class="step-arrow" width="22" height="12" viewBox="0 0 22 12" aria-hidden="true" focusable="false"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="sr-only">then</span> scenes</li>
+      <li data-slide data-n="Step 4 of 6">voice <svg class="step-arrow" width="22" height="12" viewBox="0 0 22 12" aria-hidden="true" focusable="false"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="sr-only">then</span> render <svg class="step-arrow" width="22" height="12" viewBox="0 0 22 12" aria-hidden="true" focusable="false"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="sr-only">then</span> assemble</li>
+      <li data-slide data-n="Step 5 of 6">subtitles <svg class="step-arrow" width="22" height="12" viewBox="0 0 22 12" aria-hidden="true" focusable="false"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="sr-only">then</span> verify <svg class="step-arrow" width="22" height="12" viewBox="0 0 22 12" aria-hidden="true" focusable="false"><path d="M0 6h20M15 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span class="sr-only">then</span> deliver</li>
+      <li data-slide data-n="Step 6 of 6">final-video.mp4, subtitles-en.srt, chapters.txt, thumbnail</li>
+    </ol>
+    <div class="loop-meta">
+      <p class="cap"><span class="cap-n">Step 1 of 6</span></p>
+      <div class="loop-ctl"><ol class="bars" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li></ol><button class="pause" type="button" aria-pressed="false">Pause</button></div>
+    </div>
+  </div>
+</article>
+<article class="project grid is-mirror" id="scriptcast" aria-labelledby="scriptcast-h">
+  <div class="rule" aria-hidden="true"></div>
+  <h3 class="p-title" id="scriptcast-h">Scriptcast</h3>
+  <dl class="p-spec">
+    <div><dt>Language</dt><dd>Go, Python, Swift</dd></div>
+    <div><dt>Built with</dt><dd>Go, SwiftUI, PySide6, Google Drive API, ElevenLabs, WhatsApp</dd></div>
+    <div><dt>Source code</dt><dd><a href="https://github.com/shtmthw/Scriptcast">github.com/shtmthw/<wbr>Scriptcast</a></dd></div>
+  </dl>
+  <p class="p-what">Script to voiceover, filed and sent</p>
+  <p class="p-desc">Turns a script file into an ElevenLabs voiceover, files the MP3 and the script in a Google Drive folder named after the title inside the client&#x27;s folder, then sends the folder link by WhatsApp or email. The client folder stays private; only the title folder is shared, by a setting. Long scripts are split automatically, re-running a title updates its files instead of duplicating them, and a dry run estimates characters and credits without spending any. Runs as a native SwiftUI macOS app, a Qt app on Linux, or a headless Go CLI for cron and SSH, with secrets kept in the macOS Keychain or Secret Service.</p>
+  <div class="p-stage has-side is-portrait" data-stage data-loop>
+    <a class="frame frame--main" href="assets/shots/scriptcast-macos.webp" target="_blank" rel="noopener" style="--ar: 533 / 614" aria-label="Open the current Scriptcast screenshot full size">
+      <img class="is-active" src="assets/shots/scriptcast-macos.webp" width="533" height="614" loading="lazy" decoding="async" alt="Scriptcast on macOS after a run: the four steps done and the Drive folder link sent by WhatsApp and email" data-slide data-n="1 of 2" data-cap="A finished run on macOS" data-href="assets/shots/scriptcast-macos.webp">
+      <img src="assets/shots/scriptcast-settings.webp" width="857" height="717" loading="lazy" decoding="async" alt="Scriptcast settings, Accounts tab, with the ElevenLabs key and Google Drive connection" data-slide data-n="2 of 2" data-cap="Settings, Accounts tab" data-href="assets/shots/scriptcast-settings.webp">
+    </a>
+    <div class="loop-meta">
+      <p class="cap"><span class="cap-n">1 of 2</span> <span class="cap-t">A finished run on macOS</span></p>
+      <div class="loop-ctl"><ol class="bars" aria-hidden="true"><li></li><li></li></ol><button class="pause" type="button" aria-pressed="false">Pause</button></div>
+    </div>
+    <a class="frame frame--side" href="assets/shots/scriptcast-linux.webp" target="_blank" rel="noopener" style="--ar: 680 / 940"><img src="assets/shots/scriptcast-linux.webp" width="680" height="940" loading="lazy" decoding="async" alt="Scriptcast on Linux after the same run"></a>
+    <p class="side-cap">The same run on Linux</p>
+  </div>
+  <ul class="p-thumbs" aria-label="All screenshots">
+    <li><a href="assets/shots/scriptcast-macos.webp" target="_blank" rel="noopener" data-go="0"><picture class="thumb-frame"><img style="--ar: 533 / 614" src="assets/shots/scriptcast-macos.webp" width="533" height="614" loading="lazy" decoding="async" alt="Scriptcast on macOS after a run: the four steps done and the Drive folder link sent by WhatsApp and email"></picture><span>A finished run on macOS</span></a></li>
+    <li><a href="assets/shots/scriptcast-settings.webp" target="_blank" rel="noopener" data-go="1"><picture class="thumb-frame"><img style="--ar: 857 / 717" src="assets/shots/scriptcast-settings.webp" width="857" height="717" loading="lazy" decoding="async" alt="Scriptcast settings, Accounts tab, with the ElevenLabs key and Google Drive connection"></picture><span>Settings, Accounts tab</span></a></li>
+  </ul>
+</article>
+<article class="project grid" id="cart2heavy" aria-labelledby="cart2heavy-h">
+  <div class="rule" aria-hidden="true"></div>
+  <h3 class="p-title" id="cart2heavy-h">cart2heavy</h3>
+  <dl class="p-spec">
+    <div><dt>Language</dt><dd>TypeScript</dd></div>
+    <div><dt>Built with</dt><dd>TypeScript, Express, MongoDB, React, Stripe, Docker Compose</dd></div>
+    <div><dt>Source code</dt><dd><a href="https://github.com/shtmthw/cart2heavy">github.com/shtmthw/<wbr>cart2heavy</a></dd></div>
+  </dl>
+  <p class="p-what">Self-hosted shop</p>
+  <p class="p-desc">A self-hosted shop with three roles working through one order pipeline: customers buy, admins confirm orders and logistics handles delivery. The storefront has category filters, sorting, pagination, instant search with suggestions, a guest cart that merges into the account after login, server-side pricing and delivery fees with a $25 minimum, previous-address autofill, order tracking with email notifications, and account management. The admin panel has revenue and order statistics, product and category management with photo uploads and package sizes, and order confirmation or cancellation; ordered products are hidden rather than deleted. The logistics queue moves paid and confirmed orders through delivery, recording every status change and who made it. Payments are Stripe Checkout with webhook verification or simulated, all three panels work on phones, and the stack starts with one docker compose command.</p>
+  <div class="p-stage" data-stage data-loop>
+    <a class="frame frame--main" href="assets/shots/cart2heavy-home.webp" target="_blank" rel="noopener" style="--ar: 1280 / 800" aria-label="Open the current cart2heavy screenshot full size">
+      <img class="is-active" src="assets/shots/cart2heavy-home.webp" width="1280" height="800" loading="lazy" decoding="async" alt="The cart2heavy storefront with product categories and a featured product" data-slide data-n="1 of 3" data-cap="The storefront" data-href="assets/shots/cart2heavy-home.webp">
+      <img src="assets/shots/cart2heavy-admin.webp" width="1280" height="800" loading="lazy" decoding="async" alt="The cart2heavy admin dashboard with revenue, order statistics and popular products" data-slide data-n="2 of 3" data-cap="Admin dashboard" data-href="assets/shots/cart2heavy-admin.webp">
+      <img src="assets/shots/cart2heavy-logistics.webp" width="1280" height="800" loading="lazy" decoding="async" alt="The cart2heavy logistics queue of paid and confirmed orders" data-slide data-n="3 of 3" data-cap="Logistics queue" data-href="assets/shots/cart2heavy-logistics.webp">
+    </a>
+    <div class="loop-meta">
+      <p class="cap"><span class="cap-n">1 of 3</span> <span class="cap-t">The storefront</span></p>
+      <div class="loop-ctl"><ol class="bars" aria-hidden="true"><li></li><li></li><li></li></ol><button class="pause" type="button" aria-pressed="false">Pause</button></div>
+    </div>
+  </div>
+  <ul class="p-thumbs" aria-label="All screenshots">
+    <li><a href="assets/shots/cart2heavy-home.webp" target="_blank" rel="noopener" data-go="0"><picture class="thumb-frame"><img style="--ar: 1280 / 800" src="assets/shots/cart2heavy-home.webp" width="1280" height="800" loading="lazy" decoding="async" alt="The cart2heavy storefront with product categories and a featured product"></picture><span>The storefront</span></a></li>
+    <li><a href="assets/shots/cart2heavy-admin.webp" target="_blank" rel="noopener" data-go="1"><picture class="thumb-frame"><img style="--ar: 1280 / 800" src="assets/shots/cart2heavy-admin.webp" width="1280" height="800" loading="lazy" decoding="async" alt="The cart2heavy admin dashboard with revenue, order statistics and popular products"></picture><span>Admin dashboard</span></a></li>
+    <li><a href="assets/shots/cart2heavy-logistics.webp" target="_blank" rel="noopener" data-go="2"><picture class="thumb-frame"><img style="--ar: 1280 / 800" src="assets/shots/cart2heavy-logistics.webp" width="1280" height="800" loading="lazy" decoding="async" alt="The cart2heavy logistics queue of paid and confirmed orders"></picture><span>Logistics queue</span></a></li>
+  </ul>
+</article>
 
     <section class="also grid" id="also" aria-labelledby="also-h">
       <div class="rule" aria-hidden="true"></div>
@@ -377,7 +399,7 @@
         <li><a href="https://github.com/shtmthw/anonSend">anonSend</a><span class="also-lang">TypeScript</span><p>Self-hosted anonymous messaging with OTP-verified accounts, a private dashboard, and pause or delete for your link at any time.</p></li>
         <li><a href="https://github.com/shtmthw/memoryCleaner">memoryCleaner</a><span class="also-lang">Go</span><p>A careful Linux memory cleaner that only uses kernel-sanctioned operations, with safety rules for swap and a full QEMU test suite.</p></li>
         <li><a href="https://github.com/shtmthw/Learning-projects.">Learning-projects</a><span class="also-lang">Notes</span><p>The planned projects I&#x27;m working through next, a running map of what I want to learn by building.</p></li>
-        <li><a href="play/">Knock down my projects</a><span class="also-lang">JavaScript</span><p>A small 3D game. The first eight projects above stand as letters, and you knock them down with a red ball.</p></li>
+        <li><a href="play/">Knock down my projects</a><span class="also-lang">JavaScript</span><p>A small 3D game. Eight of the projects above stand as letters, and you knock them down with a red ball.</p></li>
       </ul>
     </section>
   </main>
@@ -387,6 +409,7 @@
     <dl class="close-links">
       <div><dt>GitHub</dt><dd><a href="https://github.com/shtmthw">github.com/shtmthw</a></dd></div>
       <div><dt>YouTube</dt><dd><a href="https://www.youtube.com/@anon14none">youtube.com/@anon14none</a></dd></div>
+      <div><dt>CV</dt><dd><a href="https://drive.google.com/file/d/1A4U_GSzqaPJue5ei2U5Bdo0YqIduVq7K/view?usp=sharing">Open my CV (PDF)</a></dd></div>
     </dl>
     <p class="close-copy">© 2026 Matthew Baroi, Bangladesh</p>
   </footer>

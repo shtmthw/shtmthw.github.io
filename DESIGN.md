@@ -163,7 +163,7 @@ A strict three-colour poster palette: warm-neutral paper, near-black ink, and on
 - **Muted Graphite** (`muted-graphite`): Secondary metadata only: thumbnail captions at rest and the language column in "Also built".
 - **Grid Hairline** (`grid-hairline`): The fixed column guides drawn behind the whole page.
 - **Divider** (`divider`): The 1px top border between rows of the "Also built" list.
-- **Label Grey on Ink** (`on-ink-label`): Labels (`GitHub`, `YouTube`) inside the black close band.
+- **Label Grey on Ink** (`on-ink-label`): Labels (`GitHub`, `YouTube`, `CV`) inside the black close band.
 - **White** (`on-red`): Text, captions, progress bars and focus outlines when they sit on red or ink.
 
 ### Named Rules
@@ -171,7 +171,7 @@ A strict three-colour poster palette: warm-neutral paper, near-black ink, and on
 
 **The Field, Not the Frame Rule.** Screenshots are never boxed. They hang on the red field, overlapping its inner edge; the field carries them.
 
-**The Alternating Field Rule.** Project entries alternate sides. Odd entries (optine, ponnoKhoj, AutomatioAgentica, Scriptcast, Teacup Arcade) bleed the red field off the right edge with the text on the left; even entries (`.is-mirror`: jessDek, Iris, eaternity, cart2heavy) bleed it off the left edge, move the description and thumbnails to the right, start the field level with the description and drop the screenshots 40px onto it. The title and spec table never move, and the field always wipes in from its grid-column edge outward.
+**The Alternating Field Rule.** Project entries alternate sides. Odd entries (optine, ponnoKhoj, eaternity, AutomatioAgentica, cart2heavy) bleed the red field off the right edge with the text on the left; even entries (`.is-mirror`: jessDek, Iris, Teacup Arcade, Scriptcast) bleed it off the left edge, move the description and thumbnails to the right, start the field level with the description and drop the screenshots 40px onto it. The title and spec table never move, and the field always wipes in from its grid-column edge outward.
 
 ### Dark Theme
 The same poster printed in reverse: paper becomes `#121212`, ink becomes `#f1f1ee`, muted graphite `#a2a29f`, hairlines and dividers keep their opacity in light ink, and the close band and phone viewer drop to `#000`. Signal red and white-on-red are unchanged. The page follows the system setting until the visitor presses the theme switch; the choice is saved and applied before first paint.
@@ -228,7 +228,7 @@ A 2px ink bar across content columns 1 to 12. It opens every project, the "Also 
 - **Hover:** The underline turns signal red (160ms). Underlines never disappear.
 - **Focus:** 2px ink outline, 3px offset; white on red and on ink.
 - **Projects link:** No underline, 700 weight, with a drawn 16 x 36 down arrow that drops 6px on hover (400ms, poster ease).
-- **Live site:** jessDek's, Iris's and Teacup Arcade's live URLs sit beside their names on the title baseline, with a 10px signal-red square and the literal word "Live" before each. The square is the active-state red; the URL keeps the standard underline and turns red on hover.
+- **Live site:** The live URLs of optine, jessDek, ponnoKhoj, Iris, eaternity and Teacup Arcade sit beside their names on the title baseline, with a 10px signal-red square and the literal word "Live" before each. The square is the active-state red; the URL keeps the standard underline and turns red on hover.
 
 ### Section Index
 A slim row of every project name, "Also built" and "Contact", sticky to the top once the hero scrolls away: paper ground, 15px names at 500 with no underline (red underline on hover), a 1px divider below. The section in view gets a 3px signal-red bar under its name that glides between names; square, like the progress bars, never a rounded pill. On narrow screens the row scrolls sideways and keeps the active name in view. Without JavaScript it is a plain row of links.
@@ -237,13 +237,13 @@ A slim row of every project name, "Also built" and "Contact", sticky to the top 
 The fourth item in the top row after Email, GitHub and YouTube: a text button reading "Dark" or "Light" (the theme it switches to), underlined like a link. Hidden without JavaScript, where the system setting decides.
 
 ### Counted Facts
-Three facts under Now and Before: "4+ Years programming", "9 Featured projects", "3 Live sites". The number at 800 weight and 40 to 64px with tabular figures, the label beneath it as a 15px Label. Each counts up from 0 once when seen.
+Three facts under Now, Before and CV: "4+ Years programming", "9 Featured projects", "6 Live sites". The number at 800 weight and 40 to 64px with tabular figures, the label beneath it as a 15px Label. Each counts up from 0 once when seen.
 
 ### Pause Control
 A text button, not a pill: 14px, weight 700, underlined like a link, no border or fill. Toggles between "Pause" and "Play" with `aria-pressed`. Hidden without JavaScript and under reduced motion.
 
 ### Spec Table
-A definition list. Terms at 700, values at 400 beneath them with 4px between, groups 16px apart, 15px text at 1.35 line-height. Used for Language, Built with, Source code, and in the hero for Now and Before (terms in column 1, values across 2 to 6).
+A definition list. Terms at 700, values at 400 beneath them with 4px between, groups 16px apart, 15px text at 1.35 line-height. Used for Language, Built with, Source code, and in the hero for Now, Before and CV (terms in column 1, values across 2 to 6).
 
 ### Red Stage (signature)
 The field a project's screenshots hang on. A red block begins one column in from the stage's left edge and runs to the page edge; on projects it starts 40px above the screenshot and stops 70px short of the screenshot's bottom, so the image hangs off the field. The main screenshot (contained, anchored top left) spans the stage's first six columns so it overlaps the field. Beneath it the loop meta: a caption ("1 of 3" in 700, then the caption text) and the loop control (progress bars and Pause). In the hero the caption and bars sit on red in white; on projects they sit on paper with red bars. Stages with a phone or side screenshot split into a main frame on columns 1 to 4 and a side frame on 5 and 6, each with its own counter caption. AutomatioAgentica, which has no screenshots, puts its pipeline steps on the red field as the artwork: white 600-weight steps joined by 2px vertical ticks and drawn arrows, the active step underlined at 3px.
@@ -261,7 +261,7 @@ On phones, tapping a screenshot opens it in a full-screen ink viewer with "Close
 Rows on the subgrid separated by 1px dividers: name (22px, 700, -0.02em) on columns 1 to 3, language in muted graphite on 4 to 5, description at 17px on 6 to 11. On phones the row stacks.
 
 ### Close Band
-A full-bleed ink band topped by a 12px red strip from column 8 to the page edge. "Email" at the headline size and 800 weight with the address beneath it at clamp 22 to 36px, 500 weight, 2px underline (red on hover). GitHub and YouTube as a label-and-value list on columns 9 to 12, then the copyright line.
+A full-bleed ink band topped by a 12px red strip from column 8 to the page edge. "Email" at the headline size and 800 weight with the address beneath it at clamp 22 to 36px, 500 weight, 2px underline (red on hover). GitHub, YouTube and CV as a label-and-value list on columns 9 to 12, then the copyright line.
 
 ### Motion
 - **Field wipe:** each stage's red field reveals left to right with `clip-path` over 1.1s on the poster ease (`cubic-bezier(0.16, 1, 0.3, 1)`) when 20% of the stage enters view.
