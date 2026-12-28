@@ -369,7 +369,7 @@ html:not(.js) .next { display: none; }
 #eaternity,
 #scriptcast,
 #cart2heavy { --hang: 0.03; }
-#teacup-arcade { --hang: 0.015; }
+#teacup-arcade, #teacher-assistant { --hang: 0.015; }
 
 .p-title {
   grid-column: 2 / 11;
@@ -410,6 +410,7 @@ html:not(.js) .next { display: none; }
 }
 .p-live-word { font-size: 15px; font-weight: 700; line-height: 1; }
 .p-live a { text-decoration-thickness: 2px; }
+.p-work { text-wrap: balance; } /* a project that is not live says what it is instead */
 
 .p-spec {
   grid-column: 11 / 14;
@@ -438,6 +439,7 @@ html:not(.js) .next { display: none; }
   font-weight: 500;
   line-height: 1.15;
   letter-spacing: -0.028em;
+  text-wrap: balance;
 }
 
 .p-desc {
@@ -1391,6 +1393,7 @@ html.theme-fading *::after {
 html:not(.film-on) [data-loop].in-view:not(.is-paused):not(:hover):not(:has(:focus-visible)) .slide.is-active .pan { animation-play-state: running; }
 html:not(.film-on) [data-loop].in-view:not(.is-paused):not(:hover):not(:has(:focus-visible)) .strip a.is-active::after { animation-play-state: running; }
 
+@media (min-width: 1200px) and (max-width: 1279px) { .index-list { gap: 20px; } } /* all ten names fit */
 @media (max-width: 1199px) {
   .strip,
   .strip:has(> :nth-child(7)) { gap: 14px; }
@@ -1406,6 +1409,8 @@ html:not(.film-on) [data-loop].in-view:not(.is-paused):not(:hover):not(:has(:foc
   .is-mirror .p-stage .loop-meta,
   .is-mirror .strip { grid-column: 3 / 14; }
   .p-stage.p-stage--pipeline .loop-meta { grid-column: 2 / 14; }
+  .is-mirror .pipeline,
+  .is-mirror .p-stage.p-stage--pipeline .loop-meta { grid-column: 2 / 13; }
   .stage--hero .frame { margin-top: 48px; }
 }
 @media (max-width: 719px) {
@@ -1419,6 +1424,7 @@ html:not(.film-on) [data-loop].in-view:not(.is-paused):not(:hover):not(:has(:foc
   .p-stage .loop-meta { gap: 12px; padding-top: 8px; }
   .p-stage .cap { min-height: calc(2.9em + 11px); padding-top: 11px; } /* always room for two lines */
   .p-stage.p-stage--pipeline .loop-meta { grid-column: 1 / 5; padding: 22px 20px 30px; }
+  .is-mirror .p-stage.p-stage--pipeline .loop-meta { grid-column: 2 / 6; }
   .p-stage--pipeline .cap { min-height: 0; padding-top: 0; }
   .strip,
   .strip:has(> :nth-child(7)) { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; margin-top: 4px; }
