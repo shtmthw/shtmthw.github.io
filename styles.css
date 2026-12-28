@@ -1168,10 +1168,12 @@ html.theme-fading *::after {
   .index-list a:hover { text-decoration: none; }
 }
 
-/* small tablets: name, role and links fit on one line */
-@media (min-width: 720px) and (max-width: 899px) {
-  .hero .id { display: flex; gap: 14px; font-size: 16px; }
-  .hero .nav { gap: 20px; font-size: 16px; }
+/* tablets: the role sits on its own line below the name and the links */
+@media (min-width: 720px) and (max-width: 1023px) {
+  .hero .id { grid-column: 2 / 14; display: block; }
+  .hero .id-name, .hero .id-role { display: block; width: max-content; }
+  .hero .id-role { margin-top: 4px; }
+  .hero .nav { align-self: start; }
 }
 
 /* ---------- phones ----------
@@ -1194,8 +1196,8 @@ html.theme-fading *::after {
     padding: 11px 0 0;
   }
   .hero .nav > * { display: inline-flex; align-items: center; align-self: center; min-height: 40px; line-height: 1.45; }
-  .hero .id-name, .hero .id-role { width: max-content; }
-  .hero .id-role { margin-top: 6px; }
+  .hero .id-name { width: max-content; }
+  .hero .id-role { margin-top: 6px; white-space: normal; text-wrap: balance; }
   @media (max-width: 359px) { .hero .nav { gap: 7px; font-size: 12px; } .hero .id { font-size: 14px; } }
 
   .hero .to-play {
