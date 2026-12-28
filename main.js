@@ -366,16 +366,21 @@
   });
 })();
 
-// The film: a big play button until it starts, then the browser's own
-// controls. The screenshot loops rest while it plays, and it stops when it
-// has scrolled out of view.
+// Films: a big play button until one starts, then the browser's own
+// controls. The screenshot loops rest while one plays. It stops when it has
+// scrolled out of view or another film starts.
 (() => {
   if (!("IntersectionObserver" in window)) return;
+  const videos = [...document.querySelectorAll(".film video")];
+  const rest = () =>
+    document.documentElement.classList.toggle("film-on", videos.some((video) => !video.paused && !video.ended));
   document.querySelectorAll(".film").forEach((film) => {
     const video = film.querySelector("video");
     const button = film.querySelector(".film-play");
     if (!video || !button) return;
     video.controls = false;
+    // where the film is small, the play button would sit on the cover's words
+    if (video.dataset.smallPoster && video.clientWidth < 960) video.poster = video.dataset.smallPoster;
     const start = () => {
       video.controls = true;
       film.classList.add("is-started");
@@ -386,10 +391,12 @@
       video.focus({ preventScroll: true });
     });
     document.querySelectorAll(`a[href="#${film.id}"]`).forEach((link) => link.addEventListener("click", start));
-    const resting = (on) => document.documentElement.classList.toggle("film-on", on);
-    video.addEventListener("play", () => resting(true));
-    video.addEventListener("pause", () => resting(false));
-    video.addEventListener("ended", () => resting(false));
+    video.addEventListener("play", () => {
+      videos.forEach((other) => other !== video && other.pause());
+      rest();
+    });
+    video.addEventListener("pause", rest);
+    video.addEventListener("ended", rest);
     new IntersectionObserver(([entry]) => {
       const elsewhere = document.fullscreenElement || document.pictureInPictureElement;
       if (!entry.isIntersecting && !elsewhere) video.pause();

@@ -15,7 +15,7 @@ My portfolio. One static page, plain HTML and CSS, no build step. There is also 
 - Styles: `styles.css`
 - Motion (red field, screenshot slides, pause, theme switch, film, arrivals, section index bar): `main.js`
 - Font: `assets/fonts/archivo-latin-var.woff2` (Archivo, self-hosted)
-- Film: `assets/film/` (jessDek, 84 s: full HD at 60 fps for computers, a lighter 720p file for phones, and a cover image)
+- Films: `assets/film/` (optine, 90 s, and jessDek, 84 s; each has full HD at 60 fps for computers, a lighter 720p file for phones, and a cover image)
 - Link preview image: `assets/og.png` (1200 x 630, shown when the site is shared; update it if the role or the opening line changes)
 - Screenshots: `assets/shots/` (webp, max 1600 px on the long edge, each with a `.json` provenance sidecar)
 
