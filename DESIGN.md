@@ -171,7 +171,7 @@ A strict three-colour poster palette: warm-neutral paper, near-black ink, and on
 
 **The Field, Not the Frame Rule.** Screenshots are never boxed. They hang on the red field, overlapping its inner edge; the field carries them.
 
-**The Alternating Field Rule.** Project entries alternate sides. Odd entries (optine, Teacher Assistant, ponnoKhoj, Teacup Arcade, Scriptcast) bleed the red field off the right edge with the text on the left; even entries (`.is-mirror`: jessDek, Iris, eaternity, AutomatioAgentica, cart2heavy) bleed it off the left edge, move the description and thumbnails to the right, start the field level with the description and drop the screenshots 40px onto it. The title and spec table never move, and the field always wipes in from its grid-column edge outward.
+**The Alternating Field Rule.** Project entries alternate sides. Odd entries (optine, Teacher Assistant, ponnoKhoj, Teacup Arcade, Scriptcast) bleed the red field off the right edge with the text on the left; even entries (`.is-mirror`: jessDek, Iris, eaternity, AutomatioAgentica) bleed it off the left edge, move the description and thumbnails to the right, start the field level with the description and drop the screenshots 40px onto it. The title and spec table never move, and the field always wipes in from its grid-column edge outward.
 
 ### Dark Theme
 The same poster printed in reverse: paper becomes `#121212`, ink becomes `#f1f1ee`, muted graphite `#a2a29f`, hairlines and dividers keep their opacity in light ink, and the close band and phone viewer drop to `#000`. Signal red and white-on-red are unchanged. The page follows the system setting until the visitor presses the theme switch; the choice is saved and applied before first paint.
@@ -237,7 +237,7 @@ A slim row of every project name, "Also built" and "Contact", sticky to the top 
 The last item in the top row after Email, GitHub, LinkedIn and YouTube: a text button reading "Dark" or "Light" (the theme it switches to), underlined like a link. Hidden without JavaScript, where the system setting decides.
 
 ### Counted Facts
-Three facts under Now, Before and CV: "4+ Years programming", "10 Featured projects", "6 Live sites". The number at 800 weight and 40 to 64px with tabular figures, the label beneath it as a 15px Label. They fade in with the rest of the opening; they do not count.
+Three facts under Now, Before and CV: "4+ Years programming", "9 Featured projects", "6 Live sites". The number at 800 weight and 40 to 64px with tabular figures, the label beneath it as a 15px Label. They fade in with the rest of the opening; they do not count.
 
 ### Pause Control
 A text button, not a pill: 14px, weight 700, underlined like a link, no border or fill. Toggles between "Pause" and "Play" with `aria-pressed`. Hidden without JavaScript and under reduced motion. The hero loop, which has no thumbnails, adds "Next" beside it in the same style; Next stays under reduced motion, where it is the way to see the other screenshots.

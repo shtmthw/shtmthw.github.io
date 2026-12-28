@@ -19,8 +19,8 @@
   <link rel="canonical" href="https://shtmthw.github.io/">
   <link rel="icon" href="assets/favicon.svg?v=202612110452" type="image/svg+xml" sizes="any">
   <link rel="preload" href="assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=202612282050">
-  <script src="main.js?v=202612282050" defer></script>
+  <link rel="stylesheet" href="styles.css?v=202612282130">
+  <script src="main.js?v=202612282130" defer></script>
 </head>
 <body>
   <a class="skip" href="#work">Skip to projects</a>
@@ -44,7 +44,7 @@
     </dl>
     <dl class="stats">
       <div><dt>Years programming</dt><dd>4+</dd></div>
-      <div><dt>Featured projects</dt><dd>10</dd></div>
+      <div><dt>Featured projects</dt><dd>9</dd></div>
       <div><dt>Live sites</dt><dd>6</dd></div>
     </dl>
     <a class="to-work" href="#work">Projects <svg class="arrow" width="16" height="36" viewBox="0 0 16 36" aria-hidden="true" focusable="false"><path d="M8 0v34M1 27l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
@@ -57,11 +57,10 @@
         <span class="slide" style="--matte: #0a0a0c; --dwell: 5s" data-slide data-n="jessDek" data-cap="The Discover deck" data-href="#jessdek"><span class="slide-in"><span class="pan"><img src="assets/shots/jessdek-discover.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="The Discover deck on desktop in dark mode: a fan of five cards, each in a different style"></span></span></span>
         <span class="slide" style="--matte: #ffffff; --dwell: 5s" data-slide data-n="eaternity" data-cap="The menu, grouped by category" data-href="#eaternity"><span class="slide-in"><span class="pan"><img src="assets/shots/eaternity-menu.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="The eaternity menu, grouped by category with photos, descriptions and prices"></span></span></span>
         <span class="slide slide--windows" style="--ars: 0.868fr 0.723fr; --dwell: 5s" data-slide data-n="Scriptcast" data-cap="A finished run on macOS and on Linux" data-href="#scriptcast"><span class="slide-in"><span class="pan group"><img src="assets/shots/scriptcast-macos.webp" width="533" height="614" loading="lazy" decoding="async" alt="Scriptcast on macOS after a run: the four steps done and the Drive folder link sent by WhatsApp and email"><img src="assets/shots/scriptcast-linux.webp" width="680" height="940" loading="lazy" decoding="async" alt="Scriptcast on Linux after the same run"></span></span></span>
-        <span class="slide" style="--matte: #111219; --dwell: 5s" data-slide data-n="cart2heavy" data-cap="The storefront" data-href="#cart2heavy"><span class="slide-in"><span class="pan"><img src="assets/shots/cart2heavy-home.webp" width="1280" height="800" loading="lazy" decoding="async" alt="The cart2heavy storefront with product categories and a featured product"></span></span></span>
       </a>
       <div class="loop-meta">
         <p class="cap"><span class="cap-line"><span class="cap-n">optine</span> <span class="cap-t">Fixing a failing test: diff, then approval</span></span></p>
-        <div class="loop-ctl"><ol class="bars" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ol><button class="pause" type="button" aria-pressed="false">Pause</button><button class="next" type="button" aria-label="Next screenshot">Next</button></div>
+        <div class="loop-ctl"><ol class="bars" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li></ol><button class="pause" type="button" aria-pressed="false">Pause</button><button class="next" type="button" aria-label="Next screenshot">Next</button></div>
       </div>
     </div>
   </header>
@@ -78,7 +77,6 @@
         <li><a href="#teacup-arcade">Teacup Arcade</a></li>
         <li><a href="#automatioagentica">AutomatioAgentica</a></li>
         <li><a href="#scriptcast">Scriptcast</a></li>
-        <li><a href="#cart2heavy">cart2heavy</a></li>
         <li><a href="#also">Also built</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -501,44 +499,12 @@
   </div>
   </div>
 </article>
-<article class="project grid is-mirror" id="cart2heavy" aria-labelledby="cart2heavy-h">
-  <div class="rule" aria-hidden="true"></div>
-  <h3 class="p-title" id="cart2heavy-h"><span class="p-name">cart2heavy</span></h3>
-  <dl class="p-spec">
-    <div><dt>Language</dt><dd>TypeScript</dd></div>
-    <div><dt>Built with</dt><dd>TypeScript, Express, MongoDB, React, Stripe, Docker Compose</dd></div>
-    <div><dt>Source code</dt><dd><a href="https://github.com/shtmthw/cart2heavy">github.com/shtmthw/<wbr>cart2heavy</a></dd></div>
-  </dl>
-  <p class="p-what">Self-hosted shop</p>
-  <div class="p-desc">
-    <p>A self-hosted shop with three roles working through one order pipeline: customers buy, admins confirm orders and logistics handles delivery. The storefront has category filters, sorting, pagination, instant search with suggestions, a guest cart that merges into the account after login, server-side pricing and delivery fees with a $25 minimum, previous-address autofill, order tracking with email notifications, and account management.</p>
-    <p>The admin panel has revenue and order statistics, product and category management with photo uploads and package sizes, and order confirmation or cancellation; ordered products are hidden rather than deleted. The logistics queue moves paid and confirmed orders through delivery, recording every status change and who made it.</p>
-    <p>Payments are Stripe Checkout with webhook verification or simulated, all three panels work on phones, and the stack starts with one docker compose command.</p>
-  </div>
-  <div class="p-hold">
-  <div class="p-stage" data-stage data-loop>
-    <a class="frame" href="assets/shots/cart2heavy-home.webp" target="_blank" rel="noopener" aria-label="Open the current cart2heavy screenshot full size">
-      <span class="slide is-active" style="--matte: #111219; --dwell: 5s" data-slide data-n="1 of 3" data-cap="The storefront" data-href="assets/shots/cart2heavy-home.webp"><span class="slide-in"><span class="pan"><img src="assets/shots/cart2heavy-home.webp" width="1280" height="800" loading="lazy" decoding="async" alt="The cart2heavy storefront with product categories and a featured product"></span></span></span>
-      <span class="slide" style="--matte: #111219; --dwell: 5s" data-slide data-n="2 of 3" data-cap="Admin dashboard" data-href="assets/shots/cart2heavy-admin.webp"><span class="slide-in"><span class="pan"><img src="assets/shots/cart2heavy-admin.webp" width="1280" height="800" loading="lazy" decoding="async" alt="The cart2heavy admin dashboard with revenue, order statistics and popular products"></span></span></span>
-      <span class="slide" style="--matte: #111219; --dwell: 5s" data-slide data-n="3 of 3" data-cap="Logistics queue" data-href="assets/shots/cart2heavy-logistics.webp"><span class="slide-in"><span class="pan"><img src="assets/shots/cart2heavy-logistics.webp" width="1280" height="800" loading="lazy" decoding="async" alt="The cart2heavy logistics queue of paid and confirmed orders"></span></span></span>
-    </a>
-    <div class="loop-meta">
-      <p class="cap"><span class="cap-line"><span class="cap-n">1 of 3</span> <span class="cap-t">The storefront</span></span></p>
-      <button class="pause" type="button" aria-pressed="false">Pause</button>
-    </div>
-    <ol class="strip" aria-label="All screenshots">
-      <li><a href="assets/shots/cart2heavy-home.webp" target="_blank" rel="noopener" data-go="0" aria-label="The storefront" title="The storefront"><span class="strip-shot" style="--matte: #111219"><img src="assets/shots/cart2heavy-home.webp" width="1280" height="800" loading="lazy" decoding="async" alt=""></span></a></li>
-      <li><a href="assets/shots/cart2heavy-admin.webp" target="_blank" rel="noopener" data-go="1" aria-label="Admin dashboard" title="Admin dashboard"><span class="strip-shot" style="--matte: #111219"><img src="assets/shots/cart2heavy-admin.webp" width="1280" height="800" loading="lazy" decoding="async" alt=""></span></a></li>
-      <li><a href="assets/shots/cart2heavy-logistics.webp" target="_blank" rel="noopener" data-go="2" aria-label="Logistics queue" title="Logistics queue"><span class="strip-shot" style="--matte: #111219"><img src="assets/shots/cart2heavy-logistics.webp" width="1280" height="800" loading="lazy" decoding="async" alt=""></span></a></li>
-    </ol>
-  </div>
-  </div>
-</article>
 
     <section class="also grid" id="also" aria-labelledby="also-h">
       <div class="rule" aria-hidden="true"></div>
       <h2 class="also-h" id="also-h">Also built</h2>
       <ul class="also-list">
+        <li id="cart2heavy"><a href="https://github.com/shtmthw/cart2heavy">cart2heavy</a><span class="also-lang">TypeScript</span><p>Self-hosted shop with customer, admin and logistics roles in one order pipeline, Stripe Checkout, and one docker compose command to start.</p></li>
         <li><a href="https://github.com/shtmthw/anonSend">anonSend</a><span class="also-lang">TypeScript</span><p>Self-hosted anonymous messaging with OTP-verified accounts, a private dashboard, and pause or delete for your link at any time.</p></li>
         <li><a href="https://github.com/shtmthw/memoryCleaner">memoryCleaner</a><span class="also-lang">Go</span><p>A careful Linux memory cleaner that only uses kernel-sanctioned operations, with safety rules for swap and a full QEMU test suite.</p></li>
         <li><a href="https://github.com/shtmthw/Learning-projects.">Learning-projects</a><span class="also-lang">Notes</span><p>The planned projects I&#x27;m working through next, a running map of what I want to learn by building.</p></li>

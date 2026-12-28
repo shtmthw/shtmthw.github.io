@@ -23,7 +23,7 @@ Each project shows a capped selection of its README screenshots. They move throu
 
 ## The game
 
-`play/` is "Knock down my projects": eight levels, one for each featured project except Teacup Arcade and Teacher Assistant. It also has no build step.
+`play/` is "Knock down my projects": eight levels, one for each featured project except Teacup Arcade and Teacher Assistant, plus cart2heavy. It also has no build step.
 
 - Levels: `play/levels.js` (names, hints, number of throws, screenshots, and what each level is built from)
 - Physics and throwing: `play/world.js`

@@ -367,8 +367,7 @@ html:not(.js) .next { display: none; }
 #ponnokhoj { --hang: 0.06; }
 #optine,
 #eaternity,
-#scriptcast,
-#cart2heavy { --hang: 0.03; }
+#scriptcast { --hang: 0.03; }
 #teacup-arcade, #teacher-assistant { --hang: 0.015; }
 
 .p-title {
