@@ -193,7 +193,7 @@
       "kind": "nav",
       "refersTo": "text-link",
       "description": "Hero nav row: name and role at left, three literal contact links at right, over a 2px rule.",
-      "html": "<div class=\"ds-nav\"><span class=\"ds-nav-id\"><b>Matthew Baroi</b> AI tooling engineer</span><span class=\"ds-nav-links\"><a href=\"#\">Email</a><a href=\"#\">GitHub</a><a href=\"#\">YouTube</a></span></div><div class=\"ds-nav-rule\"></div>",
+      "html": "<div class=\"ds-nav\"><span class=\"ds-nav-id\"><b>Matthew Baroi</b> AI tooling and backend engineer</span><span class=\"ds-nav-links\"><a href=\"#\">Email</a><a href=\"#\">GitHub</a><a href=\"#\">YouTube</a></span></div><div class=\"ds-nav-rule\"></div>",
       "css": ".ds-nav{display:flex;justify-content:space-between;gap:24px;font-size:18px;color:#121212;background:#f4f4f2;padding-top:12px}.ds-nav-id b{margin-right:48px}.ds-nav-links{display:flex;gap:24px}.ds-nav-links a{color:inherit;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.2em;transition:text-decoration-color 160ms ease}.ds-nav-links a:hover{text-decoration-color:#e2231a}.ds-nav-links a:focus-visible{outline:2px solid #121212;outline-offset:3px}.ds-nav-rule{height:2px;background:#121212;margin-top:24px}"
     },
     {
