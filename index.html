@@ -19,8 +19,8 @@
   <link rel="canonical" href="https://shtmthw.github.io/">
   <link rel="icon" href="assets/favicon.svg?v=202612110452" type="image/svg+xml" sizes="any">
   <link rel="preload" href="assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=202612282200">
-  <script src="main.js?v=202612282200" defer></script>
+  <link rel="stylesheet" href="styles.css?v=202612282300">
+  <script src="main.js?v=202612282300" defer></script>
 </head>
 <body>
   <a class="skip" href="#work">Skip to projects</a>
@@ -38,7 +38,7 @@
     <div class="rule" aria-hidden="true"></div>
     <p class="statement"><span class="w" style="--w: 0">I</span> <span class="w" style="--w: 1">build</span> <span class="w" style="--w: 2">tools</span> <span class="w" style="--w: 3">that</span> <span class="w" style="--w: 4">make</span> <span class="w" style="--w: 5">AI</span> <span class="w" style="--w: 6">agents</span> <span class="w" style="--w: 7">do</span> <span class="w" style="--w: 8">real</span> <span class="w" style="--w: 9">work.</span></p>
     <dl class="cv">
-      <div><dt>Now</dt><dd>Sole AI tooling and automation engineer at a video production agency, building <a href="#teacher-assistant">Teacher Assistant</a> end to end.</dd></div>
+      <div><dt>Now</dt><dd>Sole AI tooling and automation engineer at a video production agency. Built <a href="#iris">Iris</a>, which saves each editor 2 to 3 hours per script. Building <a href="#teacher-assistant">Teacher Assistant</a> end to end.</dd></div>
       <div><dt>Before</dt><dd>Freelance software engineer on client web apps, 2022 to 2023.</dd></div>
       <div><dt>Open to</dt><dd>New roles in AI, backend or full stack. Remote, hybrid or local.</dd></div>
       <div><dt>CV</dt><dd><a href="https://drive.google.com/file/d/1A4U_GSzqaPJue5ei2U5Bdo0YqIduVq7K/view?usp=sharing">Open my CV (PDF)</a></dd></div>
@@ -105,10 +105,9 @@
   </dl>
   <p class="p-what">Agent harness for the terminal</p>
   <div class="p-desc">
-    <p>An agent harness for the terminal that reshapes itself around the model in front of it: native tool calls for capable models, a JSON envelope for small local ones, and OpenRouter, OpenAI, Anthropic, Ollama or vLLM picked per session. It reads each model&#x27;s context window and reasoning controls, budgets tool output to a quarter of the window, compacts past three quarters, and shrinks and retries an oversized request up to eight times.</p>
-    <p>Five tools cover search, read, edit, write and bash. Every bash command is parsed into the paths and effects it touches before it runs, anything it cannot analyze is denied, and the audit log is written first. Casual Mode adds approvals; both modes route bash traffic through a proxy that allows, denies or asks per host.</p>
-    <p>Secure Mode stages everything inside a sandbox for review, merge or discard: bubblewrap on Linux, Seatbelt on macOS, a separate local account on Windows. Snapshots give undo, redo and rewind across files and conversation, sessions resume, and the TUI has a command palette, pickers and side-by-side diffs.</p>
-    <p>Its 597 tests and 218 subtests include seven escape attempts in a real sandbox and randomized undo flows. The live site starts the real optine in a Linux container for 20 minutes, with your own model key.</p>
+    <p>An agent harness for the terminal that reshapes itself around the model in front of it: native tool calls for capable models, a JSON envelope for small local ones, from OpenRouter, OpenAI, Anthropic, Ollama or vLLM.</p>
+    <p>Every bash command is parsed into the paths and effects it touches before it runs, and anything it cannot analyze is denied. Secure Mode stages all changes in a sandbox for review, and snapshots undo files and conversation. Its 597 tests and 218 subtests include real sandbox escape attempts.</p>
+    <p>The live site runs the real optine for 20 minutes, with your own model key.</p>
   </div>
   <div class="p-hold">
   <div class="p-stage" data-stage data-loop>
@@ -163,8 +162,8 @@
   </dl>
   <p class="p-what">Self-hosted social app</p>
   <div class="p-desc">
-    <p>A game-like, self-hosted social app with live direct and group messaging, replies, reactions, typing and online status, a Discover deck that deals cards from people who share an interest and suggests a first line, and message requests instead of cold contacts. Groups invite rather than add, so nobody arrives uninvited. Avatar and card studios draw a shareable card at /@username, and every chat gets its own theme, all from small JSON recipes rendered as SVG.</p>
-    <p>Photos and videos go browser to browser over WebRTC, or through an in-memory relay when WebRTC fails. The browsers agree a fresh post-quantum key (ML-KEM-1024 + P-384), sign the handshake with ML-DSA-87 device keys, and seal every frame with AES-256-GCM, so the relay and anyone recording the traffic see only ciphertext; media never touches the server&#x27;s disk or database. A file is pulled from whichever online member has it, and the app says when it is waiting. One Docker image plus PostgreSQL.</p>
+    <p>A game-like, self-hosted social app with live direct and group chats, and a Discover deck that deals cards from people who share an interest. Groups invite rather than add, so nobody arrives uninvited.</p>
+    <p>Photos and videos go browser to browser, sealed with post-quantum encryption (ML-KEM-1024, ML-DSA-87, AES-256-GCM), and never touch the server&#x27;s disk. One Docker image plus PostgreSQL.</p>
   </div>
   <div class="p-hold">
   <div class="p-stage" data-stage data-loop>
@@ -210,9 +209,8 @@
   </dl>
   <p class="p-what">Lesson planning app for school teachers</p>
   <div class="p-desc">
-    <p>A teaching assistant app that knows where every class is. This is a professional project: I am making the whole thing, end to end, at the video production agency where I am the sole AI tooling and automation engineer. It is still in progress, so these pictures and the film show the design, not a finished product.</p>
-    <p>The school year is there from the start: holidays, exam dates and the order of lessons from the national curriculum, with the textbooks in Bangla and English. A teacher adds their classes, their timetable and their own documents. Before each class a reminder opens the notes and slides for exactly the lesson that class has reached, and every part shows the page it came from. At the end of the day one message asks what was finished, and the plan moves by itself.</p>
-    <p>When a class falls behind, it counts the classes needed against the classes left before the exam and suggests ways to catch up. Question papers and quizzes only cover lessons the class has really been taught, come with a marking guide and follow the teacher&#x27;s own style. The teacher can change anything, and nothing is final until they approve it.</p>
+    <p>A professional project: I am making the whole thing, end to end, at the video production agency where I work. It is still in progress, so the pictures and the film show the design.</p>
+    <p>It knows where every class is. Before each lesson a teacher gets notes and slides made from the national curriculum textbooks, with the page behind every part. When a class falls behind it suggests ways to catch up, and question papers only cover lessons that were taught. The teacher approves everything.</p>
   </div>
   <div class="p-hold">
   <div class="p-stage" data-stage data-loop>
@@ -267,10 +265,9 @@
   </dl>
   <p class="p-what">Footage finder and lead collector</p>
   <div class="p-desc">
-    <p>An openly licensed footage finder and YouTube lead collector for video teams. Describe a shot and one request searches Pexels, Pixabay, Coverr, Unsplash, Wikimedia Commons, NASA, DVIDS, the U.S. National Archives, the Internet Archive, Europeana and Openverse at once. An allowlist keeps non-commercial and no-derivatives licences out and flags anything needing a second look.</p>
-    <p>An LLM scores candidates against the description, downloads the best ones and cuts source videos into short clips; every clip and image carries a licence badge and credit line, with a CREDITS.md saved beside the files. YouTube Creative Commons videos are listed as links only and never downloaded.</p>
-    <p>Upload a script instead and Iris extracts topics with categories, importance ratings, search terms and excerpts, ready to search one by one or by category. The Leads tab takes typed niches or an agency document, turns the document into niches and queries, searches recent YouTube videos through the official Data API, scores each channel's fit and extracts published emails and links from channel and upload descriptions in Go without scraping; the team tracks outreach, copies emails or a CAN-SPAM footer, opens one draft to a whole niche with everyone in Bcc and keeps an opt-out list, while Iris never sends mail.</p>
-    <p>It runs locally on Windows, macOS and Linux or hosted on an Azure VM behind Cloudflare Tunnel with daily caps, an audit log and retention rules, and a small Rust key server hands API keys to each install. Its clipcut Go library lets an LLM cut clips through four typed tools while Go validates paths and builds ffmpeg argument lists.</p>
+    <p><strong>Used in production at my job, where it saves each editor 2 to 3 hours per script.</strong></p>
+    <p>Describe a shot or upload a script. It searches eleven open footage libraries at once, drops anything with the wrong licence, and an LLM scores the results and cuts the best into short clips, with the credits ready to paste.</p>
+    <p>A Leads tab finds matching YouTube channels through the official Data API, saving 1 to 2 days of manual work. It runs on a small Azure VM behind Cloudflare Tunnel, or on Windows, macOS and Linux.</p>
   </div>
   <div class="p-hold">
   <div class="p-stage" data-stage data-loop>
@@ -324,9 +321,8 @@
   </dl>
   <p class="p-what">Price finder for Bangladesh</p>
   <div class="p-desc">
-    <p>A price finder for Bangladesh that shows the same product&#x27;s price from neighbourhood shops, six online shops and an AI estimate side by side. Search in English, Bangla or Banglish, then narrow by district, upazila or a pin on the map with a radius.</p>
-    <p>Shop owners list prices without needing a website, by hand or CSV, and admins review shops, products, reports, unusual prices and every online source on one page. Every price shows when it was last seen, and online prices refresh in the background. When nobody nearby lists the product, an AI estimate checked against its evidence gives a range, a confidence level, an explanation in English and Bangla and every source it used, or refuses when the evidence is too thin.</p>
-    <p>One Go binary on PostgreSQL runs the server, worker, migrations and seeder; the site is phone-first, works without JavaScript, and ships as a distroless container with Kubernetes manifests and Prometheus metrics. It also runs on Vercel, where the web server does the worker&#x27;s jobs itself. The local shops on the live site are fictional and marked Demo.</p>
+    <p>Shows one product&#x27;s price from neighbourhood shops, six online shops and an AI estimate side by side. Search in English, Bangla or Banglish, by district or a pin on the map.</p>
+    <p>The AI estimate is checked against its evidence and refuses when that is too thin. One Go binary on PostgreSQL runs the server, worker and migrations, works without JavaScript, and ships with Kubernetes manifests and Prometheus metrics. The local shops on the live site are fictional and marked Demo.</p>
   </div>
   <div class="p-hold">
   <div class="p-stage" data-stage data-loop>
@@ -368,9 +364,8 @@
   </dl>
   <p class="p-what">Food-ordering app</p>
   <div class="p-desc">
-    <p>A food-ordering app with a customer shop, an admin page and Stripe checkout, running as one container on a SQLite file or on Vercel with a Turso database. The menu is grouped by category with photos and search; guests fill a cart without an account, checkout attaches it to one, and the server looks up current prices, adds the delivery fee and saves the order.</p>
-    <p>The server verifies the Stripe session before an order counts as paid; paid orders wait on the admin page, and the customer&#x27;s order page follows the kitchen&#x27;s confirmation on its own, with an optional confirmation email. Without a Stripe key the app runs in demo mode. Admins add and edit dishes and resize photos in the browser.</p>
-    <p>Everything is typed end to end with tRPC and Zod, the server runs TypeScript directly with no build step, and sessions use HTTP-only cookies with scrypt-hashed passwords.</p>
+    <p>Guests fill a cart without an account, the server sets the prices, and Stripe confirms the payment before an order counts as paid. The kitchen confirms orders on an admin page, and the customer&#x27;s page follows along.</p>
+    <p>Typed end to end with tRPC and Zod. It runs as one container on SQLite, or on Vercel with Turso.</p>
   </div>
   <div class="p-hold">
   <div class="p-stage" data-stage data-loop>
@@ -408,9 +403,8 @@
   </dl>
   <p class="p-what">Four 3D games in the browser</p>
   <div class="p-desc">
-    <p>Four calm 3D games on one site, with nothing to install and no way to lose. In Cloudberry a hare in a small seaplane drops parcels by parachute to eight islands, in Meadowheel a fox delivers letters by bicycle through eight places, in Mellowtide an otter surfs and dives between waves, and in Puddlemoon a frog looks after a very small moon.</p>
-    <p>No model or sound files are downloaded: characters, landscapes, textures and music are all made in code when the page opens. Cloudberry, Meadowheel and Mellowtide share one engine. Its sky is computed from how sunlight scatters in air, with lit clouds, and that sky lights everything under it through day, night and four seasons; fur, wool and water have their own shaders, and the animals are posed with inverse kinematics. The music is played live by the page and changes with the season.</p>
-    <p>Each game lowers its picture quality by itself when frames get slow, and works with a keyboard, a touch screen or a gamepad. A small Node build joins and checks every page, and a push to the repository puts the site live.</p>
+    <p>Four calm games with nothing to install and no way to lose. A hare flies parcels to eight islands, a fox delivers letters by bicycle, an otter surfs and dives, and a frog looks after a very small moon.</p>
+    <p>No model or sound files are downloaded: characters, landscapes, textures and music are all made in code when the page opens. They work with a keyboard, a touch screen or a gamepad.</p>
   </div>
   <div class="p-hold">
   <div class="p-stage" data-stage data-loop>
@@ -449,9 +443,8 @@
   </dl>
   <p class="p-what">Video production pipeline</p>
   <div class="p-desc">
-    <p>An agent-driven, end-to-end video production pipeline, and the one behind every video on my YouTube channel.</p>
-    <p>Any shell-based agent harness (Claude Code, Codex, Cursor, Gemini CLI) or any MCP client gets a script and a production plan; the pipeline validates, translates into Hindi for bilingual runs, writes Manim scenes, voices them with ElevenLabs or edge-tts, renders, assembles, verifies and delivers finished versions in English, Hindi or both with separate SRT/VTT subtitles, chapters, topics, timings, a thumbnail where the production defines one, and a report.</p>
-    <p>Dubs are fitted to the master&#x27;s picture and timeline. Paid voice work is forecast, budgeted and approved before a credit is spent, the run is resumable, renders are content-addressed and cached, and the bundled MCP server exposes 24 tools.</p>
+    <p>The pipeline behind every video on my YouTube channel. An agent gets a script and a production plan, and finished versions come out in English, Hindi or both, with subtitles, chapters and a report.</p>
+    <p>Paid voice work is budgeted and approved before a credit is spent, runs resume where they stopped, and the bundled MCP server exposes 24 tools.</p>
   </div>
   <div class="p-hold">
   <div class="p-stage p-stage--pipeline" data-stage data-loop>
@@ -480,8 +473,8 @@
   </dl>
   <p class="p-what">Script to voiceover, filed and sent</p>
   <div class="p-desc">
-    <p>Turns a script file into an ElevenLabs voiceover, files the MP3 and the script in a Google Drive folder named after the title inside the client&#x27;s folder, then sends the folder link by WhatsApp or email. The client folder stays private; only the title folder is shared, by a setting.</p>
-    <p>Long scripts are split automatically, re-running a title updates its files instead of duplicating them, and a dry run estimates characters and credits without spending any. Runs as a native SwiftUI macOS app, a Qt app on Linux, or a headless Go CLI for cron and SSH, with secrets kept in the macOS Keychain or Secret Service.</p>
+    <p>Turns a script into an ElevenLabs voiceover, files both in the client&#x27;s Google Drive folder and sends the link by WhatsApp or email. Re-running a title updates its files, and a dry run estimates the cost without spending credits.</p>
+    <p>It runs as a native macOS app, a Qt app on Linux, or a headless Go CLI.</p>
   </div>
   <div class="p-hold">
   <div class="p-stage" data-stage data-loop>

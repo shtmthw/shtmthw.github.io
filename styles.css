@@ -1086,10 +1086,8 @@ html.theme-fading *::after {
 
 /* ---------- phones ----------
    Order: name, what it is, screenshots, facts, description. The screenshots
-   come first, the thumbnails swipe sideways, and a long description shows its
-   first lines with the rest one tap away (all of it without JavaScript). */
+   come first, then the facts and the description. */
 
-.more { display: none; }
 
 @media (max-width: 719px) {
   /* name, role, then the links on a row of their own with the theme switch at its end */
@@ -1137,7 +1135,6 @@ html.theme-fading *::after {
   .project .p-stage--pipeline { margin-top: 24px; }
   .project .p-spec { grid-row: 6; }
   .project .p-desc { grid-row: 7; }
-  .project .more { grid-row: 8; }
   .film { grid-column: 2 / 7; grid-row: 9; margin-top: 40px; }
   .is-mirror .film { grid-column: 1 / 6; }
   .film::before,
@@ -1168,29 +1165,6 @@ html.theme-fading *::after {
   .project .p-spec a { display: inline-block; padding-block: 10px; margin-block: -10px; }
 
   .project .p-desc { margin-top: 18px; }
-  .js .p-desc.is-short {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 6;
-    overflow: hidden;
-  }
-  .js .p-desc.is-short p { display: inline; }
-  .more {
-    display: block;
-    grid-column: 2 / 6;
-    justify-self: start;
-    min-height: 44px;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: inherit;
-    font: inherit;
-    font-weight: 700;
-    text-decoration: underline;
-    text-decoration-thickness: 1.5px;
-    text-underline-offset: 0.2em;
-    cursor: pointer;
-  }
 
   .also-list a { display: inline-block; padding-block: 8px; margin-block: -8px; }
   .cv a,

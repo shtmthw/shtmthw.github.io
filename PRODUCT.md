@@ -33,8 +33,8 @@ He builds tools that make AI agents do real work, and every project on the page 
 
 ## Brand Commitments
 
-- Few words everywhere except the project descriptions. Every element still says plainly what it is.
-- Project descriptions are kept at full length and detail; never shortened or watered down.
+- Few words everywhere. Every element still says plainly what it is.
+- Project descriptions are short: 50 to 100 words, the strongest facts first (changed by the user on 2026-12-28; before that they were kept at full length).
 - No em dashes anywhere in the copy.
 
 ## Evidence on Hand
@@ -43,11 +43,12 @@ He builds tools that make AI agents do real work, and every project on the page 
 - Teacher Assistant is a professional project at the agency, in progress. Matthew makes all of it end to end: research, pitch, design, documentation and code. Say so wherever it appears, never present it as finished, and keep the agency unnamed. Its pictures are stills from its film, which is a design preview and public with the user's approval (2026-12-28).
 - Four films with sound in `assets/film/`: optine (90 seconds), jessDek (84 seconds), Iris (1 min 54 s, the leads and addresses in it are made up) and Teacher Assistant (11 min 53 s, captions built in). The people and chats in the jessDek film are fictional.
 - Public repositories for every project under `github.com/shtmthw`, except Teacher Assistant (work, no public code) and Teacup Arcade: its repository is private, so its entry links the live site and the four games instead.
+- Work results that may be stated (from his CV): Iris is used in production at the agency and saves each editor 2 to 3 hours per script; its Leads tab saves 1 to 2 days of manual work.
 - No testimonials, employer names, client names, usage numbers or benchmarks exist. Do not invent them.
 
 ## Product Principles
 
 1. Show the working thing first: screenshots and real detail carry the case, not adjectives.
-2. Every project gets its full description; brevity applies to everything around it.
+2. Every project says what it is, what is hard about it and what it achieved, in under 100 words. The repository holds the rest.
 3. A hiring manager can reach email, code or video from any point on the page.
 4. Plain, honest claims only: what the software does, as it exists in the repository.

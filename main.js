@@ -1,7 +1,7 @@
 // The red field opens when a project arrives, then its screenshots push
 // through one frame. Hover, keyboard focus or the Pause button stops them.
-// Below that: the theme switch, the film, long descriptions on phones, the
-// arrival of each project and the section index bar.
+// Below that: the theme switch, the films, the arrival of each project and
+// the section index bar.
 // Without JavaScript, or with reduced motion, everything is static.
 (() => {
   if (!("IntersectionObserver" in window)) return;
@@ -401,39 +401,6 @@
       const elsewhere = document.fullscreenElement || document.pictureInPictureElement;
       if (!entry.isIntersecting && !elsewhere) video.pause();
     }).observe(video);
-  });
-})();
-
-// Phones show the first lines of each description, with the rest one tap
-// away. Larger screens always show all of it (the button is hidden there).
-(() => {
-  const still = matchMedia("(prefers-reduced-motion: reduce)");
-  document.querySelectorAll(".p-desc").forEach((text, k) => {
-    text.id ||= `description-${k + 1}`;
-    text.classList.add("is-short");
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "more";
-    button.setAttribute("aria-controls", text.id);
-    const paint = () => {
-      const short = text.classList.contains("is-short");
-      button.textContent = short ? "Read all" : "Show less";
-      button.setAttribute("aria-expanded", String(!short));
-    };
-    button.addEventListener("click", () => {
-      const from = text.offsetHeight;
-      const short = text.classList.toggle("is-short");
-      paint();
-      // closing a long text from its end: bring its first lines back into view
-      if (short && text.getBoundingClientRect().top < 60) text.scrollIntoView({ block: "center" });
-      if (still.matches) return;
-      text.animate?.(
-        [{ height: `${from}px`, overflow: "hidden" }, { height: `${text.offsetHeight}px`, overflow: "hidden" }],
-        { duration: 420, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
-      );
-    });
-    paint();
-    text.after(button);
   });
 })();
 

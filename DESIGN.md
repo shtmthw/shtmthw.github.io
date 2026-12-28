@@ -187,7 +187,7 @@ The same poster printed in reverse: paper becomes `#121212`, ink becomes `#f1f1e
 - **Display** (800, clamp 64 to 176px; 48 to 96px on phones; line-height 0.9, -0.04em): The project name, flush left across columns 1 to 9. A long name (AutomatioAgentica, Teacup Arcade) steps down to clamp 34 to 100px. Every name hangs from the rule at the same height, and is pulled left by its first letter's own side space (`--hang`, 0 to 0.06em) so the letter itself sits on the column line. The opening statement and the closing "Email" are aligned the same way.
 - **Headline** (700, clamp 44 to 88px, line-height 0.98, -0.036em, balanced wrap): The opening statement. The closing "Email" uses the same size at 800, with the address directly beneath it; this pairing is deliberate.
 - **Title** (500, clamp 26 to 36px, line-height 1.15, -0.028em): The one-line "what it is" under each project name, and the "Also built" heading.
-- **Body Long** (400, 19px, line-height 1.55, max 62ch): Project descriptions, set at full length in short paragraphs 0.8em apart. Paragraph breaks only; the words are never changed.
+- **Body Long** (400, 19px, line-height 1.55, max 62ch): Project descriptions, 50 to 100 words in short paragraphs 0.8em apart. One result per project may be set at 700.
 - **Body** (400, 17px, 16px on phones, line-height 1.45): Default text, the Now/Before lines, "Also built" descriptions.
 - **Label** (700, 15px): Spec table terms (Language, Built with, Source code), CV terms, caption counters. Values below sit at 400.
 - **Caption** (400, 14 to 15px): Screenshot captions, thumbnail captions, the Pause control (at 700), the copyright line.
@@ -283,7 +283,7 @@ One camera, two speeds. Large things move on `--ease-push` (`cubic-bezier(0.77, 
 - **Do** set project names at the display size, weight 800, flush left, -0.04em tracking.
 - **Do** use real screenshots only, contained on the red field and overlapping its left edge, with a literal counter caption ("1 of 3").
 - **Do** give every looping element a Pause control, stop on hover and focus, and render statically under reduced motion.
-- **Do** keep project descriptions verbatim and full length at 19px with a 62ch measure.
+- **Do** keep project descriptions under 100 words, at 19px with a 62ch measure.
 - **Do** draw arrows as 2px inline SVG strokes in `currentColor`.
 
 ### Don't:
