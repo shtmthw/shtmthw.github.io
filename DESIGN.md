@@ -203,9 +203,9 @@ A 14 track grid: a flexible page-edge track (minimum 24px), twelve columns of up
 
 Each project is a poster entry: 2px rule across all twelve columns, display name on columns 1 to 9 with the spec table on 10 to 12, the title line under the name, the description on columns 1 to 5, and the red stage from column 7 to the page edge. Beside a description longer than its screenshots, the stage stays in view under the section index while the text is read (1024px and wider, 760px and taller). Sections open with 48px above the rule and close with 120px (88px on phones).
 
-The hero fills the viewport (clamp 720 to 960px): name and role on the left of the nav row, three contact links on the right, 2px rule, the statement on columns 1 to 6, Now/Before lines below it, a "Projects" link with a drawn down arrow at the bottom left, and the red stage from column 7 to the edge, running from under the rule to the bottom of the hero.
+The hero fills the viewport (clamp 720 to 960px): name and role on the left of the nav row, the contact links (Email, GitHub, LinkedIn, YouTube) and the theme switch on the right, one per column, 2px rule, the statement on columns 1 to 6, Now/Before lines below it, a "Projects" link with a drawn down arrow at the bottom left, and the red stage from column 7 to the edge, running from under the rule to the bottom of the hero.
 
-**Responsive.** At 1199px and below gutters drop to 20px and edges to 12px; the spec table moves under the title as three columns. From 1023px down to 720px the project becomes one column: the stage takes eleven of the twelve columns with the red field still offset by one, then the description; the hero is 720px tall. At 719px and below the grid becomes four columns with 8px edges and 12px gutters (four hairlines shown), the statement drops to clamp 40 to 56px, the hero stage moves below the text, side screenshots are hidden so each project shows one stage image, and "Projects" and "Knock them down in 3D" share one row above the hero stage. The page scrollbar is hidden at the user's request; scrolling is unaffected.
+**Responsive.** At 1199px and below gutters drop to 20px and edges to 12px; the spec table moves under the title as three columns. From 1023px down to 720px the project becomes one column: the stage takes eleven of the twelve columns with the red field still offset by one, then the description; the hero is 720px tall. At 719px and below the grid becomes four columns with 8px edges and 12px gutters (four hairlines shown), the statement drops to clamp 40 to 56px, the hero stage moves below the text, side screenshots are hidden so each project shows one stage image, and "Projects" and "Knock them down in 3D" share one row above the hero stage. The contact links get a row of their own under the role, with the theme switch at its end. The page scrollbar is hidden at the user's request; scrolling is unaffected.
 
 ## Elevation & Depth
 
@@ -234,7 +234,7 @@ A 2px ink bar across content columns 1 to 12. It opens every project, the "Also 
 A slim row of every project name, "Also built" and "Contact", sticky to the top once the hero scrolls away: paper ground, 15px names at 500 with no underline (red underline on hover), a 1px divider below. The section in view gets a 3px signal-red bar under its name that glides between names; square, like the progress bars, never a rounded pill. On narrow screens the row scrolls sideways and keeps the active name in view; an edge that still hides names fades out over 40px. Without JavaScript it is a plain row of links.
 
 ### Theme Switch
-The fourth item in the top row after Email, GitHub and YouTube: a text button reading "Dark" or "Light" (the theme it switches to), underlined like a link. Hidden without JavaScript, where the system setting decides.
+The last item in the top row after Email, GitHub, LinkedIn and YouTube: a text button reading "Dark" or "Light" (the theme it switches to), underlined like a link. Hidden without JavaScript, where the system setting decides.
 
 ### Counted Facts
 Three facts under Now, Before and CV: "4+ Years programming", "9 Featured projects", "6 Live sites". The number at 800 weight and 40 to 64px with tabular figures, the label beneath it as a 15px Label. They fade in with the rest of the opening; they do not count.
@@ -252,7 +252,7 @@ The field a project's screenshots hang on. A red block begins one column in from
 In the hero and the pipeline: one bar per slide, 48px x 3px, 8px apart, track at 22% of the current colour, finished bars stay full. On projects the bar sits on top of each preview instead and only the current one fills. A slide shows for 5s, or 7.5s when its picture scrolls.
 
 ### Screenshot Thumbnails
-The preview strip: 16:10 previews directly under the caption, one page column each, square, cropped from the top, each with its 3px bar above it. The current one is at full strength, the others at 50%; hover brings one up. Each names its screenshot for screen readers and on hover. On phones the strip fills the width.
+The preview strip: 16:10 previews directly under the caption, one page column each (seven share the row equally), square, cropped from the top, each with its 3px bar above it. The current one is at full strength, the others at 50%; hover brings one up. Each names its screenshot for screen readers and on hover. On phones the strip fills the width.
 
 ### Film
 A project's film (optine and jessDek have one) closes its entry, hung on the red field like a screenshot: the field runs from column 2 to the page edge, the 16:9 film covers columns 1 to 11 and drops 40px onto it, and it shrinks to fit short screens. In `.is-mirror` entries all of this is mirrored. Only one film plays at a time. A cover frame shows until "Play the film" is pressed (ink on paper, bottom left corner), then the browser's own controls take over. Nothing downloads before that, the screenshot loops rest while it plays, and it pauses when scrolled out of view. The spec table links to it under "Film".
@@ -264,7 +264,7 @@ On phones, tapping a screenshot opens it in a full-screen ink viewer with "Close
 Rows on the subgrid separated by 1px dividers: name (22px, 700, -0.02em) on columns 1 to 3, language in muted graphite on 4 to 5, description at 17px on 6 to 11. On phones the row stacks.
 
 ### Close Band
-A full-bleed ink band topped by a 12px red strip from column 8 to the page edge. "Email" at the headline size and 800 weight with the address beneath it at clamp 22 to 36px, 500 weight, 2px underline (red on hover). GitHub, YouTube and CV as a label-and-value list on columns 9 to 12, then the copyright line.
+A full-bleed ink band topped by a 12px red strip from column 8 to the page edge. "Email" at the headline size and 800 weight with the address beneath it at clamp 22 to 36px, 500 weight, 2px underline (red on hover). GitHub, LinkedIn, YouTube and CV as a label-and-value list on columns 9 to 12, then the copyright line.
 
 ### Motion
 One camera, two speeds. Large things move on `--ease-push` (`cubic-bezier(0.77, 0, 0.175, 1)`, slow, fast, slow); words rise on `--ease` (`cubic-bezier(0.16, 1, 0.3, 1)`).

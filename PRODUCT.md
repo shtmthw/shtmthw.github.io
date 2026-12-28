@@ -29,7 +29,7 @@ He builds tools that make AI agents do real work, and every project on the page 
 
 - Static site on GitHub Pages (`shtmthw.github.io`), plain HTML and CSS, no build step.
 - Nine featured projects, in this fixed order, live sites first: optine, jessDek, Iris, ponnoKhoj, eaternity, Teacup Arcade, AutomatioAgentica, Scriptcast, cart2heavy. Then three smaller ones: anonSend, memoryCleaner, Learning-projects.
-- Four exits: email (`mathiwasbaroi@gmail.com`), the GitHub repositories, the YouTube channel, the CV (a PDF on Google Drive).
+- Five exits: email (`mathiwasbaroi@gmail.com`), the GitHub repositories, LinkedIn, the YouTube channel, the CV (a PDF on Google Drive).
 
 ## Brand Commitments
 
@@ -41,7 +41,7 @@ He builds tools that make AI agents do real work, and every project on the page 
 
 - Screenshots for eight projects in `assets/shots/` (webp, up to 1600px wide), taken from each project's own repository. AutomatioAgentica has no screenshot; its pipeline is shown as a step diagram.
 - Two films with sound in `assets/film/`: optine (90 seconds) and jessDek (84 seconds). The people and chats in the jessDek film are fictional.
-- Public repositories for every project under `github.com/shtmthw`, except Teacup Arcade: its repository is private, so its entry links the live site and the three games instead.
+- Public repositories for every project under `github.com/shtmthw`, except Teacup Arcade: its repository is private, so its entry links the live site and the four games instead.
 - No testimonials, employer names, client names, usage numbers or benchmarks exist. Do not invent them.
 
 ## Product Principles

@@ -23,7 +23,7 @@ OWN-WORLD: Neutral paper #F4F4F2, ink #121212, one signal red #E2231A used only 
 
 STORY: The visitor reads one sentence about what Matthew builds, sees optine working on the red field, then scrolls through eight projects in a fixed order, each with its full description and real screenshots, and leaves through a black close band with Email, GitHub and YouTube.
 
-FIRST VIEWPORT: Nav row: name (col 1), role (col 3), Email, GitHub, YouTube (cols 9 to 11), 2px rule. Statement "I build tools that make AI agents do real work." at about 88px across cols 1 to 6. Red field from col 8 to the right edge, nav rule to viewport bottom, with the optine session screenshot (560px wide) overlapping its left edge, caption and loop progress below on red. Now and Before lines lower left; "Projects" with a drawn down arrow at bottom left.
+FIRST VIEWPORT: Nav row: name (col 1), role (col 3), Email, GitHub, LinkedIn, YouTube, theme switch (cols 8 to 12), 2px rule. Statement "I build tools that make AI agents do real work." at about 88px across cols 1 to 6. Red field from col 8 to the right edge, nav rule to viewport bottom, with the optine session screenshot (560px wide) overlapping its left edge, caption and loop progress below on red. Now and Before lines lower left; "Projects" with a drawn down arrow at bottom left.
 
 FORM: Swiss International Typographic Style poster, candidate 4 of 7 on the ordered list, assigned by the roll. seed:cb1768093600acc1. Raises kept from declined challengers: attract loop (screenshots cycle in place with a progress bar), literal labels (every element says what it is), visible grid, one orchestrated motion, one continuous poster.
 
