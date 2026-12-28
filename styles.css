@@ -226,6 +226,7 @@ footer {
 .cv div { display: contents; }
 .cv dt { grid-column: 1 / 2; font-weight: 700; }
 .cv dd { grid-column: 2 / 7; }
+@media (min-width: 720px) and (max-width: 1199px) { .cv { grid-template-columns: max-content 1fr; column-gap: 16px; } .cv dd { grid-column: 2; } } /* labels never break in two */
 
 .to-work {
   grid-column: 2 / 6;
@@ -811,7 +812,7 @@ html:not(.js) .film-play { display: none; }
   .statement { grid-column: 2 / 6; margin-top: 26px; font-size: clamp(40px, 11.8vw, 56px); }
   .cv {
     grid-column: 2 / 6;
-    grid-template-columns: 64px 1fr;
+    grid-template-columns: 74px 1fr;
     row-gap: 12px;
     margin-top: 28px;
     font-size: 15px;
