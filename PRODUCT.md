@@ -41,7 +41,7 @@ He builds tools that make AI agents do real work, and every project on the page 
 
 - Screenshots for eight projects in `assets/shots/` (webp, up to 1600px wide), taken from each project's own repository. AutomatioAgentica has no screenshot; its pipeline is shown as a step diagram.
 - Teacher Assistant is a professional project at the agency, in progress. Matthew makes all of it end to end: research, pitch, design, documentation and code. Say so wherever it appears, never present it as finished, and keep the agency unnamed. Its pictures are stills from its film, which is a design preview and public with the user's approval (2026-12-28).
-- Three films with sound in `assets/film/`: optine (90 seconds), jessDek (84 seconds) and Teacher Assistant (11 min 53 s, captions built in). The people and chats in the jessDek film are fictional.
+- Four films with sound in `assets/film/`: optine (90 seconds), jessDek (84 seconds), Iris (1 min 54 s, the leads and addresses in it are made up) and Teacher Assistant (11 min 53 s, captions built in). The people and chats in the jessDek film are fictional.
 - Public repositories for every project under `github.com/shtmthw`, except Teacher Assistant (work, no public code) and Teacup Arcade: its repository is private, so its entry links the live site and the four games instead.
 - No testimonials, employer names, client names, usage numbers or benchmarks exist. Do not invent them.
 

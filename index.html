@@ -264,12 +264,13 @@
     <div><dt>Language</dt><dd>Go, Rust</dd></div>
     <div><dt>Built with</dt><dd>Go, Rust, ffmpeg, React, TypeScript, YouTube Data API, OpenRouter / Anthropic / OpenAI / DeepSeek, Cloudflare Tunnel, Azure VM</dd></div>
     <div><dt>Source code</dt><dd><a href="https://github.com/shtmthw/Iris">github.com/shtmthw/<wbr>Iris</a></dd></div>
+    <div><dt>Film</dt><dd><a href="#iris-film">Watch it (1 min 54 s)</a></dd></div>
   </dl>
   <p class="p-what">Footage finder and lead collector</p>
   <div class="p-desc">
     <p>An openly licensed footage finder and YouTube lead collector for video teams. Describe a shot and one request searches Pexels, Pixabay, Coverr, Unsplash, Wikimedia Commons, NASA, DVIDS, the U.S. National Archives, the Internet Archive, Europeana and Openverse at once. An allowlist keeps non-commercial and no-derivatives licences out and flags anything needing a second look.</p>
     <p>An LLM scores candidates against the description, downloads the best ones and cuts source videos into short clips; every clip and image carries a licence badge and credit line, with a CREDITS.md saved beside the files. YouTube Creative Commons videos are listed as links only and never downloaded.</p>
-    <p>Upload a script instead and Iris extracts topics with categories, importance ratings, search terms and excerpts, ready to search one by one or by category. The Leads tab takes typed niches or an agency document, turns the document into niches and queries, searches recent YouTube videos through the official Data API, scores each channel's fit and extracts published emails and links from channel and upload descriptions in Go without scraping; the team tracks outreach, copies emails or a CAN-SPAM footer and keeps an opt-out list, while Iris never sends or drafts mail.</p>
+    <p>Upload a script instead and Iris extracts topics with categories, importance ratings, search terms and excerpts, ready to search one by one or by category. The Leads tab takes typed niches or an agency document, turns the document into niches and queries, searches recent YouTube videos through the official Data API, scores each channel's fit and extracts published emails and links from channel and upload descriptions in Go without scraping; the team tracks outreach, copies emails or a CAN-SPAM footer, opens one draft to a whole niche with everyone in Bcc and keeps an opt-out list, while Iris never sends mail.</p>
     <p>It runs locally on Windows, macOS and Linux or hosted on an Azure VM behind Cloudflare Tunnel with daily caps, an audit log and retention rules, and a small Rust key server hands API keys to each install. Its clipcut Go library lets an LLM cut clips through four typed tools while Go validates paths and builds ffmpeg argument lists.</p>
   </div>
   <div class="p-hold">
@@ -296,6 +297,16 @@
     </ol>
   </div>
   </div>
+  <figure class="film" id="iris-film" data-stage>
+    <div class="film-frame">
+      <video controls playsinline preload="none" width="1920" height="1080" poster="assets/film/iris-film.webp" aria-label="The Iris film">
+        <source src="assets/film/iris-film-phone.mp4" type="video/mp4" media="(max-width: 719px)">
+        <source src="assets/film/iris-film.mp4" type="video/mp4">
+      </video>
+      <button class="film-play" type="button"><span><svg width="16" height="18" viewBox="0 0 16 18" aria-hidden="true" focusable="false"><path d="M0 0l16 9-16 9z" fill="currentColor"/></svg>Play the film</span></button>
+    </div>
+    <figcaption class="film-cap"><span class="cap-n">Iris film</span> 1 min 54 s, with sound</figcaption>
+  </figure>
 </article>
 <article class="project grid" id="ponnokhoj" aria-labelledby="ponnokhoj-h">
   <div class="rule" aria-hidden="true"></div>
