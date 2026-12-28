@@ -13,11 +13,13 @@ My portfolio. One static page, plain HTML and CSS, no build step. There is also 
 
 - Content: `index.html`
 - Styles: `styles.css`
-- Motion (red field wipe, screenshot loops, pause, theme switch, counted facts, scroll reveals, section index bar): `main.js`
+- Motion (red field, screenshot slides, pause, theme switch, film, arrivals, section index bar): `main.js`
 - Font: `assets/fonts/archivo-latin-var.woff2` (Archivo, self-hosted)
+- Film: `assets/film/` (jessDek, 84 s: full HD at 60 fps for computers, a lighter 720p file for phones, and a cover image)
+- Link preview image: `assets/og.png` (1200 x 630, shown when the site is shared; update it if the role or the opening line changes)
 - Screenshots: `assets/shots/` (webp, max 1600 px on the long edge, each with a `.json` provenance sidecar)
 
-Each project shows a capped selection of its README screenshots. The same images form the animated loop and the contact sheet, and clicking any thumbnail selects it in the loop.
+Each project shows a capped selection of its README screenshots. They move through one 16:10 frame, with a strip of previews under it; clicking a preview brings that screenshot in. To add a screenshot, add a `.slide` and a matching preview to that project in `index.html`, then update the "1 of N" counts.
 
 ## The game
 

@@ -40,6 +40,7 @@ He builds tools that make AI agents do real work, and every project on the page 
 ## Evidence on Hand
 
 - Screenshots for eight projects in `assets/shots/` (webp, up to 1600px wide), taken from each project's own repository. AutomatioAgentica has no screenshot; its pipeline is shown as a step diagram.
+- One film: jessDek, 84 seconds with sound, in `assets/film/`. The people and chats in it are fictional.
 - Public repositories for every project under `github.com/shtmthw`, except Teacup Arcade: its repository is private, so its entry links the live site and the three games instead.
 - No testimonials, employer names, client names, usage numbers or benchmarks exist. Do not invent them.
 

@@ -28,8 +28,10 @@
   --col: 90px;
 
   --display: clamp(64px, 12.2vw, 176px);
-  --ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --dwell: 4.6s;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);       /* big moves: the red field, slides */
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);  /* small moves: text, bars, thumbnails */
+  --ease-push: cubic-bezier(0.77, 0, 0.175, 1); /* the camera move: slides and red fields */
+  --dwell: 5s;
 
   color-scheme: light;
 }
@@ -102,7 +104,14 @@ a:hover { text-decoration-color: var(--red); }
 
 ::selection { background: var(--red); color: #fff; }
 
-p, dl, dd, ol, ul, h1, h2, h3 { margin: 0; }
+p,
+dl,
+dd,
+ol,
+ul,
+h1,
+h2,
+h3 { margin: 0; }
 
 .sr-only {
   position: absolute;
@@ -149,7 +158,9 @@ p, dl, dd, ol, ul, h1, h2, h3 { margin: 0; }
 }
 .gridlines span:first-child { grid-column-start: 2; }
 
-header, main, footer {
+header,
+main,
+footer {
   position: relative;
   z-index: 1;
   overflow-x: hidden;
@@ -201,6 +212,7 @@ header, main, footer {
   line-height: 0.98;
   letter-spacing: -0.036em;
   text-wrap: balance;
+  margin-left: -0.05em; /* optical: the stem of the I sits on the column line */
 }
 
 .cv {
@@ -223,6 +235,7 @@ header, main, footer {
   align-items: flex-start;
   gap: 52px;
   width: max-content;
+  margin-top: 40px; /* a short hero never pushes this into the facts */
   padding-bottom: 40px;
   font-size: 18px;
   font-weight: 700;
@@ -236,6 +249,7 @@ header, main, footer {
   grid-row: 7;
   align-self: end;
   width: max-content;
+  margin-top: 40px;
   padding-bottom: 47px;
   font-size: 18px;
 }
@@ -259,11 +273,6 @@ header, main, footer {
   grid-row: 1 / -1;
   background: var(--red);
 }
-.stage--hero .frame--main {
-  grid-column: 1 / 7;
-  grid-row: 1;
-  margin: 70px 52px 0 48px;
-}
 .stage--hero .loop-meta {
   grid-column: 2 / 7;
   grid-row: 2;
@@ -275,40 +284,7 @@ header, main, footer {
 
 /* ---------- screenshot frames and the loop ---------- */
 
-.frame {
-  position: relative;
-  z-index: 1;
-  display: block;
-  aspect-ratio: var(--ar);
-  text-decoration: none;
-}
-.frame img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center top;
-}
-.frame img:not(:first-child) { visibility: hidden; }
-
-/* slides: hidden, active (wiped in), leaving (fading out underneath) */
-.js .frame img[data-slide] {
-  visibility: visible;
-  opacity: 0;
-  clip-path: inset(0 100% 0 0);
-}
-.js .frame img[data-slide].is-active {
-  z-index: 2;
-  opacity: 1;
-  clip-path: inset(0 0 0 0);
-}
-.js .frame img[data-slide].is-leaving {
-  z-index: 1;
-  opacity: 0;
-  clip-path: inset(0 0 0 0);
-}
-
+.loop-meta { position: relative; z-index: 1; } /* always above the red field */
 .cap { font-size: 15px; }
 .cap-n { margin-right: 10px; }
 
@@ -348,14 +324,15 @@ header, main, footer {
   animation: fill var(--dwell) linear forwards;
   animation-play-state: paused;
 }
-[data-loop].in-view:not(.is-paused):not(:hover):not(:focus-within) .bars li.is-active::after {
+html:not(.film-on) [data-loop].in-view:not(.is-paused):not(:hover):not(:has(:focus-visible)) .bars li.is-active::after {
   animation-play-state: running;
 }
 html:not(.js) .bars li:first-child::after { transform: scaleX(1); }
 
 @keyframes fill { to { transform: scaleX(1); } }
 
-.pause {
+.pause,
+.next {
   padding: 4px 0;
   border: 0;
   background: none;
@@ -366,9 +343,13 @@ html:not(.js) .bars li:first-child::after { transform: scaleX(1); }
   text-decoration: underline;
   text-decoration-thickness: 1.5px;
   text-underline-offset: 0.2em;
+  touch-action: manipulation;
   cursor: pointer;
 }
-html:not(.js) .pause { display: none; }
+.pause:hover,
+.next:hover { text-decoration-thickness: 3px; }
+html:not(.js) .pause,
+html:not(.js) .next { display: none; }
 
 /* ---------- projects ---------- */
 
@@ -379,6 +360,16 @@ html:not(.js) .pause { display: none; }
 }
 
 .project > .rule { grid-row: 1; }
+
+/* optical alignment: heavy letters carry space on their left, so each name
+   is pulled back until its first letter sits on the column line */
+#iris,
+#ponnokhoj { --hang: 0.06; }
+#optine,
+#eaternity,
+#scriptcast,
+#cart2heavy { --hang: 0.03; }
+#teacup-arcade { --hang: 0.015; }
 
 .p-title {
   grid-column: 2 / 11;
@@ -391,9 +382,6 @@ html:not(.js) .pause { display: none; }
   overflow-wrap: anywhere;
 }
 .p-title--long {
-  display: flex;
-  align-items: flex-end;
-  min-height: calc(var(--display) * 0.9);
   font-size: clamp(34px, 6.8vw, 100px);
 }
 
@@ -402,7 +390,7 @@ html:not(.js) .pause { display: none; }
   flex-wrap: wrap;
   align-items: baseline;
   column-gap: 0.15em;
-  row-gap: 10px;
+  row-gap: max(12px, 0.15em); /* clears the descenders when the address wraps */
 }
 .p-live {
   display: inline-flex;
@@ -435,8 +423,12 @@ html:not(.js) .pause { display: none; }
 }
 .p-spec dt { font-weight: 700; }
 .p-spec dd { margin-top: 4px; overflow-wrap: break-word; }
-/* long "Built with" lists: keep the details clear of the red field below */
-@media (min-width: 1200px) { .p-spec { padding-bottom: 56px; } }
+/* long "Built with" lists: keep the details clear of the red field below, and
+   let the row under the name take the extra height, never the name itself */
+@media (min-width: 1200px) {
+  .project { grid-template-rows: auto auto 1fr; }
+  .p-spec { padding-bottom: 56px; }
+}
 
 .p-what {
   grid-column: 2 / 10;
@@ -457,6 +449,7 @@ html:not(.js) .pause { display: none; }
   line-height: 1.55;
   color: var(--body);
 }
+.p-desc p + p { margin-top: 0.8em; }
 
 .p-stage {
   grid-column: 8 / 15;
@@ -474,71 +467,96 @@ html:not(.js) .pause { display: none; }
   margin: -40px 0 70px;
   background: var(--red);
 }
-.p-stage .frame--main { grid-column: 1 / 7; grid-row: 1; }
-.p-stage .loop-meta { grid-column: 1 / 7; grid-row: 2; padding-top: 22px; }
 
-.p-stage.has-side .frame--main,
-.p-stage.has-side .loop-meta { grid-column: 1 / 5; }
-.p-stage.is-portrait .frame--main,
-.p-stage.is-portrait .loop-meta { grid-column: 1 / 4; }
-
-.frame--side {
-  grid-column: 5 / 7;
-  grid-row: 1;
-  align-self: start;
+/* beside a long description the screenshots stay in view while it is read.
+   .p-hold is exactly as tall as the description, so they stop where it ends
+   and never slide over the thumbnails. Narrower screens ignore it. */
+.p-hold { display: contents; }
+@media (min-width: 1024px) {
+  .p-hold {
+    grid-column: 8 / 15;
+    grid-row: 4 / 6;
+    display: grid;
+    grid-template-columns: subgrid;
+  }
+  .is-mirror .p-hold { grid-column: 1 / 8; }
+  .p-hold > .p-stage,
+  .is-mirror .p-hold > .p-stage { grid-column: 1 / -1; grid-row: 1; }
 }
-.is-portrait .frame--side { grid-column: 4 / 7; }
-.frame--side img { border-radius: 8px; }
-
-.side-cap {
-  grid-column: 5 / 7;
-  grid-row: 2;
-  padding-top: 22px;
-  font-size: 14px;
+@media (min-width: 1024px) and (max-width: 1199px) { .p-hold { grid-row: 5 / 7; } }
+@media (min-width: 1024px) and (min-height: 760px) {
+  .p-stage { position: sticky; top: calc(var(--index-h) + 64px); }
+  .is-mirror .p-stage { top: calc(var(--index-h) + 24px); }
 }
-.is-portrait .side-cap { grid-column: 4 / 7; }
 
-/* all screenshots: a full-width contact sheet below the project */
-.p-thumbs {
-  grid-column: 2 / 14;
-  grid-row: 6;
-  align-self: start;
+/* all screenshots: a contact sheet below the project, every one two columns
+   wide, so a project with two never outgrows a project with six */
+
+/* a film hangs on the red field like a screenshot, eleven columns wide.
+   Nothing downloads until someone presses play. */
+.film {
+  grid-column: 1 / 14;
+  grid-row: 7;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  align-items: start;
-  gap: 22px 20px;
-  margin-top: 64px;
+  grid-template-columns: subgrid;
+  margin: 88px 0 0;
+}
+.film::before {
+  content: "";
+  grid-column: 1 / 13;
+  grid-row: 1;
+  margin-bottom: 70px;
+  background: var(--red);
+}
+.film-frame {
+  grid-column: 3 / 14;
+  grid-row: 1;
+  position: relative;
+  z-index: 1;
+  width: min(100%, max(420px, (100svh - 130px) * 16 / 9)); /* always fits a short laptop screen */
+  margin-top: 40px;
+  aspect-ratio: 16 / 9;
+  background: #060608;
+}
+.film-frame video { display: block; width: 100%; height: 100%; }
+.film-cap {
+  grid-column: 3 / 14;
+  grid-row: 2;
+  position: relative;
+  z-index: 1;
+  padding-top: 22px;
+  font-size: 15px;
+}
+.film-cap .cap-n { font-weight: 700; }
+.film-play {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
   padding: 0;
-  list-style: none;
+  border: 0;
+  background: none;
+  color: #121212;
+  font: inherit;
+  touch-action: manipulation;
+  cursor: pointer;
+  transition: opacity 300ms ease-out, visibility 300ms;
 }
-.p-thumbs a {
-  display: block;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.35;
-  text-decoration: none;
+.film-play span {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 28px;
+  background: #f4f4f2;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
-.p-thumbs .thumb-frame {
-  display: block;
-  margin-bottom: 10px;
-  overflow: hidden;
-  background: color-mix(in srgb, var(--ink) 5%, var(--paper));
-  border-radius: 4px;
-  outline: 2px solid transparent;
-  outline-offset: 4px;
-  transition: outline-color 200ms ease;
-}
-.p-thumbs img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 10;
-  object-fit: contain;
-  object-position: center top;
-}
-.p-thumbs a:hover .thumb-frame,
-.p-thumbs a[aria-current="true"] .thumb-frame { outline-color: var(--red); }
-.p-thumbs a[aria-current="true"] { color: var(--ink); }
+.film-play svg { transition: color 200ms ease, translate 400ms var(--ease-soft); }
+.film-play:hover svg { color: var(--red); translate: 4px 0; }
+.film-play:focus-visible { outline: 3px solid #fff; outline-offset: -10px; }
+.film.is-started .film-play { opacity: 0; visibility: hidden; }
+html:not(.js) .film-play { display: none; }
 
 /* AutomatioAgentica has no screenshots: its pipeline is the artwork */
 
@@ -560,13 +578,9 @@ html:not(.js) .pause { display: none; }
   line-height: 1.2;
   letter-spacing: -0.02em;
 }
-.pipeline li {
-  position: relative;
-  opacity: 0.82;
-  transition: opacity 400ms ease;
-}
+.pipeline li { position: relative; }
 .step-arrow { display: inline-block; vertical-align: 0.12em; margin: 0 0.1em; }
-.pipeline li:last-child { opacity: 1; font-size: 0.68em; font-weight: 600; letter-spacing: 0; }
+.pipeline li:last-child { font-size: 0.68em; font-weight: 600; letter-spacing: 0; }
 .pipeline li.is-active { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.22em; }
 .pipeline li + li::before {
   content: "";
@@ -575,8 +589,6 @@ html:not(.js) .pause { display: none; }
   width: 2px; height: 22px;
   background: currentColor;
 }
-.pipeline li.is-active,
-html:not(.js) .pipeline li { opacity: 1; }
 .p-stage--pipeline .loop-meta {
   grid-column: 2 / 7;
   grid-row: 2;
@@ -593,35 +605,15 @@ html:not(.js) .pipeline li { opacity: 1; }
    the screenshots overlap its right edge, the text moves right */
 
 .is-mirror .p-desc { grid-column: 9 / 14; }
-.is-mirror .p-thumbs { grid-column: 2 / 14; }
 .is-mirror .p-stage { grid-column: 1 / 8; }
 .is-mirror .p-stage::before { grid-column: 1 / 7; margin-top: 0; }
-.is-mirror .p-stage .frame--main,
-.is-mirror .p-stage .frame--side { margin-top: 40px; }
 .is-mirror .p-stage--pipeline::before { margin-top: 0; }
-.is-mirror .p-stage .frame--main,
 .is-mirror .p-stage .loop-meta { grid-column: 2 / 8; }
-.is-mirror .p-stage.has-side .frame--main,
-.is-mirror .p-stage.has-side .loop-meta { grid-column: 2 / 6; }
-.is-mirror .p-stage.has-side .frame--side,
-.is-mirror .p-stage.has-side .side-cap { grid-column: 6 / 8; }
-.is-mirror .p-stage.is-portrait .frame--main,
-.is-mirror .p-stage.is-portrait .loop-meta { grid-column: 2 / 5; }
-.is-mirror .p-stage.is-portrait .frame--side,
-.is-mirror .p-stage.is-portrait .side-cap { grid-column: 5 / 8; }
 .is-mirror .pipeline,
 .is-mirror .p-stage--pipeline .loop-meta { grid-column: 2 / 7; }
 
-/* portrait phone slides: match the side frame's size on desktop */
-@media (min-width: 1200px) {
-  .p-stage.has-side:not(.is-portrait).is-portrait-slide .frame--main {
-    grid-column: 2 / 4;
-    aspect-ratio: 739 / 1600;
-  }
-  .is-mirror .p-stage.has-side:not(.is-portrait).is-portrait-slide .frame--main {
-    grid-column: 3 / 5;
-  }
-}
+/* beside a phone screenshot the main frame is as tall as the phone, so wide
+   and phone-shaped slides swap inside one fixed frame and nothing resizes */
 
 /* ---------- also built ---------- */
 
@@ -685,6 +677,7 @@ html:not(.js) .pipeline li { opacity: 1; }
   font-weight: 800;
   line-height: 0.98;
   letter-spacing: -0.036em;
+  margin-left: -0.06em;
 }
 .close-addr {
   display: inline-block;
@@ -719,48 +712,12 @@ html:not(.js) .pipeline li { opacity: 1; }
 
 /* ---------- motion: the stage is set, then the loop plays ---------- */
 
-@media (prefers-reduced-motion: no-preference) {
-  .js [data-stage]::before {
-    clip-path: inset(0 100% 0 0);
-    transition: clip-path 1.1s var(--ease);
-  }
-  .js [data-stage].is-seen::before { clip-path: inset(0 0 0 0); }
-
-  .js [data-stage] .frame,
-  .js [data-stage] .pipeline,
-  .js [data-stage] .loop-meta,
-  .js [data-stage] .side-cap {
-    opacity: 0;
-    translate: 32px 0;
-    transition: opacity 0.9s var(--ease) 0.18s, translate 1.1s var(--ease) 0.18s;
-  }
-  .js [data-stage] .frame--side { transition-delay: 0.3s; }
-  .js .is-mirror [data-stage]::before { clip-path: inset(0 0 0 100%); }
-  .js .is-mirror [data-stage].is-seen::before { clip-path: inset(0 0 0 0); }
-  .js .is-mirror [data-stage] .frame,
-  .js .is-mirror [data-stage] .pipeline,
-  .js .is-mirror [data-stage] .loop-meta,
-  .js .is-mirror [data-stage] .side-cap { translate: -32px 0; }
-  .js .is-mirror [data-stage].is-seen .frame,
-  .js .is-mirror [data-stage].is-seen .pipeline,
-  .js .is-mirror [data-stage].is-seen .loop-meta,
-  .js .is-mirror [data-stage].is-seen .side-cap { translate: 0 0; }
-  .js [data-stage] .loop-meta,
-  .js [data-stage] .side-cap { transition-delay: 0.42s; }
-  .js [data-stage].is-seen .frame,
-  .js [data-stage].is-seen .pipeline,
-  .js [data-stage].is-seen .loop-meta,
-  .js [data-stage].is-seen .side-cap { opacity: 1; translate: 0 0; }
-
-  .js .frame img[data-slide].is-active { transition: clip-path 0.9s var(--ease); }
-  .js .frame img[data-slide].is-leaving { transition: opacity 0.4s ease; }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .bars li.is-active::after { animation: none; transform: scaleX(1); }
   .pause { display: none; }
-  *, *::before, *::after { transition-duration: 0.01ms !important; }
+  *,
+  *::before,
+  *::after { transition-duration: 0.01ms !important; }
 }
 
 /* ---------- medium screens ---------- */
@@ -783,30 +740,14 @@ html:not(.js) .pipeline li { opacity: 1; }
   }
   .p-desc { grid-row: 5; grid-column: 2 / 8; }
   .p-stage { grid-row: 5 / 7; }
-  .p-thumbs { grid-row: 7; grid-column: 2 / 14; }
-  .p-title--long { min-height: 0; }
+  .film { grid-row: 8; margin-top: 64px; }
+  .p-spec:has(> :nth-child(4)) { grid-template-columns: 0.8fr 1.5fr 1.2fr 1fr; }
 
   /* one stage image at tablet/mobile: no separate portrait side frame */
-  .frame--side,
-  .side-cap { display: none; }
-  .p-stage .frame--main,
-  .p-stage .loop-meta,
-  .p-stage.has-side .frame--main,
-  .p-stage.has-side .loop-meta,
-  .p-stage.is-portrait .frame--main,
-  .p-stage.is-portrait .loop-meta { grid-column: 1 / -1; }
-  .is-mirror .p-stage .frame--main,
-  .is-mirror .p-stage .loop-meta,
-  .is-mirror .p-stage.has-side .frame--main,
-  .is-mirror .p-stage.has-side .loop-meta,
-  .is-mirror .p-stage.is-portrait .frame--main,
-  .is-mirror .p-stage.is-portrait .loop-meta { grid-column: 2 / -1; }
-  .p-stage .frame--main { aspect-ratio: 3 / 2; }
   .p-stage::before,
   .is-mirror .p-stage::before { grid-column: 1 / -1; }
 
   .is-mirror .p-desc { grid-column: 8 / 14; }
-  .is-mirror .p-thumbs { grid-column: 2 / 14; }
 
   /* hero bars share the row with Pause only when there is room */
   .stage--hero .loop-ctl { flex-wrap: wrap; row-gap: 10px; }
@@ -851,7 +792,8 @@ html:not(.js) .pipeline li { opacity: 1; }
     padding-top: 20px;
     font-size: 16px;
   }
-  .id-name, .id-role { display: block; }
+  .id-name,
+  .id-role { display: block; }
   .id-role { font-size: 14px; }
   .nav {
     grid-column: 4 / 6;
@@ -871,11 +813,10 @@ html:not(.js) .pipeline li { opacity: 1; }
     grid-template-columns: 64px 1fr;
     row-gap: 12px;
     margin-top: 28px;
-    font-size: 14px;
+    font-size: 15px;
   }
   .cv dt { grid-column: 1; }
   .cv dd { grid-column: 2; }
-  .to-work, .to-play { display: none; }
 
   .stage--hero {
     grid-column: 2 / 7;
@@ -883,7 +824,6 @@ html:not(.js) .pipeline li { opacity: 1; }
     margin-top: 40px;
   }
   .stage--hero::before { grid-column: 3 / -1; }
-  .stage--hero .frame--main { grid-column: 1 / 5; margin: 30px 0 0 20px; }
   .stage--hero .loop-meta { grid-column: 3 / -1; padding: 18px 20px 32px 16px; }
   .stage--hero .cap { font-size: 14px; }
   .stage--hero .loop-ctl { flex-wrap: wrap; row-gap: 10px; }
@@ -901,67 +841,25 @@ html:not(.js) .pipeline li { opacity: 1; }
     grid-row: 6;
     margin-top: 64px;
   }
-  .p-stage .frame--main { aspect-ratio: 4 / 3; }
   .p-stage::before { grid-column: 1 / -1; margin: -28px 0 48px; }
-  .p-stage .frame--main,
-  .p-stage .loop-meta,
-  .p-stage.has-side .frame--main,
-  .p-stage.has-side .loop-meta,
-  .p-stage.is-portrait .frame--main,
-  .p-stage.is-portrait .loop-meta { grid-column: 1 / 5; }
-  .p-stage.is-portrait .frame--main { grid-column: 1 / 5; }
-  .frame--side,
-  .is-portrait .frame--side { grid-column: 3 / 5; grid-row: 3; margin-top: 28px; }
-  .side-cap,
-  .is-portrait .side-cap { grid-column: 3 / 5; grid-row: 4; padding-top: 12px; }
+  .p-stage .loop-meta { grid-column: 1 / 5; }
 
   .p-stage--pipeline::before { grid-column: 1 / -1; margin: 0; }
   .pipeline { grid-column: 1 / 5; padding: 28px 20px 0; gap: 26px; }
   .p-stage--pipeline .loop-meta { grid-column: 1 / 5; padding: 22px 20px 30px; }
 
-  .p-thumbs {
-    grid-column: 2 / 6;
-    grid-row: 7;
-    display: block;
-    columns: 2;
-    column-gap: 14px;
-    margin-top: 44px;
-  }
-  .p-thumbs li {
-    break-inside: avoid;
-    margin-bottom: 20px;
-  }
-  .p-thumbs a { font-size: 13px; }
-  .p-thumbs img {
-    width: 100%;
-    height: auto;
-    aspect-ratio: var(--ar, auto);
-  }
-  .p-thumbs .thumb-frame { margin-bottom: 8px; }
-
-  .is-mirror .p-desc,
-  .is-mirror .p-thumbs { grid-column: 2 / 6; }
+  .is-mirror .p-desc { grid-column: 2 / 6; }
   .is-mirror .p-stage { grid-column: 1 / 6; }
   .is-mirror .p-stage::before { grid-column: 1 / -1; margin: 0 0 48px; }
-  .is-mirror .p-stage .frame--main { margin-top: 28px; }
-  .is-mirror .p-stage .frame--side { margin-top: 28px; }
   .is-mirror .p-stage--pipeline::before { margin: 0; }
-  .is-mirror .p-stage .frame--main,
-  .is-mirror .p-stage .loop-meta,
-  .is-mirror .p-stage.has-side .frame--main,
-  .is-mirror .p-stage.has-side .loop-meta,
-  .is-mirror .p-stage.is-portrait .loop-meta { grid-column: 2 / 6; }
-  .is-mirror .p-stage.is-portrait .frame--main { grid-column: 2 / 6; }
-  .is-mirror .p-stage.has-side .frame--side,
-  .is-mirror .p-stage.is-portrait .frame--side { grid-column: 2 / 4; }
-  .is-mirror .p-stage.has-side .side-cap,
-  .is-mirror .p-stage.is-portrait .side-cap { grid-column: 2 / 4; }
+  .is-mirror .p-stage .loop-meta { grid-column: 2 / 6; }
   .is-mirror .p-stage--pipeline::before { grid-column: 1 / -1; }
   .is-mirror .pipeline,
   .is-mirror .p-stage--pipeline .loop-meta { grid-column: 2 / 6; }
 
   .also { padding-bottom: 88px; }
-  .also-h, .also-list { grid-column: 2 / 6; }
+  .also-h,
+  .also-list { grid-column: 2 / 6; }
   .also-list li { display: block; }
   .also-lang { display: block; margin-top: 2px; }
   .also-list p { margin-top: 8px; font-size: 16px; }
@@ -1024,8 +922,8 @@ html:not(.theme-ready) .theme-btn { display: none; }
    otherwise colours fade on every element for a moment */
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation-duration: 200ms;
-  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-duration: 300ms;
+  animation-timing-function: var(--ease-soft);
 }
 html.theme-fading,
 html.theme-fading *,
@@ -1055,6 +953,13 @@ html.theme-fading *::after {
   scrollbar-width: none;
 }
 .index-track::-webkit-scrollbar { display: none; }
+/* names that run past an edge fade out there, so the row reads as scrollable */
+.index-track.has-left { --l: 40px; }
+.index-track.has-right { --r: 40px; }
+.index-track.has-left,
+.index-track.has-right {
+  mask-image: linear-gradient(to right, transparent, #000 var(--l, 0px), #000 calc(100% - var(--r, 0px)), transparent);
+}
 .index-list {
   display: flex;
   gap: 28px;
@@ -1082,8 +987,9 @@ html.theme-fading *::after {
   position: absolute;
   left: 0;
   bottom: 0;
-  width: 0;
+  width: 100px; /* scaled to each name's width, so it glides without layout */
   height: 3px;
+  transform-origin: left;
   background: var(--red);
   opacity: 0;
   pointer-events: none;
@@ -1095,8 +1001,14 @@ html.theme-fading *::after {
 @media (prefers-reduced-motion: no-preference) {
   /* 1. the opening lines rise into place, 60ms apart (pure CSS, so text
         still appears if JavaScript never runs) */
-  .id-name, .id-role, .nav > *, .statement, .cv, .stats {
-    animation: rise 400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  .id-name,
+  .id-role,
+  .nav > *,
+  .cv,
+  .stats,
+  .to-work,
+  .to-play {
+    animation: rise 900ms ease-out both;
     animation-delay: calc(var(--i, 0) * 60ms);
   }
   .id-name { --i: 0; }
@@ -1105,44 +1017,25 @@ html.theme-fading *::after {
   .nav > :nth-child(2) { --i: 3; }
   .nav > :nth-child(3) { --i: 4; }
   .nav > :nth-child(4) { --i: 5; }
-  .statement { --i: 3; }
   .cv { --i: 5; }
   .stats { --i: 7; }
+  .to-work, .to-play { --i: 9; }
 
   /* 2. project text fades up once as it scrolls into view */
-  .reveal-on [data-reveal]:not(.is-revealed) {
-    opacity: 0;
-    translate: 0 12px;
-  }
-  .reveal-on [data-reveal] {
-    transition:
-      opacity 400ms cubic-bezier(0.22, 1, 0.36, 1),
-      translate 400ms cubic-bezier(0.22, 1, 0.36, 1);
-    transition-delay: calc(var(--rd, 0) * 60ms);
-  }
 
   /* 3. the index bar glides between sections */
   .index-mark {
     transition:
-      translate 300ms cubic-bezier(0.22, 1, 0.36, 1),
-      width 300ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 400ms var(--ease-soft),
       opacity 200ms ease-out;
   }
 
   /* 4. thumbnails lift 2px and the screenshot zooms 2% inside its frame */
-  .p-thumbs a { transition: translate 250ms cubic-bezier(0.22, 1, 0.36, 1); }
-  .p-thumbs img { transition: scale 300ms cubic-bezier(0.22, 1, 0.36, 1); }
-  @media (hover: hover) {
-    .p-thumbs a:hover { translate: 0 -2px; }
-    .p-thumbs a:hover img { scale: 1.02; }
-  }
-  .p-thumbs a:focus-visible { translate: 0 -2px; }
-  .p-thumbs a:focus-visible img { scale: 1.02; }
 }
 
 @keyframes rise {
-  from { opacity: 0; translate: 0 8px; }
-  to { opacity: 1; translate: 0 0; }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 @media (max-width: 719px) {
@@ -1171,9 +1064,22 @@ html.theme-fading *::after {
 /* tablets: the role sits on its own line below the name and the links */
 @media (min-width: 720px) and (max-width: 1023px) {
   .hero .id { grid-column: 2 / 14; display: block; }
-  .hero .id-name, .hero .id-role { display: block; width: max-content; }
+  .hero .id-name,
+  .hero .id-role { display: block; width: max-content; }
   .hero .id-role { margin-top: 4px; }
   .hero .nav { align-self: start; }
+
+  .hero { min-height: 720px; }
+
+  /* one column: the screenshots take the full width, with their thumbnails
+     under them and the description below at a readable measure */
+  .project .p-stage { grid-column: 2 / 15; grid-row: 5; margin-top: 64px; }
+  .project.is-mirror .p-stage { grid-column: 1 / 14; margin-top: 24px; }
+  .p-stage::before { grid-column: 2 / -1; }
+  .is-mirror .p-stage::before { grid-column: 1 / 13; }
+  .pipeline,
+  .p-stage.p-stage--pipeline .loop-meta { grid-column: 2 / 14; }
+  .project .p-desc { grid-column: 2 / 14; grid-row: 7; margin-top: 44px; }
 }
 
 /* ---------- phones ----------
@@ -1200,58 +1106,44 @@ html.theme-fading *::after {
   .hero .id-role { margin-top: 6px; white-space: normal; text-wrap: balance; }
   @media (max-width: 359px) { .hero .nav { gap: 7px; font-size: 12px; } .hero .id { font-size: 14px; } }
 
+  .hero .to-work,
   .hero .to-play {
     display: inline-flex;
     align-items: center;
+    align-self: center;
     grid-column: 2 / 6;
     grid-row: 6;
     min-height: 44px;
     margin-top: 18px;
     padding: 0;
-    font-size: 17px;
-    font-weight: 700;
+    font-size: 16px;
   }
+  .hero .to-work { gap: 10px; font-weight: 700; }
+  .hero .to-work .arrow { width: 12px; height: 27px; margin-top: 0; }
+  .hero .to-play { justify-self: end; }
   .hero .stage--hero { grid-row: 7; margin-top: 22px; }
 
   .project { padding-top: 40px; padding-bottom: 72px; }
   .project .p-stage { grid-row: 4; margin-top: 52px; }
-  .project .p-thumbs { grid-row: 5; }
+  /* their red field starts level with the block, so the gap above matches */
+  .project.is-mirror .p-stage,
+  .project .p-stage--pipeline { margin-top: 24px; }
   .project .p-spec { grid-row: 6; }
   .project .p-desc { grid-row: 7; }
   .project .more { grid-row: 8; }
+  .film { grid-column: 1 / 6; grid-row: 9; margin-top: 40px; }
+  .film::before { grid-column: 1 / -1; margin-bottom: 28px; }
+  .film-frame { grid-column: 2 / 6; margin-top: 28px; }
+  .film-cap { grid-column: 2 / 6; padding-top: 14px; }
+  .film-play span { gap: 12px; padding: 14px 18px; font-size: 17px; }
 
   /* as tall as its first screenshot, so no gap opens above the caption */
-  .p-stage .frame--main { aspect-ratio: max(1.3, var(--ar)); }
-  .p-stage .loop-meta { padding-top: 16px; }
   .loop-ctl { margin-top: 4px; }
-  .pause { min-height: 44px; }
+  .pause,
+  .next { min-height: 44px; }
   .p-stage .pause { padding-inline: 8px; margin-right: -8px; }
 
   /* thumbnails: one row that swipes, from edge to edge */
-  .project .p-thumbs {
-    grid-column: 1 / -1;
-    display: flex;
-    gap: 16px;
-    columns: auto;
-    margin-top: 16px;
-    padding: 8px 20px;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x proximity;
-    scroll-padding-inline: 20px;
-    scrollbar-width: none;
-  }
-  .project .p-thumbs::-webkit-scrollbar { display: none; }
-  .project .p-thumbs li {
-    flex: none;
-    min-width: 104px;
-    margin: 0;
-    scroll-snap-align: start;
-  }
-  .project .p-thumbs a { width: auto; }
-  .project .p-thumbs .thumb-frame { width: max-content; }
-  .project .p-thumbs img { width: auto; height: 128px; max-width: none; }
-  .project .p-thumbs a > span { display: block; width: 0; min-width: 100%; }
 
   /* facts: label on the left, value on the right, like Now and Before */
   .project .p-spec { display: block; margin-top: 28px; padding: 0; }
@@ -1272,6 +1164,7 @@ html.theme-fading *::after {
     -webkit-line-clamp: 6;
     overflow: hidden;
   }
+  .js .p-desc.is-short p { display: inline; }
   .more {
     display: block;
     grid-column: 2 / 6;
@@ -1290,7 +1183,9 @@ html.theme-fading *::after {
   }
 
   .also-list a { display: inline-block; padding-block: 8px; margin-block: -8px; }
-  .p-live a, .close-links a { display: inline-block; padding-block: 10px; margin-block: -10px; }
+  .cv a,
+  .p-live a,
+  .close-links a { display: inline-block; padding-block: 10px; margin-block: -10px; }
 }
 
 /* ---------- phone screenshot viewer ---------- */
@@ -1309,6 +1204,19 @@ html.theme-fading *::after {
   color: #fff;
 }
 .lightbox::backdrop { background: var(--band); }
+@media (prefers-reduced-motion: no-preference) {
+  .lightbox {
+    opacity: 0;
+    transition: opacity 220ms ease-out, overlay 220ms allow-discrete, display 220ms allow-discrete;
+  }
+  .lightbox img { scale: 0.97; transition: scale 320ms var(--ease-soft); }
+  .lightbox[open] { opacity: 1; }
+  .lightbox[open] img { scale: 1; }
+  @starting-style {
+    .lightbox[open] { opacity: 0; }
+    .lightbox[open] img { scale: 0.97; }
+  }
+}
 .lightbox img {
   position: absolute;
   inset: 0;
@@ -1356,3 +1264,201 @@ html.theme-fading *::after {
   cursor: pointer;
 }
 .lightbox :focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+
+/* ---------- the gallery ----------
+   One frame, the same 16:10 on every project and in the hero. A caption line
+   and a strip of previews sit directly under it. Slides push: the new one
+   comes in over the old one, which moves back more slowly behind it (the
+   movement itself is in main.js). Screenshots taller than the frame scroll
+   through it while they are shown; phone shots stand on the red. */
+
+.frame {
+  position: relative;
+  z-index: 1;
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  overflow: clip;
+  text-decoration: none;
+  touch-action: pan-y;
+}
+.frame:focus-visible { outline: 3px solid var(--red); outline-offset: -3px; }
+.slide,
+.slide-in {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  overflow: clip;
+}
+.slide { visibility: hidden; background: var(--matte, var(--red)); }
+.slide.is-active { z-index: 2; visibility: visible; }
+.slide.is-leaving { z-index: 1; visibility: visible; }
+.slide::after { /* the old slide falls into shade as it moves back */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  pointer-events: none; /* taps reach the picture under it */
+}
+.pan { display: block; }
+.pan img { width: 100%; height: auto; }
+.slide--wide .slide-in { display: grid; align-items: center; }
+
+/* phone shots and app windows: whole, side by side, on the red */
+.group { display: flex; justify-content: center; }
+.slide--phones .group { height: 100%; align-items: center; gap: 4%; }
+.slide--phones .group img { width: 26%; border-radius: 8px; }
+.slide--one .group { height: auto; align-items: flex-start; margin-top: 5.6%; }
+.slide--one .group img { width: 40%; }
+.slide--windows .group { display: grid; grid-template-columns: var(--ars); align-items: center; gap: 3.6%; height: 100%; padding-inline: 6%; }
+
+.slide.is-active .pan,
+.slide.is-leaving .pan { animation: pan var(--dwell) cubic-bezier(0.45, 0, 0.55, 1) both paused; }
+@keyframes pan {
+  0%, 22% { transform: translateY(0); }
+  86%, 100% { transform: translateY(var(--pan, 0%)); }
+}
+
+.p-stage .frame { grid-column: 1 / 7; grid-row: 1; }
+.p-stage .loop-meta {
+  grid-column: 1 / 7;
+  grid-row: 2;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  padding-top: 18px;
+}
+.is-mirror .p-stage .frame { grid-column: 2 / 8; margin-top: 40px; }
+.is-mirror .p-stage .loop-meta { grid-column: 2 / 8; }
+.p-stage.p-stage--pipeline .loop-meta { display: block; grid-column: 2 / 7; padding: 26px 24px 40px; }
+
+.stage--hero .frame { grid-column: 1 / 7; grid-row: 1; margin-top: 70px; }
+
+/* the caption changes like a line of film titles: up and out, up and in */
+.cap { position: relative; flex: 1; min-width: 0; overflow: hidden; overflow: clip; }
+.cap-line { display: block; }
+.cap-line.is-old { position: absolute; inset: 0; }
+
+/* previews: one page column each. The bar over the current one fills while it shows. */
+.strip {
+  grid-column: 1 / 7;
+  grid-row: 3;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--gap);
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.is-mirror .strip { grid-column: 2 / 8; }
+.strip a { position: relative; display: block; padding-top: 11px; }
+.strip a::before,
+.strip a::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--soft);
+}
+.strip a::after { background: var(--red); transform: scaleX(0); transform-origin: left; }
+.strip a.is-active::after { animation: fill var(--dwell) linear forwards paused; }
+.strip-shot {
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--matte, var(--red));
+  opacity: 0.5;
+  transition: opacity 250ms ease-out;
+}
+.strip-shot img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.strip-shot--group { display: flex; justify-content: center; align-items: flex-start; gap: 6%; padding: 10% 8% 0; }
+.strip-shot--group img { flex: 0 1 34%; width: 34%; height: auto; border-radius: 2px; }
+.strip a[aria-current] .strip-shot { opacity: 1; }
+@media (hover: hover) { .strip a:hover .strip-shot { opacity: 1; } }
+
+html:not(.film-on) [data-loop].in-view:not(.is-paused):not(:hover):not(:has(:focus-visible)) .slide.is-active .pan { animation-play-state: running; }
+html:not(.film-on) [data-loop].in-view:not(.is-paused):not(:hover):not(:has(:focus-visible)) .strip a.is-active::after { animation-play-state: running; }
+
+@media (max-width: 1199px) {
+  .strip { gap: 14px; }
+}
+/* tablets: the frame takes eleven columns */
+@media (min-width: 720px) and (max-width: 1023px) {
+  .project .p-stage { grid-column: 2 / 15; grid-row: 5; margin-top: 64px; }
+  .project.is-mirror .p-stage { grid-column: 1 / 14; margin-top: 24px; }
+  .p-stage .frame,
+  .p-stage .loop-meta,
+  .strip { grid-column: 1 / 12; }
+  .is-mirror .p-stage .frame,
+  .is-mirror .p-stage .loop-meta,
+  .is-mirror .strip { grid-column: 3 / 14; }
+  .p-stage.p-stage--pipeline .loop-meta { grid-column: 2 / 14; }
+  .stage--hero .frame { margin-top: 48px; }
+}
+@media (max-width: 719px) {
+  .p-stage .frame,
+  .p-stage .loop-meta,
+  .strip { grid-column: 1 / 5; }
+  .is-mirror .p-stage .frame,
+  .is-mirror .p-stage .loop-meta,
+  .is-mirror .strip { grid-column: 2 / 6; }
+  .is-mirror .p-stage .frame { margin-top: 28px; }
+  .p-stage .loop-meta { gap: 12px; padding-top: 8px; }
+  .p-stage .cap { min-height: calc(2.9em + 11px); padding-top: 11px; } /* always room for two lines */
+  .p-stage.p-stage--pipeline .loop-meta { grid-column: 1 / 5; padding: 22px 20px 30px; }
+  .p-stage--pipeline .cap { min-height: 0; padding-top: 0; }
+  .strip { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; margin-top: 4px; }
+  .strip a { padding-block: 9px 6px; }
+  .stage--hero .frame { grid-column: 1 / 5; margin: 30px 0 0 20px; }
+  .stage--hero .cap { min-height: 4.4em; }
+}
+
+/* ---------- arrival ----------
+   One move per project: the rule draws across, the name rises out from under
+   it, the red field opens from its column edge and the screenshot follows on
+   the same path. Facts fade in quietly; the description never moves. */
+
+.p-name { display: inline-block; margin-left: calc(var(--hang, 0) * -1em); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .rule { transform-origin: left; }
+  .reveal-on .project > .rule { transition: transform 1.1s var(--ease-push); }
+  .reveal-on .project:not(.is-in) > .rule { transform: scaleX(0); }
+
+  .reveal-on .p-name { transition: translate 1.1s var(--ease) 0.25s, clip-path 1.1s var(--ease) 0.25s; clip-path: inset(-10% -10% -30% -10%); }
+  .reveal-on .project:not(.is-in) .p-name { translate: 0 130%; clip-path: inset(-10% -10% 100% -10%); }
+
+  .reveal-on .project :is(.p-live, .p-what, .p-spec) { transition: opacity 0.9s ease-out 0.6s; }
+  .reveal-on .project:not(.is-in) :is(.p-live, .p-what, .p-spec) { opacity: 0; }
+
+  .js [data-stage]::before { transform: scaleX(0); transform-origin: left; transition: transform 1.1s var(--ease-push); }
+  .js .is-mirror [data-stage]::before { transform-origin: right; }
+  .js [data-stage].is-seen::before { transform: scaleX(1); }
+
+  .js [data-stage] :is(.frame, .film-frame, .pipeline) { clip-path: inset(0 100% 0 0); transition: clip-path 1.2s var(--ease-push) 0.16s; }
+  .js .is-mirror [data-stage] :is(.frame, .film-frame, .pipeline) { clip-path: inset(0 0 0 100%); }
+  .js [data-stage].is-seen :is(.frame, .film-frame, .pipeline),
+  .js .is-mirror [data-stage].is-seen :is(.frame, .film-frame, .pipeline) { clip-path: inset(0); }
+  .js [data-stage] :is(.frame .slide .slide-in, .film-frame video) { scale: 1.12; transition: scale 1.6s var(--ease) 0.3s; }
+  .js [data-stage].is-seen :is(.frame .slide .slide-in, .film-frame video) { scale: 1; }
+
+  .js [data-stage] :is(.loop-meta, .strip, .film-cap) { opacity: 0; transition: opacity 0.9s ease-out 0.8s; }
+  .js [data-stage].is-seen :is(.loop-meta, .strip, .film-cap) { opacity: 1; }
+
+  /* the opening line: words rise one after another, in plain CSS */
+  .w { display: inline-block; animation: word 1.1s var(--ease) both; animation-delay: calc(0.1s + var(--w) * 55ms); }
+}
+@keyframes word {
+  from { translate: 0 115%; clip-path: inset(-10% -10% 100% -10%); }
+  to { translate: 0 0; clip-path: inset(-10% -10% -15% -10%); }
+}
+
+/* motion turned off: pictures swap at once and the current bar is simply full */
+@media (prefers-reduced-motion: reduce) {
+  .bars li.is-active::after,
+  .strip a.is-active::after { animation: none; transform: scaleX(1); }
+  .slide.is-active .pan { animation: none; }
+}
