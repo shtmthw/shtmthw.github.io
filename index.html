@@ -19,8 +19,8 @@
   <link rel="canonical" href="https://shtmthw.github.io/">
   <link rel="icon" href="assets/favicon.svg?v=202612110452" type="image/svg+xml" sizes="any">
   <link rel="preload" href="assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=202612282030">
-  <script src="main.js?v=202612282030" defer></script>
+  <link rel="stylesheet" href="styles.css?v=202612282050">
+  <script src="main.js?v=202612282050" defer></script>
 </head>
 <body>
   <a class="skip" href="#work">Skip to projects</a>
@@ -71,11 +71,11 @@
       <ul class="index-list">
         <li><a href="#optine">optine</a></li>
         <li><a href="#jessdek">jessDek</a></li>
+        <li><a href="#teacher-assistant">Teacher Assistant</a></li>
         <li><a href="#iris">Iris</a></li>
         <li><a href="#ponnokhoj">ponnoKhoj</a></li>
         <li><a href="#eaternity">eaternity</a></li>
         <li><a href="#teacup-arcade">Teacup Arcade</a></li>
-        <li><a href="#teacher-assistant">Teacher Assistant</a></li>
         <li><a href="#automatioagentica">AutomatioAgentica</a></li>
         <li><a href="#scriptcast">Scriptcast</a></li>
         <li><a href="#cart2heavy">cart2heavy</a></li>
@@ -198,185 +198,6 @@
     <figcaption class="film-cap"><span class="cap-n">jessDek film</span> 1 min 24 s, with sound</figcaption>
   </figure>
 </article>
-<article class="project grid" id="iris" aria-labelledby="iris-h">
-  <div class="rule" aria-hidden="true"></div>
-  <h3 class="p-title p-title--live" id="iris-h">
-    <span class="p-name">Iris</span>
-    <span class="p-live">
-      <span class="p-live-mark" aria-hidden="true"></span>
-      <span class="p-live-word">Live</span>
-      <a href="https://iris.anon14none.dpdns.org/" target="_blank" rel="noopener">iris.anon14none.dpdns.org</a>
-    </span>
-  </h3>
-  <dl class="p-spec">
-    <div><dt>Language</dt><dd>Go, Rust</dd></div>
-    <div><dt>Built with</dt><dd>Go, Rust, ffmpeg, React, TypeScript, YouTube Data API, OpenRouter / Anthropic / OpenAI / DeepSeek, Cloudflare Tunnel, Azure VM</dd></div>
-    <div><dt>Source code</dt><dd><a href="https://github.com/shtmthw/Iris">github.com/shtmthw/<wbr>Iris</a></dd></div>
-  </dl>
-  <p class="p-what">Footage finder and lead collector</p>
-  <div class="p-desc">
-    <p>An openly licensed footage finder and YouTube lead collector for video teams. Describe a shot and one request searches Pexels, Pixabay, Coverr, Unsplash, Wikimedia Commons, NASA, DVIDS, the U.S. National Archives, the Internet Archive, Europeana and Openverse at once. An allowlist keeps non-commercial and no-derivatives licences out and flags anything needing a second look.</p>
-    <p>An LLM scores candidates against the description, downloads the best ones and cuts source videos into short clips; every clip and image carries a licence badge and credit line, with a CREDITS.md saved beside the files. YouTube Creative Commons videos are listed as links only and never downloaded.</p>
-    <p>Upload a script instead and Iris extracts topics with categories, importance ratings, search terms and excerpts, ready to search one by one or by category. The Leads tab takes typed niches or an agency document, turns the document into niches and queries, searches recent YouTube videos through the official Data API, scores each channel's fit and extracts published emails and links from channel and upload descriptions in Go without scraping; the team tracks outreach, copies emails or a CAN-SPAM footer and keeps an opt-out list, while Iris never sends or drafts mail.</p>
-    <p>It runs locally on Windows, macOS and Linux or hosted on an Azure VM behind Cloudflare Tunnel with daily caps, an audit log and retention rules, and a small Rust key server hands API keys to each install. Its clipcut Go library lets an LLM cut clips through four typed tools while Go validates paths and builds ffmpeg argument lists.</p>
-  </div>
-  <div class="p-hold">
-  <div class="p-stage" data-stage data-loop>
-    <a class="frame" href="assets/shots/iris-results.webp" target="_blank" rel="noopener" aria-label="Open the current Iris screenshot full size">
-      <span class="slide is-active" style="--matte: #f3f3f5; --dwell: 5s" data-slide data-n="1 of 6" data-cap="A finished request: clip count and stage line" data-href="assets/shots/iris-results.webp"><span class="slide-in"><span class="pan"><img src="assets/shots/iris-results.webp" width="1375" height="868" loading="lazy" decoding="async" alt="A finished Iris request for &quot;bird flying over sea&quot;: 16 clips, the stage line from search to finish, and the first clips cut from Pixabay footage"></span></span></span>
-      <span class="slide" style="--matte: #101010; --dwell: 5s" data-slide data-n="2 of 6" data-cap="Clips with licence badges, in dark mode" data-href="assets/shots/iris-clips.webp"><span class="slide-in"><span class="pan"><img src="assets/shots/iris-clips.webp" width="1375" height="868" loading="lazy" decoding="async" alt="The clip grid in dark mode: six seagull clips cut from Pixabay videos, each with its length, creator, licence badge and a Download button"></span></span></span>
-      <span class="slide" style="--matte: #f3f3f5; --dwell: 5s" data-slide data-n="3 of 6" data-cap="The request form and request list" data-href="assets/shots/iris-form.webp"><span class="slide-in"><span class="pan"><img src="assets/shots/iris-form.webp" width="1375" height="868" loading="lazy" decoding="async" alt="The Iris request form: a search box for the shot, media options, the request list and the API-key panel"></span></span></span>
-      <span class="slide" style="--matte: #101012; --dwell: 5s" data-slide data-n="4 of 6" data-cap="Starting from a script" data-href="assets/shots/iris-script.webp"><span class="slide-in"><span class="pan"><img src="assets/shots/iris-script.webp" width="1375" height="868" loading="lazy" decoding="async" alt="The From a script page in dark mode: the four steps from script to footage, an upload box and the script list"></span></span></span>
-      <span class="slide slide--wide" style="--matte: #f3f3f5; --dwell: 5s" data-slide data-n="5 of 6" data-cap="Ready-to-paste credit lines" data-href="assets/shots/iris-credits.webp"><span class="slide-in"><span class="pan"><img src="assets/shots/iris-credits.webp" width="1375" height="416" loading="lazy" decoding="async" alt="The credits section listing a credit line for every clip, with its source link, licence and trim points, and Copy all credits buttons"></span></span></span>
-      <span class="slide slide--phones slide--one" style="--pan: -37.2%; --dwell: 7.5s" data-slide data-n="6 of 6" data-cap="A finished request on a phone" data-href="assets/shots/iris-phone-results.webp"><span class="slide-in"><span class="pan group"><img src="assets/shots/iris-phone-results.webp" width="486" height="992" loading="lazy" decoding="async" alt="A finished Iris request on a phone in light mode, with the clip count and the stage line from search to finish"></span></span></span>
-    </a>
-    <div class="loop-meta">
-      <p class="cap"><span class="cap-line"><span class="cap-n">1 of 6</span> <span class="cap-t">A finished request: clip count and stage line</span></span></p>
-      <button class="pause" type="button" aria-pressed="false">Pause</button>
-    </div>
-    <ol class="strip" aria-label="All screenshots">
-      <li><a href="assets/shots/iris-results.webp" target="_blank" rel="noopener" data-go="0" aria-label="A finished request: clip count and stage line" title="A finished request: clip count and stage line"><span class="strip-shot" style="--matte: #f3f3f5"><img src="assets/shots/iris-results.webp" width="1375" height="868" loading="lazy" decoding="async" alt=""></span></a></li>
-      <li><a href="assets/shots/iris-clips.webp" target="_blank" rel="noopener" data-go="1" aria-label="Clips with licence badges, in dark mode" title="Clips with licence badges, in dark mode"><span class="strip-shot" style="--matte: #101010"><img src="assets/shots/iris-clips.webp" width="1375" height="868" loading="lazy" decoding="async" alt=""></span></a></li>
-      <li><a href="assets/shots/iris-form.webp" target="_blank" rel="noopener" data-go="2" aria-label="The request form and request list" title="The request form and request list"><span class="strip-shot" style="--matte: #f3f3f5"><img src="assets/shots/iris-form.webp" width="1375" height="868" loading="lazy" decoding="async" alt=""></span></a></li>
-      <li><a href="assets/shots/iris-script.webp" target="_blank" rel="noopener" data-go="3" aria-label="Starting from a script" title="Starting from a script"><span class="strip-shot" style="--matte: #101012"><img src="assets/shots/iris-script.webp" width="1375" height="868" loading="lazy" decoding="async" alt=""></span></a></li>
-      <li><a href="assets/shots/iris-credits.webp" target="_blank" rel="noopener" data-go="4" aria-label="Ready-to-paste credit lines" title="Ready-to-paste credit lines"><span class="strip-shot" style="--matte: #f3f3f5"><img src="assets/shots/iris-credits.webp" width="1375" height="416" loading="lazy" decoding="async" alt=""></span></a></li>
-      <li><a href="assets/shots/iris-phone-results.webp" target="_blank" rel="noopener" data-go="5" aria-label="A finished request on a phone" title="A finished request on a phone"><span class="strip-shot strip-shot--group"><img src="assets/shots/iris-phone-results.webp" width="486" height="992" loading="lazy" decoding="async" alt=""></span></a></li>
-    </ol>
-  </div>
-  </div>
-</article>
-<article class="project grid is-mirror" id="ponnokhoj" aria-labelledby="ponnokhoj-h">
-  <div class="rule" aria-hidden="true"></div>
-  <h3 class="p-title p-title--live" id="ponnokhoj-h">
-    <span class="p-name">ponnoKhoj</span>
-    <span class="p-live">
-      <span class="p-live-mark" aria-hidden="true"></span>
-      <span class="p-live-word">Live</span>
-      <a href="https://ponno-khoj.vercel.app" target="_blank" rel="noopener">ponno-khoj.vercel.app</a>
-    </span>
-  </h3>
-  <dl class="p-spec">
-    <div><dt>Language</dt><dd>Go</dd></div>
-    <div><dt>Built with</dt><dd>Go, PostgreSQL + PostGIS, HTMX, Leaflet, River jobs, Prometheus, Kubernetes, Vercel</dd></div>
-    <div><dt>Source code</dt><dd><a href="https://github.com/shtmthw/ponnoKhoj">github.com/shtmthw/<wbr>ponnoKhoj</a></dd></div>
-  </dl>
-  <p class="p-what">Price finder for Bangladesh</p>
-  <div class="p-desc">
-    <p>A price finder for Bangladesh that shows the same product&#x27;s price from neighbourhood shops, six online shops and an AI estimate side by side. Search in English, Bangla or Banglish, then narrow by district, upazila or a pin on the map with a radius.</p>
-    <p>Shop owners list prices without needing a website, by hand or CSV, and admins review shops, products, reports, unusual prices and every online source on one page. Every price shows when it was last seen, and online prices refresh in the background. When nobody nearby lists the product, an AI estimate checked against its evidence gives a range, a confidence level, an explanation in English and Bangla and every source it used, or refuses when the evidence is too thin.</p>
-    <p>One Go binary on PostgreSQL runs the server, worker, migrations and seeder; the site is phone-first, works without JavaScript, and ships as a distroless container with Kubernetes manifests and Prometheus metrics. It also runs on Vercel, where the web server does the worker&#x27;s jobs itself. The local shops on the live site are fictional and marked Demo.</p>
-  </div>
-  <div class="p-hold">
-  <div class="p-stage" data-stage data-loop>
-    <a class="frame" href="assets/shots/ponnokhoj-home.webp" target="_blank" rel="noopener" aria-label="Open the current ponnoKhoj screenshot full size">
-      <span class="slide is-active" style="--matte: #fefefe; --pan: -11.9%; --dwell: 7.5s" data-slide data-n="1 of 5" data-cap="Home: search a product and pick a location" data-href="assets/shots/ponnokhoj-home.webp"><span class="slide-in"><span class="pan"><img src="assets/shots/ponnokhoj-home.webp" width="1268" height="900" loading="lazy" decoding="async" alt="ponnoKhoj home page: type a product, then pick a district, an upazila or an exact location"></span></span></span>
-      <span class="slide" style="--matte: #fefefe; --pan: -33.5%; --dwell: 7.5s" data-slide data-n="2 of 5" data-cap="Local shops, cheapest first" data-href="assets/shots/ponnokhoj-local.webp"><span class="slide-in"><span class="pan"><img src="assets/shots/ponnokhoj-local.webp" width="1268" height="1192" loading="lazy" decoding="async" alt="ponnoKhoj local shop results, cheapest first, with distance, address and a directions link"></span></span></span>
-      <span class="slide" style="--matte: #fefefe; --pan: -39.5%; --dwell: 7.5s" data-slide data-n="3 of 5" data-cap="Online prices from five shops" data-href="assets/shots/ponnokhoj-online-prices.webp"><span class="slide-in"><span class="pan"><img src="assets/shots/ponnokhoj-online-prices.webp" width="1268" height="1309" loading="lazy" decoding="async" alt="Online prices for one laptop from five shops"></span></span></span>
-      <span class="slide" style="--matte: #fefefe; --pan: -29.7%; --dwell: 7.5s" data-slide data-n="4 of 5" data-cap="AI estimate with cited evidence" data-href="assets/shots/ponnokhoj-ai.webp"><span class="slide-in"><span class="pan"><img src="assets/shots/ponnokhoj-ai.webp" width="1268" height="1128" loading="lazy" decoding="async" alt="An AI price estimate with its range, confidence and cited evidence"></span></span></span>
-      <span class="slide slide--phones slide--one" style="--pan: -40.8%; --dwell: 7.5s" data-slide data-n="5 of 5" data-cap="Results on a phone" data-href="assets/shots/ponnokhoj-phone.webp"><span class="slide-in"><span class="pan group"><img src="assets/shots/ponnokhoj-phone.webp" width="739" height="1600" loading="lazy" decoding="async" alt="ponnoKhoj search results on a phone"></span></span></span>
-    </a>
-    <div class="loop-meta">
-      <p class="cap"><span class="cap-line"><span class="cap-n">1 of 5</span> <span class="cap-t">Home: search a product and pick a location</span></span></p>
-      <button class="pause" type="button" aria-pressed="false">Pause</button>
-    </div>
-    <ol class="strip" aria-label="All screenshots">
-      <li><a href="assets/shots/ponnokhoj-home.webp" target="_blank" rel="noopener" data-go="0" aria-label="Home: search a product and pick a location" title="Home: search a product and pick a location"><span class="strip-shot" style="--matte: #fefefe"><img src="assets/shots/ponnokhoj-home.webp" width="1268" height="900" loading="lazy" decoding="async" alt=""></span></a></li>
-      <li><a href="assets/shots/ponnokhoj-local.webp" target="_blank" rel="noopener" data-go="1" aria-label="Local shops, cheapest first" title="Local shops, cheapest first"><span class="strip-shot" style="--matte: #fefefe"><img src="assets/shots/ponnokhoj-local.webp" width="1268" height="1192" loading="lazy" decoding="async" alt=""></span></a></li>
-      <li><a href="assets/shots/ponnokhoj-online-prices.webp" target="_blank" rel="noopener" data-go="2" aria-label="Online prices from five shops" title="Online prices from five shops"><span class="strip-shot" style="--matte: #fefefe"><img src="assets/shots/ponnokhoj-online-prices.webp" width="1268" height="1309" loading="lazy" decoding="async" alt=""></span></a></li>
-      <li><a href="assets/shots/ponnokhoj-ai.webp" target="_blank" rel="noopener" data-go="3" aria-label="AI estimate with cited evidence" title="AI estimate with cited evidence"><span class="strip-shot" style="--matte: #fefefe"><img src="assets/shots/ponnokhoj-ai.webp" width="1268" height="1128" loading="lazy" decoding="async" alt=""></span></a></li>
-      <li><a href="assets/shots/ponnokhoj-phone.webp" target="_blank" rel="noopener" data-go="4" aria-label="Results on a phone" title="Results on a phone"><span class="strip-shot strip-shot--group"><img src="assets/shots/ponnokhoj-phone.webp" width="739" height="1600" loading="lazy" decoding="async" alt=""></span></a></li>
-    </ol>
-  </div>
-  </div>
-</article>
-<article class="project grid" id="eaternity" aria-labelledby="eaternity-h">
-  <div class="rule" aria-hidden="true"></div>
-  <h3 class="p-title p-title--live" id="eaternity-h">
-    <span class="p-name">eaternity</span>
-    <span class="p-live">
-      <span class="p-live-mark" aria-hidden="true"></span>
-      <span class="p-live-word">Live</span>
-      <a href="https://eaternity-seven.vercel.app" target="_blank" rel="noopener">eaternity-seven.vercel.app</a>
-    </span>
-  </h3>
-  <dl class="p-spec">
-    <div><dt>Language</dt><dd>TypeScript</dd></div>
-    <div><dt>Built with</dt><dd>TypeScript, Hono, tRPC, React, TanStack Router, Drizzle, SQLite / Turso, Stripe, Vercel</dd></div>
-    <div><dt>Source code</dt><dd><a href="https://github.com/shtmthw/eaternity">github.com/shtmthw/<wbr>eaternity</a></dd></div>
-  </dl>
-  <p class="p-what">Food-ordering app</p>
-  <div class="p-desc">
-    <p>A food-ordering app with a customer shop, an admin page and Stripe checkout, running as one container on a SQLite file or on Vercel with a Turso database. The menu is grouped by category with photos and search; guests fill a cart without an account, checkout attaches it to one, and the server looks up current prices, adds the delivery fee and saves the order.</p>
-    <p>The server verifies the Stripe session before an order counts as paid; paid orders wait on the admin page, and the customer&#x27;s order page follows the kitchen&#x27;s confirmation on its own, with an optional confirmation email. Without a Stripe key the app runs in demo mode. Admins add and edit dishes and resize photos in the browser.</p>
-    <p>Everything is typed end to end with tRPC and Zod, the server runs TypeScript directly with no build step, and sessions use HTTP-only cookies with scrypt-hashed passwords.</p>
-  </div>
-  <div class="p-hold">
-  <div class="p-stage" data-stage data-loop>
-    <a class="frame" href="assets/shots/eaternity-menu.webp" target="_blank" rel="noopener" aria-label="Open the current eaternity screenshot full size">
-      <span class="slide is-active" style="--matte: #ffffff; --dwell: 5s" data-slide data-n="1 of 3" data-cap="The menu, grouped by category" data-href="assets/shots/eaternity-menu.webp"><span class="slide-in"><span class="pan"><img src="assets/shots/eaternity-menu.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="The eaternity menu, grouped by category with photos, descriptions and prices"></span></span></span>
-      <span class="slide" style="--matte: #dcdbd9; --dwell: 5s" data-slide data-n="2 of 3" data-cap="The cart with a running total" data-href="assets/shots/eaternity-cart.webp"><span class="slide-in"><span class="pan"><img src="assets/shots/eaternity-cart.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="The eaternity cart panel with a running total"></span></span></span>
-      <span class="slide" style="--matte: #ffffff; --dwell: 5s" data-slide data-n="3 of 3" data-cap="Admin orders" data-href="assets/shots/eaternity-admin.webp"><span class="slide-in"><span class="pan"><img src="assets/shots/eaternity-admin.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Admin orders"></span></span></span>
-    </a>
-    <div class="loop-meta">
-      <p class="cap"><span class="cap-line"><span class="cap-n">1 of 3</span> <span class="cap-t">The menu, grouped by category</span></span></p>
-      <button class="pause" type="button" aria-pressed="false">Pause</button>
-    </div>
-    <ol class="strip" aria-label="All screenshots">
-      <li><a href="assets/shots/eaternity-menu.webp" target="_blank" rel="noopener" data-go="0" aria-label="The menu, grouped by category" title="The menu, grouped by category"><span class="strip-shot" style="--matte: #ffffff"><img src="assets/shots/eaternity-menu.webp" width="1600" height="1000" loading="lazy" decoding="async" alt=""></span></a></li>
-      <li><a href="assets/shots/eaternity-cart.webp" target="_blank" rel="noopener" data-go="1" aria-label="The cart with a running total" title="The cart with a running total"><span class="strip-shot" style="--matte: #dcdbd9"><img src="assets/shots/eaternity-cart.webp" width="1600" height="1000" loading="lazy" decoding="async" alt=""></span></a></li>
-      <li><a href="assets/shots/eaternity-admin.webp" target="_blank" rel="noopener" data-go="2" aria-label="Admin orders" title="Admin orders"><span class="strip-shot" style="--matte: #ffffff"><img src="assets/shots/eaternity-admin.webp" width="1600" height="1000" loading="lazy" decoding="async" alt=""></span></a></li>
-    </ol>
-  </div>
-  </div>
-</article>
-<article class="project grid is-mirror" id="teacup-arcade" aria-labelledby="teacup-arcade-h">
-  <div class="rule" aria-hidden="true"></div>
-  <h3 class="p-title p-title--long p-title--live" id="teacup-arcade-h">
-    <span class="p-name">Teacup Arcade</span>
-    <span class="p-live">
-      <span class="p-live-mark" aria-hidden="true"></span>
-      <span class="p-live-word">Live</span>
-      <a href="https://teacup-arcade.vercel.app" target="_blank" rel="noopener">teacup-arcade.vercel.app</a>
-    </span>
-  </h3>
-  <dl class="p-spec">
-    <div><dt>Language</dt><dd>JavaScript, GLSL</dd></div>
-    <div><dt>Built with</dt><dd>JavaScript, three.js, WebGL 2, Web Audio, Node, Vercel</dd></div>
-    <div><dt>Play</dt><dd><a href="https://teacup-arcade.vercel.app/cloudberry/">Cloudberry</a>, <a href="https://teacup-arcade.vercel.app/meadowheel/">Meadowheel</a>, <a href="https://teacup-arcade.vercel.app/mellowtide/">Mellowtide</a>, <a href="https://teacup-arcade.vercel.app/puddlemoon/">Puddlemoon</a></dd></div>
-  </dl>
-  <p class="p-what">Four 3D games in the browser</p>
-  <div class="p-desc">
-    <p>Four calm 3D games on one site, with nothing to install and no way to lose. In Cloudberry a hare in a small seaplane drops parcels by parachute to eight islands, in Meadowheel a fox delivers letters by bicycle through eight places, in Mellowtide an otter surfs and dives between waves, and in Puddlemoon a frog looks after a very small moon.</p>
-    <p>No model or sound files are downloaded: characters, landscapes, textures and music are all made in code when the page opens. Cloudberry, Meadowheel and Mellowtide share one engine. Its sky is computed from how sunlight scatters in air, with lit clouds, and that sky lights everything under it through day, night and four seasons; fur, wool and water have their own shaders, and the animals are posed with inverse kinematics. The music is played live by the page and changes with the season.</p>
-    <p>Each game lowers its picture quality by itself when frames get slow, and works with a keyboard, a touch screen or a gamepad. A small Node build joins and checks every page, and a push to the repository puts the site live.</p>
-  </div>
-  <div class="p-hold">
-  <div class="p-stage" data-stage data-loop>
-    <a class="frame" href="assets/shots/arcade-cloudberry.webp" target="_blank" rel="noopener" aria-label="Open the current Teacup Arcade screenshot full size">
-      <span class="slide is-active" style="--matte: #a19b87; --dwell: 5s" data-slide data-n="1 of 7" data-cap="Cloudberry: over Button Island" data-href="assets/shots/arcade-cloudberry.webp"><span class="slide-in"><span class="pan"><img src="assets/shots/arcade-cloudberry.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Cloudberry: a hare flies a yellow seaplane over striped tulip fields on Button Island, with sea stacks behind"></span></span></span>
-      <span class="slide" style="--matte: #99acbf; --dwell: 5s" data-slide data-n="2 of 7" data-cap="Meadowheel: delivering a letter" data-href="assets/shots/arcade-meadowheel.webp"><span class="slide-in"><span class="pan"><img src="assets/shots/arcade-meadowheel.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Meadowheel: a fox on a red bicycle rides a brick lane past tulips and a cottage, with a green ring over the next mailbox"></span></span></span>
-      <span class="slide" style="--matte: #658474; --dwell: 5s" data-slide data-n="3 of 7" data-cap="Mellowtide: inside a wave" data-href="assets/shots/arcade-mellowtide.webp"><span class="slide-in"><span class="pan"><img src="assets/shots/arcade-mellowtide.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Mellowtide: an otter surfs through the inside of a breaking wave with the shore ahead"></span></span></span>
-      <span class="slide" style="--matte: #69b5d8; --dwell: 5s" data-slide data-n="4 of 7" data-cap="Puddlemoon: the pond" data-href="assets/shots/arcade-puddlemoon.webp"><span class="slide-in"><span class="pan"><img src="assets/shots/arcade-puddlemoon.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Puddlemoon: a frog floats in a pond on a small autumn moon, followed by a rain cloud"></span></span></span>
-      <span class="slide" style="--matte: #193d67; --dwell: 5s" data-slide data-n="5 of 7" data-cap="Meadowheel: a village after dark" data-href="assets/shots/arcade-night.webp"><span class="slide-in"><span class="pan"><img src="assets/shots/arcade-night.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Meadowheel after dark: the bicycle lamp lights the lane into a village with lit windows"></span></span></span>
-      <span class="slide" style="--matte: #12303d; --dwell: 5s" data-slide data-n="6 of 7" data-cap="The front page" data-href="assets/shots/arcade-front.webp"><span class="slide-in"><span class="pan"><img src="assets/shots/arcade-front.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="The Teacup Arcade front page with its four games, two by two"></span></span></span>
-      <span class="slide slide--phones slide--one" style="--pan: -40.8%; --dwell: 7.5s" data-slide data-n="7 of 7" data-cap="Meadowheel on a phone" data-href="assets/shots/arcade-phone.webp"><span class="slide-in"><span class="pan group"><img src="assets/shots/arcade-phone.webp" width="739" height="1600" loading="lazy" decoding="async" alt="Meadowheel on a phone: the fox rides past cypress trees and lavender, with Ring and Hop buttons"></span></span></span>
-    </a>
-    <div class="loop-meta">
-      <p class="cap"><span class="cap-line"><span class="cap-n">1 of 7</span> <span class="cap-t">Cloudberry: over Button Island</span></span></p>
-      <button class="pause" type="button" aria-pressed="false">Pause</button>
-    </div>
-    <ol class="strip" aria-label="All screenshots">
-      <li><a href="assets/shots/arcade-cloudberry.webp" target="_blank" rel="noopener" data-go="0" aria-label="Cloudberry: over Button Island" title="Cloudberry: over Button Island"><span class="strip-shot" style="--matte: #a19b87"><img src="assets/shots/arcade-cloudberry.webp" width="1600" height="1000" loading="lazy" decoding="async" alt=""></span></a></li>
-      <li><a href="assets/shots/arcade-meadowheel.webp" target="_blank" rel="noopener" data-go="1" aria-label="Meadowheel: delivering a letter" title="Meadowheel: delivering a letter"><span class="strip-shot" style="--matte: #99acbf"><img src="assets/shots/arcade-meadowheel.webp" width="1600" height="1000" loading="lazy" decoding="async" alt=""></span></a></li>
-      <li><a href="assets/shots/arcade-mellowtide.webp" target="_blank" rel="noopener" data-go="2" aria-label="Mellowtide: inside a wave" title="Mellowtide: inside a wave"><span class="strip-shot" style="--matte: #658474"><img src="assets/shots/arcade-mellowtide.webp" width="1600" height="1000" loading="lazy" decoding="async" alt=""></span></a></li>
-      <li><a href="assets/shots/arcade-puddlemoon.webp" target="_blank" rel="noopener" data-go="3" aria-label="Puddlemoon: the pond" title="Puddlemoon: the pond"><span class="strip-shot" style="--matte: #69b5d8"><img src="assets/shots/arcade-puddlemoon.webp" width="1600" height="1000" loading="lazy" decoding="async" alt=""></span></a></li>
-      <li><a href="assets/shots/arcade-night.webp" target="_blank" rel="noopener" data-go="4" aria-label="Meadowheel: a village after dark" title="Meadowheel: a village after dark"><span class="strip-shot" style="--matte: #193d67"><img src="assets/shots/arcade-night.webp" width="1600" height="1000" loading="lazy" decoding="async" alt=""></span></a></li>
-      <li><a href="assets/shots/arcade-front.webp" target="_blank" rel="noopener" data-go="5" aria-label="The front page" title="The front page"><span class="strip-shot" style="--matte: #12303d"><img src="assets/shots/arcade-front.webp" width="1600" height="1000" loading="lazy" decoding="async" alt=""></span></a></li>
-      <li><a href="assets/shots/arcade-phone.webp" target="_blank" rel="noopener" data-go="6" aria-label="Meadowheel on a phone" title="Meadowheel on a phone"><span class="strip-shot strip-shot--group"><img src="assets/shots/arcade-phone.webp" width="739" height="1600" loading="lazy" decoding="async" alt=""></span></a></li>
-    </ol>
-  </div>
-  </div>
-</article>
 <article class="project grid" id="teacher-assistant" aria-labelledby="teacher-assistant-h">
   <div class="rule" aria-hidden="true"></div>
   <h3 class="p-title p-title--long p-title--live" id="teacher-assistant-h">
@@ -428,6 +249,185 @@
     </div>
     <figcaption class="film-cap"><span class="cap-n">Teacher Assistant film</span> 11 min 53 s, with sound and captions. A design preview.</figcaption>
   </figure>
+</article>
+<article class="project grid is-mirror" id="iris" aria-labelledby="iris-h">
+  <div class="rule" aria-hidden="true"></div>
+  <h3 class="p-title p-title--live" id="iris-h">
+    <span class="p-name">Iris</span>
+    <span class="p-live">
+      <span class="p-live-mark" aria-hidden="true"></span>
+      <span class="p-live-word">Live</span>
+      <a href="https://iris.anon14none.dpdns.org/" target="_blank" rel="noopener">iris.anon14none.dpdns.org</a>
+    </span>
+  </h3>
+  <dl class="p-spec">
+    <div><dt>Language</dt><dd>Go, Rust</dd></div>
+    <div><dt>Built with</dt><dd>Go, Rust, ffmpeg, React, TypeScript, YouTube Data API, OpenRouter / Anthropic / OpenAI / DeepSeek, Cloudflare Tunnel, Azure VM</dd></div>
+    <div><dt>Source code</dt><dd><a href="https://github.com/shtmthw/Iris">github.com/shtmthw/<wbr>Iris</a></dd></div>
+  </dl>
+  <p class="p-what">Footage finder and lead collector</p>
+  <div class="p-desc">
+    <p>An openly licensed footage finder and YouTube lead collector for video teams. Describe a shot and one request searches Pexels, Pixabay, Coverr, Unsplash, Wikimedia Commons, NASA, DVIDS, the U.S. National Archives, the Internet Archive, Europeana and Openverse at once. An allowlist keeps non-commercial and no-derivatives licences out and flags anything needing a second look.</p>
+    <p>An LLM scores candidates against the description, downloads the best ones and cuts source videos into short clips; every clip and image carries a licence badge and credit line, with a CREDITS.md saved beside the files. YouTube Creative Commons videos are listed as links only and never downloaded.</p>
+    <p>Upload a script instead and Iris extracts topics with categories, importance ratings, search terms and excerpts, ready to search one by one or by category. The Leads tab takes typed niches or an agency document, turns the document into niches and queries, searches recent YouTube videos through the official Data API, scores each channel's fit and extracts published emails and links from channel and upload descriptions in Go without scraping; the team tracks outreach, copies emails or a CAN-SPAM footer and keeps an opt-out list, while Iris never sends or drafts mail.</p>
+    <p>It runs locally on Windows, macOS and Linux or hosted on an Azure VM behind Cloudflare Tunnel with daily caps, an audit log and retention rules, and a small Rust key server hands API keys to each install. Its clipcut Go library lets an LLM cut clips through four typed tools while Go validates paths and builds ffmpeg argument lists.</p>
+  </div>
+  <div class="p-hold">
+  <div class="p-stage" data-stage data-loop>
+    <a class="frame" href="assets/shots/iris-results.webp" target="_blank" rel="noopener" aria-label="Open the current Iris screenshot full size">
+      <span class="slide is-active" style="--matte: #f3f3f5; --dwell: 5s" data-slide data-n="1 of 6" data-cap="A finished request: clip count and stage line" data-href="assets/shots/iris-results.webp"><span class="slide-in"><span class="pan"><img src="assets/shots/iris-results.webp" width="1375" height="868" loading="lazy" decoding="async" alt="A finished Iris request for &quot;bird flying over sea&quot;: 16 clips, the stage line from search to finish, and the first clips cut from Pixabay footage"></span></span></span>
+      <span class="slide" style="--matte: #101010; --dwell: 5s" data-slide data-n="2 of 6" data-cap="Clips with licence badges, in dark mode" data-href="assets/shots/iris-clips.webp"><span class="slide-in"><span class="pan"><img src="assets/shots/iris-clips.webp" width="1375" height="868" loading="lazy" decoding="async" alt="The clip grid in dark mode: six seagull clips cut from Pixabay videos, each with its length, creator, licence badge and a Download button"></span></span></span>
+      <span class="slide" style="--matte: #f3f3f5; --dwell: 5s" data-slide data-n="3 of 6" data-cap="The request form and request list" data-href="assets/shots/iris-form.webp"><span class="slide-in"><span class="pan"><img src="assets/shots/iris-form.webp" width="1375" height="868" loading="lazy" decoding="async" alt="The Iris request form: a search box for the shot, media options, the request list and the API-key panel"></span></span></span>
+      <span class="slide" style="--matte: #101012; --dwell: 5s" data-slide data-n="4 of 6" data-cap="Starting from a script" data-href="assets/shots/iris-script.webp"><span class="slide-in"><span class="pan"><img src="assets/shots/iris-script.webp" width="1375" height="868" loading="lazy" decoding="async" alt="The From a script page in dark mode: the four steps from script to footage, an upload box and the script list"></span></span></span>
+      <span class="slide slide--wide" style="--matte: #f3f3f5; --dwell: 5s" data-slide data-n="5 of 6" data-cap="Ready-to-paste credit lines" data-href="assets/shots/iris-credits.webp"><span class="slide-in"><span class="pan"><img src="assets/shots/iris-credits.webp" width="1375" height="416" loading="lazy" decoding="async" alt="The credits section listing a credit line for every clip, with its source link, licence and trim points, and Copy all credits buttons"></span></span></span>
+      <span class="slide slide--phones slide--one" style="--pan: -37.2%; --dwell: 7.5s" data-slide data-n="6 of 6" data-cap="A finished request on a phone" data-href="assets/shots/iris-phone-results.webp"><span class="slide-in"><span class="pan group"><img src="assets/shots/iris-phone-results.webp" width="486" height="992" loading="lazy" decoding="async" alt="A finished Iris request on a phone in light mode, with the clip count and the stage line from search to finish"></span></span></span>
+    </a>
+    <div class="loop-meta">
+      <p class="cap"><span class="cap-line"><span class="cap-n">1 of 6</span> <span class="cap-t">A finished request: clip count and stage line</span></span></p>
+      <button class="pause" type="button" aria-pressed="false">Pause</button>
+    </div>
+    <ol class="strip" aria-label="All screenshots">
+      <li><a href="assets/shots/iris-results.webp" target="_blank" rel="noopener" data-go="0" aria-label="A finished request: clip count and stage line" title="A finished request: clip count and stage line"><span class="strip-shot" style="--matte: #f3f3f5"><img src="assets/shots/iris-results.webp" width="1375" height="868" loading="lazy" decoding="async" alt=""></span></a></li>
+      <li><a href="assets/shots/iris-clips.webp" target="_blank" rel="noopener" data-go="1" aria-label="Clips with licence badges, in dark mode" title="Clips with licence badges, in dark mode"><span class="strip-shot" style="--matte: #101010"><img src="assets/shots/iris-clips.webp" width="1375" height="868" loading="lazy" decoding="async" alt=""></span></a></li>
+      <li><a href="assets/shots/iris-form.webp" target="_blank" rel="noopener" data-go="2" aria-label="The request form and request list" title="The request form and request list"><span class="strip-shot" style="--matte: #f3f3f5"><img src="assets/shots/iris-form.webp" width="1375" height="868" loading="lazy" decoding="async" alt=""></span></a></li>
+      <li><a href="assets/shots/iris-script.webp" target="_blank" rel="noopener" data-go="3" aria-label="Starting from a script" title="Starting from a script"><span class="strip-shot" style="--matte: #101012"><img src="assets/shots/iris-script.webp" width="1375" height="868" loading="lazy" decoding="async" alt=""></span></a></li>
+      <li><a href="assets/shots/iris-credits.webp" target="_blank" rel="noopener" data-go="4" aria-label="Ready-to-paste credit lines" title="Ready-to-paste credit lines"><span class="strip-shot" style="--matte: #f3f3f5"><img src="assets/shots/iris-credits.webp" width="1375" height="416" loading="lazy" decoding="async" alt=""></span></a></li>
+      <li><a href="assets/shots/iris-phone-results.webp" target="_blank" rel="noopener" data-go="5" aria-label="A finished request on a phone" title="A finished request on a phone"><span class="strip-shot strip-shot--group"><img src="assets/shots/iris-phone-results.webp" width="486" height="992" loading="lazy" decoding="async" alt=""></span></a></li>
+    </ol>
+  </div>
+  </div>
+</article>
+<article class="project grid" id="ponnokhoj" aria-labelledby="ponnokhoj-h">
+  <div class="rule" aria-hidden="true"></div>
+  <h3 class="p-title p-title--live" id="ponnokhoj-h">
+    <span class="p-name">ponnoKhoj</span>
+    <span class="p-live">
+      <span class="p-live-mark" aria-hidden="true"></span>
+      <span class="p-live-word">Live</span>
+      <a href="https://ponno-khoj.vercel.app" target="_blank" rel="noopener">ponno-khoj.vercel.app</a>
+    </span>
+  </h3>
+  <dl class="p-spec">
+    <div><dt>Language</dt><dd>Go</dd></div>
+    <div><dt>Built with</dt><dd>Go, PostgreSQL + PostGIS, HTMX, Leaflet, River jobs, Prometheus, Kubernetes, Vercel</dd></div>
+    <div><dt>Source code</dt><dd><a href="https://github.com/shtmthw/ponnoKhoj">github.com/shtmthw/<wbr>ponnoKhoj</a></dd></div>
+  </dl>
+  <p class="p-what">Price finder for Bangladesh</p>
+  <div class="p-desc">
+    <p>A price finder for Bangladesh that shows the same product&#x27;s price from neighbourhood shops, six online shops and an AI estimate side by side. Search in English, Bangla or Banglish, then narrow by district, upazila or a pin on the map with a radius.</p>
+    <p>Shop owners list prices without needing a website, by hand or CSV, and admins review shops, products, reports, unusual prices and every online source on one page. Every price shows when it was last seen, and online prices refresh in the background. When nobody nearby lists the product, an AI estimate checked against its evidence gives a range, a confidence level, an explanation in English and Bangla and every source it used, or refuses when the evidence is too thin.</p>
+    <p>One Go binary on PostgreSQL runs the server, worker, migrations and seeder; the site is phone-first, works without JavaScript, and ships as a distroless container with Kubernetes manifests and Prometheus metrics. It also runs on Vercel, where the web server does the worker&#x27;s jobs itself. The local shops on the live site are fictional and marked Demo.</p>
+  </div>
+  <div class="p-hold">
+  <div class="p-stage" data-stage data-loop>
+    <a class="frame" href="assets/shots/ponnokhoj-home.webp" target="_blank" rel="noopener" aria-label="Open the current ponnoKhoj screenshot full size">
+      <span class="slide is-active" style="--matte: #fefefe; --pan: -11.9%; --dwell: 7.5s" data-slide data-n="1 of 5" data-cap="Home: search a product and pick a location" data-href="assets/shots/ponnokhoj-home.webp"><span class="slide-in"><span class="pan"><img src="assets/shots/ponnokhoj-home.webp" width="1268" height="900" loading="lazy" decoding="async" alt="ponnoKhoj home page: type a product, then pick a district, an upazila or an exact location"></span></span></span>
+      <span class="slide" style="--matte: #fefefe; --pan: -33.5%; --dwell: 7.5s" data-slide data-n="2 of 5" data-cap="Local shops, cheapest first" data-href="assets/shots/ponnokhoj-local.webp"><span class="slide-in"><span class="pan"><img src="assets/shots/ponnokhoj-local.webp" width="1268" height="1192" loading="lazy" decoding="async" alt="ponnoKhoj local shop results, cheapest first, with distance, address and a directions link"></span></span></span>
+      <span class="slide" style="--matte: #fefefe; --pan: -39.5%; --dwell: 7.5s" data-slide data-n="3 of 5" data-cap="Online prices from five shops" data-href="assets/shots/ponnokhoj-online-prices.webp"><span class="slide-in"><span class="pan"><img src="assets/shots/ponnokhoj-online-prices.webp" width="1268" height="1309" loading="lazy" decoding="async" alt="Online prices for one laptop from five shops"></span></span></span>
+      <span class="slide" style="--matte: #fefefe; --pan: -29.7%; --dwell: 7.5s" data-slide data-n="4 of 5" data-cap="AI estimate with cited evidence" data-href="assets/shots/ponnokhoj-ai.webp"><span class="slide-in"><span class="pan"><img src="assets/shots/ponnokhoj-ai.webp" width="1268" height="1128" loading="lazy" decoding="async" alt="An AI price estimate with its range, confidence and cited evidence"></span></span></span>
+      <span class="slide slide--phones slide--one" style="--pan: -40.8%; --dwell: 7.5s" data-slide data-n="5 of 5" data-cap="Results on a phone" data-href="assets/shots/ponnokhoj-phone.webp"><span class="slide-in"><span class="pan group"><img src="assets/shots/ponnokhoj-phone.webp" width="739" height="1600" loading="lazy" decoding="async" alt="ponnoKhoj search results on a phone"></span></span></span>
+    </a>
+    <div class="loop-meta">
+      <p class="cap"><span class="cap-line"><span class="cap-n">1 of 5</span> <span class="cap-t">Home: search a product and pick a location</span></span></p>
+      <button class="pause" type="button" aria-pressed="false">Pause</button>
+    </div>
+    <ol class="strip" aria-label="All screenshots">
+      <li><a href="assets/shots/ponnokhoj-home.webp" target="_blank" rel="noopener" data-go="0" aria-label="Home: search a product and pick a location" title="Home: search a product and pick a location"><span class="strip-shot" style="--matte: #fefefe"><img src="assets/shots/ponnokhoj-home.webp" width="1268" height="900" loading="lazy" decoding="async" alt=""></span></a></li>
+      <li><a href="assets/shots/ponnokhoj-local.webp" target="_blank" rel="noopener" data-go="1" aria-label="Local shops, cheapest first" title="Local shops, cheapest first"><span class="strip-shot" style="--matte: #fefefe"><img src="assets/shots/ponnokhoj-local.webp" width="1268" height="1192" loading="lazy" decoding="async" alt=""></span></a></li>
+      <li><a href="assets/shots/ponnokhoj-online-prices.webp" target="_blank" rel="noopener" data-go="2" aria-label="Online prices from five shops" title="Online prices from five shops"><span class="strip-shot" style="--matte: #fefefe"><img src="assets/shots/ponnokhoj-online-prices.webp" width="1268" height="1309" loading="lazy" decoding="async" alt=""></span></a></li>
+      <li><a href="assets/shots/ponnokhoj-ai.webp" target="_blank" rel="noopener" data-go="3" aria-label="AI estimate with cited evidence" title="AI estimate with cited evidence"><span class="strip-shot" style="--matte: #fefefe"><img src="assets/shots/ponnokhoj-ai.webp" width="1268" height="1128" loading="lazy" decoding="async" alt=""></span></a></li>
+      <li><a href="assets/shots/ponnokhoj-phone.webp" target="_blank" rel="noopener" data-go="4" aria-label="Results on a phone" title="Results on a phone"><span class="strip-shot strip-shot--group"><img src="assets/shots/ponnokhoj-phone.webp" width="739" height="1600" loading="lazy" decoding="async" alt=""></span></a></li>
+    </ol>
+  </div>
+  </div>
+</article>
+<article class="project grid is-mirror" id="eaternity" aria-labelledby="eaternity-h">
+  <div class="rule" aria-hidden="true"></div>
+  <h3 class="p-title p-title--live" id="eaternity-h">
+    <span class="p-name">eaternity</span>
+    <span class="p-live">
+      <span class="p-live-mark" aria-hidden="true"></span>
+      <span class="p-live-word">Live</span>
+      <a href="https://eaternity-seven.vercel.app" target="_blank" rel="noopener">eaternity-seven.vercel.app</a>
+    </span>
+  </h3>
+  <dl class="p-spec">
+    <div><dt>Language</dt><dd>TypeScript</dd></div>
+    <div><dt>Built with</dt><dd>TypeScript, Hono, tRPC, React, TanStack Router, Drizzle, SQLite / Turso, Stripe, Vercel</dd></div>
+    <div><dt>Source code</dt><dd><a href="https://github.com/shtmthw/eaternity">github.com/shtmthw/<wbr>eaternity</a></dd></div>
+  </dl>
+  <p class="p-what">Food-ordering app</p>
+  <div class="p-desc">
+    <p>A food-ordering app with a customer shop, an admin page and Stripe checkout, running as one container on a SQLite file or on Vercel with a Turso database. The menu is grouped by category with photos and search; guests fill a cart without an account, checkout attaches it to one, and the server looks up current prices, adds the delivery fee and saves the order.</p>
+    <p>The server verifies the Stripe session before an order counts as paid; paid orders wait on the admin page, and the customer&#x27;s order page follows the kitchen&#x27;s confirmation on its own, with an optional confirmation email. Without a Stripe key the app runs in demo mode. Admins add and edit dishes and resize photos in the browser.</p>
+    <p>Everything is typed end to end with tRPC and Zod, the server runs TypeScript directly with no build step, and sessions use HTTP-only cookies with scrypt-hashed passwords.</p>
+  </div>
+  <div class="p-hold">
+  <div class="p-stage" data-stage data-loop>
+    <a class="frame" href="assets/shots/eaternity-menu.webp" target="_blank" rel="noopener" aria-label="Open the current eaternity screenshot full size">
+      <span class="slide is-active" style="--matte: #ffffff; --dwell: 5s" data-slide data-n="1 of 3" data-cap="The menu, grouped by category" data-href="assets/shots/eaternity-menu.webp"><span class="slide-in"><span class="pan"><img src="assets/shots/eaternity-menu.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="The eaternity menu, grouped by category with photos, descriptions and prices"></span></span></span>
+      <span class="slide" style="--matte: #dcdbd9; --dwell: 5s" data-slide data-n="2 of 3" data-cap="The cart with a running total" data-href="assets/shots/eaternity-cart.webp"><span class="slide-in"><span class="pan"><img src="assets/shots/eaternity-cart.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="The eaternity cart panel with a running total"></span></span></span>
+      <span class="slide" style="--matte: #ffffff; --dwell: 5s" data-slide data-n="3 of 3" data-cap="Admin orders" data-href="assets/shots/eaternity-admin.webp"><span class="slide-in"><span class="pan"><img src="assets/shots/eaternity-admin.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Admin orders"></span></span></span>
+    </a>
+    <div class="loop-meta">
+      <p class="cap"><span class="cap-line"><span class="cap-n">1 of 3</span> <span class="cap-t">The menu, grouped by category</span></span></p>
+      <button class="pause" type="button" aria-pressed="false">Pause</button>
+    </div>
+    <ol class="strip" aria-label="All screenshots">
+      <li><a href="assets/shots/eaternity-menu.webp" target="_blank" rel="noopener" data-go="0" aria-label="The menu, grouped by category" title="The menu, grouped by category"><span class="strip-shot" style="--matte: #ffffff"><img src="assets/shots/eaternity-menu.webp" width="1600" height="1000" loading="lazy" decoding="async" alt=""></span></a></li>
+      <li><a href="assets/shots/eaternity-cart.webp" target="_blank" rel="noopener" data-go="1" aria-label="The cart with a running total" title="The cart with a running total"><span class="strip-shot" style="--matte: #dcdbd9"><img src="assets/shots/eaternity-cart.webp" width="1600" height="1000" loading="lazy" decoding="async" alt=""></span></a></li>
+      <li><a href="assets/shots/eaternity-admin.webp" target="_blank" rel="noopener" data-go="2" aria-label="Admin orders" title="Admin orders"><span class="strip-shot" style="--matte: #ffffff"><img src="assets/shots/eaternity-admin.webp" width="1600" height="1000" loading="lazy" decoding="async" alt=""></span></a></li>
+    </ol>
+  </div>
+  </div>
+</article>
+<article class="project grid" id="teacup-arcade" aria-labelledby="teacup-arcade-h">
+  <div class="rule" aria-hidden="true"></div>
+  <h3 class="p-title p-title--long p-title--live" id="teacup-arcade-h">
+    <span class="p-name">Teacup Arcade</span>
+    <span class="p-live">
+      <span class="p-live-mark" aria-hidden="true"></span>
+      <span class="p-live-word">Live</span>
+      <a href="https://teacup-arcade.vercel.app" target="_blank" rel="noopener">teacup-arcade.vercel.app</a>
+    </span>
+  </h3>
+  <dl class="p-spec">
+    <div><dt>Language</dt><dd>JavaScript, GLSL</dd></div>
+    <div><dt>Built with</dt><dd>JavaScript, three.js, WebGL 2, Web Audio, Node, Vercel</dd></div>
+    <div><dt>Play</dt><dd><a href="https://teacup-arcade.vercel.app/cloudberry/">Cloudberry</a>, <a href="https://teacup-arcade.vercel.app/meadowheel/">Meadowheel</a>, <a href="https://teacup-arcade.vercel.app/mellowtide/">Mellowtide</a>, <a href="https://teacup-arcade.vercel.app/puddlemoon/">Puddlemoon</a></dd></div>
+  </dl>
+  <p class="p-what">Four 3D games in the browser</p>
+  <div class="p-desc">
+    <p>Four calm 3D games on one site, with nothing to install and no way to lose. In Cloudberry a hare in a small seaplane drops parcels by parachute to eight islands, in Meadowheel a fox delivers letters by bicycle through eight places, in Mellowtide an otter surfs and dives between waves, and in Puddlemoon a frog looks after a very small moon.</p>
+    <p>No model or sound files are downloaded: characters, landscapes, textures and music are all made in code when the page opens. Cloudberry, Meadowheel and Mellowtide share one engine. Its sky is computed from how sunlight scatters in air, with lit clouds, and that sky lights everything under it through day, night and four seasons; fur, wool and water have their own shaders, and the animals are posed with inverse kinematics. The music is played live by the page and changes with the season.</p>
+    <p>Each game lowers its picture quality by itself when frames get slow, and works with a keyboard, a touch screen or a gamepad. A small Node build joins and checks every page, and a push to the repository puts the site live.</p>
+  </div>
+  <div class="p-hold">
+  <div class="p-stage" data-stage data-loop>
+    <a class="frame" href="assets/shots/arcade-cloudberry.webp" target="_blank" rel="noopener" aria-label="Open the current Teacup Arcade screenshot full size">
+      <span class="slide is-active" style="--matte: #a19b87; --dwell: 5s" data-slide data-n="1 of 7" data-cap="Cloudberry: over Button Island" data-href="assets/shots/arcade-cloudberry.webp"><span class="slide-in"><span class="pan"><img src="assets/shots/arcade-cloudberry.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Cloudberry: a hare flies a yellow seaplane over striped tulip fields on Button Island, with sea stacks behind"></span></span></span>
+      <span class="slide" style="--matte: #99acbf; --dwell: 5s" data-slide data-n="2 of 7" data-cap="Meadowheel: delivering a letter" data-href="assets/shots/arcade-meadowheel.webp"><span class="slide-in"><span class="pan"><img src="assets/shots/arcade-meadowheel.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Meadowheel: a fox on a red bicycle rides a brick lane past tulips and a cottage, with a green ring over the next mailbox"></span></span></span>
+      <span class="slide" style="--matte: #658474; --dwell: 5s" data-slide data-n="3 of 7" data-cap="Mellowtide: inside a wave" data-href="assets/shots/arcade-mellowtide.webp"><span class="slide-in"><span class="pan"><img src="assets/shots/arcade-mellowtide.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Mellowtide: an otter surfs through the inside of a breaking wave with the shore ahead"></span></span></span>
+      <span class="slide" style="--matte: #69b5d8; --dwell: 5s" data-slide data-n="4 of 7" data-cap="Puddlemoon: the pond" data-href="assets/shots/arcade-puddlemoon.webp"><span class="slide-in"><span class="pan"><img src="assets/shots/arcade-puddlemoon.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Puddlemoon: a frog floats in a pond on a small autumn moon, followed by a rain cloud"></span></span></span>
+      <span class="slide" style="--matte: #193d67; --dwell: 5s" data-slide data-n="5 of 7" data-cap="Meadowheel: a village after dark" data-href="assets/shots/arcade-night.webp"><span class="slide-in"><span class="pan"><img src="assets/shots/arcade-night.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="Meadowheel after dark: the bicycle lamp lights the lane into a village with lit windows"></span></span></span>
+      <span class="slide" style="--matte: #12303d; --dwell: 5s" data-slide data-n="6 of 7" data-cap="The front page" data-href="assets/shots/arcade-front.webp"><span class="slide-in"><span class="pan"><img src="assets/shots/arcade-front.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="The Teacup Arcade front page with its four games, two by two"></span></span></span>
+      <span class="slide slide--phones slide--one" style="--pan: -40.8%; --dwell: 7.5s" data-slide data-n="7 of 7" data-cap="Meadowheel on a phone" data-href="assets/shots/arcade-phone.webp"><span class="slide-in"><span class="pan group"><img src="assets/shots/arcade-phone.webp" width="739" height="1600" loading="lazy" decoding="async" alt="Meadowheel on a phone: the fox rides past cypress trees and lavender, with Ring and Hop buttons"></span></span></span>
+    </a>
+    <div class="loop-meta">
+      <p class="cap"><span class="cap-line"><span class="cap-n">1 of 7</span> <span class="cap-t">Cloudberry: over Button Island</span></span></p>
+      <button class="pause" type="button" aria-pressed="false">Pause</button>
+    </div>
+    <ol class="strip" aria-label="All screenshots">
+      <li><a href="assets/shots/arcade-cloudberry.webp" target="_blank" rel="noopener" data-go="0" aria-label="Cloudberry: over Button Island" title="Cloudberry: over Button Island"><span class="strip-shot" style="--matte: #a19b87"><img src="assets/shots/arcade-cloudberry.webp" width="1600" height="1000" loading="lazy" decoding="async" alt=""></span></a></li>
+      <li><a href="assets/shots/arcade-meadowheel.webp" target="_blank" rel="noopener" data-go="1" aria-label="Meadowheel: delivering a letter" title="Meadowheel: delivering a letter"><span class="strip-shot" style="--matte: #99acbf"><img src="assets/shots/arcade-meadowheel.webp" width="1600" height="1000" loading="lazy" decoding="async" alt=""></span></a></li>
+      <li><a href="assets/shots/arcade-mellowtide.webp" target="_blank" rel="noopener" data-go="2" aria-label="Mellowtide: inside a wave" title="Mellowtide: inside a wave"><span class="strip-shot" style="--matte: #658474"><img src="assets/shots/arcade-mellowtide.webp" width="1600" height="1000" loading="lazy" decoding="async" alt=""></span></a></li>
+      <li><a href="assets/shots/arcade-puddlemoon.webp" target="_blank" rel="noopener" data-go="3" aria-label="Puddlemoon: the pond" title="Puddlemoon: the pond"><span class="strip-shot" style="--matte: #69b5d8"><img src="assets/shots/arcade-puddlemoon.webp" width="1600" height="1000" loading="lazy" decoding="async" alt=""></span></a></li>
+      <li><a href="assets/shots/arcade-night.webp" target="_blank" rel="noopener" data-go="4" aria-label="Meadowheel: a village after dark" title="Meadowheel: a village after dark"><span class="strip-shot" style="--matte: #193d67"><img src="assets/shots/arcade-night.webp" width="1600" height="1000" loading="lazy" decoding="async" alt=""></span></a></li>
+      <li><a href="assets/shots/arcade-front.webp" target="_blank" rel="noopener" data-go="5" aria-label="The front page" title="The front page"><span class="strip-shot" style="--matte: #12303d"><img src="assets/shots/arcade-front.webp" width="1600" height="1000" loading="lazy" decoding="async" alt=""></span></a></li>
+      <li><a href="assets/shots/arcade-phone.webp" target="_blank" rel="noopener" data-go="6" aria-label="Meadowheel on a phone" title="Meadowheel on a phone"><span class="strip-shot strip-shot--group"><img src="assets/shots/arcade-phone.webp" width="739" height="1600" loading="lazy" decoding="async" alt=""></span></a></li>
+    </ol>
+  </div>
+  </div>
 </article>
 <article class="project grid is-mirror" id="automatioagentica" aria-labelledby="automatioagentica-h">
   <div class="rule" aria-hidden="true"></div>

@@ -28,7 +28,7 @@ He builds tools that make AI agents do real work, and every project on the page 
 ## Capabilities and Constraints
 
 - Static site on GitHub Pages (`shtmthw.github.io`), plain HTML and CSS, no build step.
-- Ten featured projects, in this fixed order, live sites first: optine, jessDek, Iris, ponnoKhoj, eaternity, Teacup Arcade, Teacher Assistant, AutomatioAgentica, Scriptcast, cart2heavy. Then three smaller ones: anonSend, memoryCleaner, Learning-projects.
+- Ten featured projects, in this fixed order: optine, jessDek, Teacher Assistant (current work project, placed third by the user), then the other live sites, Iris, ponnoKhoj, eaternity, Teacup Arcade, then AutomatioAgentica, Scriptcast, cart2heavy. Then three smaller ones: anonSend, memoryCleaner, Learning-projects.
 - Five exits: email (`mathiwasbaroi@gmail.com`), the GitHub repositories, LinkedIn, the YouTube channel, the CV (a PDF on Google Drive).
 
 ## Brand Commitments
