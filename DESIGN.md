@@ -171,7 +171,7 @@ A strict three-colour poster palette: warm-neutral paper, near-black ink, and on
 
 **The Field, Not the Frame Rule.** Screenshots are never boxed. They hang on the red field, overlapping its inner edge; the field carries them.
 
-**The Alternating Field Rule.** Project entries alternate sides. Odd entries (optine, Teacher Assistant, ponnoKhoj, Teacup Arcade, Scriptcast) bleed the red field off the right edge with the text on the left; even entries (`.is-mirror`: jessDek, Iris, eaternity, AutomatioAgentica) bleed it off the left edge, move the description and thumbnails to the right, start the field level with the description and drop the screenshots 40px onto it. The title and spec table never move, and the field always wipes in from its grid-column edge outward.
+**The Alternating Field Rule.** Project entries alternate sides. Odd entries (optine, Teacher Assistant, ponnoKhoj, eaternity, Scriptcast) bleed the red field off the right edge with the text on the left; even entries (`.is-mirror`: jessDek, Iris, Teacup Arcade, AutomatioAgentica) bleed it off the left edge, move the description and thumbnails to the right, start the field level with the description and drop the screenshots 40px onto it. The title and spec table never move, and the field always wipes in from its grid-column edge outward.
 
 ### Dark Theme
 The same poster printed in reverse: paper becomes `#121212`, ink becomes `#f1f1ee`, muted graphite `#a2a29f`, hairlines and dividers keep their opacity in light ink, and the close band and phone viewer drop to `#000`. Signal red and white-on-red are unchanged. The page follows the system setting until the visitor presses the theme switch; the choice is saved and applied before first paint.
@@ -228,7 +228,7 @@ A 2px ink bar across content columns 1 to 12. It opens every project, the "Also 
 - **Hover:** The underline turns signal red (160ms). Underlines never disappear.
 - **Focus:** 2px ink outline, 3px offset; white on red and on ink.
 - **Projects link:** No underline, 700 weight, with a drawn 16 x 36 down arrow that drops 6px on hover (400ms, poster ease).
-- **Live site:** The live URLs of optine, jessDek, Iris, ponnoKhoj, eaternity and Teacup Arcade sit beside their names on the title baseline, with a 10px signal-red square and the literal word "Live" before each. The square is the active-state red; the URL keeps the standard underline and turns red on hover.
+- **Live site:** The live URLs of optine, jessDek, Iris, ponnoKhoj, Teacup Arcade and eaternity sit beside their names on the title baseline, with a 10px signal-red square and the literal word "Live" before each. The square is the active-state red; the URL keeps the standard underline and turns red on hover.
 
 ### Section Index
 A slim row of every project name, "Also built" and "Contact", sticky to the top once the hero scrolls away: paper ground, 15px names at 500 with no underline (red underline on hover), a 1px divider below. The section in view gets a 3px signal-red bar under its name that glides between names; square, like the progress bars, never a rounded pill. On narrow screens the row scrolls sideways and keeps the active name in view; an edge that still hides names fades out over 40px. Without JavaScript it is a plain row of links.
