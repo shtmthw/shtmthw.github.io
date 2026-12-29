@@ -41,7 +41,7 @@ export const LEVELS = [
   {
     id: "optine",
     name: "optine",
-    what: "Agent harness for the terminal",
+    what: "Terminal agent harness for hosted and local models that checks every command before it runs",
     hint: "One row, nothing hidden.",
     throws: 4,
     view: { y: 2.6, up: 4.8, wide: 10.5, tall: 6.6 },
@@ -67,7 +67,7 @@ export const LEVELS = [
     id: "jessdek",
     name: "jessDek",
     live: "https://jessdek.me",
-    what: "Self-hosted social app",
+    what: "Private chat app with post-quantum end-to-end encryption and a card deck for meeting people",
     hint: "A deck of cards. Hit it low.",
     throws: 2,
     view: { y: 3.5, up: 5.2, wide: 12, tall: 8.4 },
@@ -108,7 +108,7 @@ export const LEVELS = [
   {
     id: "ponnokhoj",
     name: "ponnoKhoj",
-    what: "Price finder for Bangladesh",
+    what: "Price comparison for Bangladesh across local shops, online stores and evidence-backed AI estimates",
     hint: "Cheapest first. The high ones fall hardest.",
     throws: 6,
     view: { y: 3.7, up: 5.6, wide: 13.5, tall: 8.8 },
@@ -135,7 +135,7 @@ export const LEVELS = [
     id: "iris",
     name: "Iris",
     live: "https://iris.anon14none.dpdns.org/",
-    what: "Footage finder and lead collector",
+    what: "AI footage finder that turns a script into licence-checked, ready-cut clips, plus a lead finder",
     hint: "Wait for the shutter to open.",
     throws: 5,
     view: { y: 3.1, up: 5.2, wide: 10.5, tall: 6.8 },
@@ -163,7 +163,7 @@ export const LEVELS = [
   {
     id: "automatioagentica",
     name: "AutomatioAgentica",
-    what: "Video production pipeline",
+    what: "Agent-driven pipeline that turns a script into finished videos in English and Hindi",
     hint: "One push at the start does the rest.",
     throws: 2,
     linger: 4.5, // the big ones fall last, so give them time
@@ -195,7 +195,7 @@ export const LEVELS = [
   {
     id: "eaternity",
     name: "eaternity",
-    what: "Food-ordering app",
+    what: "Full food-ordering system: menu, Stripe checkout, order tracking and a kitchen admin page",
     hint: "The table never stops turning.",
     throws: 6,
     view: { y: 2.9, up: 7, wide: 11, tall: 8.6 },
@@ -222,7 +222,7 @@ export const LEVELS = [
   {
     id: "scriptcast",
     name: "Scriptcast",
-    what: "Script to voiceover, filed and sent",
+    what: "One run turns a script into a voiceover, files it in Google Drive and sends the link",
     hint: "Start at the top and let it roll down.",
     throws: 6,
     view: { y: 3.7, up: 6.4, wide: 11.5, tall: 9.4 },
@@ -253,7 +253,7 @@ export const LEVELS = [
   {
     id: "cart2heavy",
     name: "cart2heavy",
-    what: "Self-hosted shop",
+    what: "Self-hosted shop with customer, admin and logistics roles in one order pipeline",
     hint: "Aim ahead of the cart. The letters are heavy.",
     throws: 7,
     view: { y: 3.6, up: 5, wide: 14.5, tall: 8.6 },
