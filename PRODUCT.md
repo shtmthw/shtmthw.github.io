@@ -20,7 +20,7 @@ He builds tools that make AI agents do real work, and every project on the page 
 
 ## Operating Context
 
-- Current role: sole AI tooling and automation engineer at a video production agency (agency unnamed on the page).
+- Current role: sole AI tooling and automation engineer at a video production agency, since Aug 2026 (agency unnamed on the page).
 - Before that: freelance software engineer on client web apps, 2022 to 2023.
 - Based in Bangladesh. Open to new roles in AI, backend or full stack: remote, hybrid or local.
 - Visitors compare the page against other candidates' portfolios and GitHub profiles.
